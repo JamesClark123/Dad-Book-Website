@@ -1,0 +1,3 @@
+[submodule ".claude/rules/shared"]
+	path = .claude/rules/shared
+	url = https://github.com/JamesClark123/claude_rules.git
