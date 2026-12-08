@@ -1,0 +1,173 @@
+# HTTP Contract: `@tms/web`
+
+The single deployable's entire HTTP surface (research R2). Anything not
+listed is a 404. FR-014/SC-005: every route below marked **admin** refuses
+unauthenticated requests with a redirect to `/admin/sign-in` for page
+requests and 401/403 for data requests. Except `change-password` and
+`sign-out`, those routes also refuse sessions whose account has
+`must_change_password = true` (FR-018d; sign-out stays available so a
+temporary-password holder on a shared machine can end their session) — page
+requests from such a session redirect to `/admin/change-password`, data
+requests get 403. Admin-session responses always carry `Cache-Control:
+private, no-store` (FR-011c).
+
+## Global behavior (pathless layout route over the public pages)
+
+Gating is **route middleware** (React Router ≥ 7.9,
+`future.v8_middleware`; research R17), which runs for every request a
+route matches — document, single-fetch `.data` (including
+`?_routes=`-filtered requests that run a single loader), action, and
+resource-route requests — unlike a layout loader, whose siblings run in
+parallel and whose children's `.data` requests skip it. The shared
+store-health guard (`src/server/store-health.ts`) and launch/session gate
+(`src/server/gate.ts`) are middleware on the `_site.tsx` pathless layout
+over the public pages, on the `admin.tsx` layout over the authenticated
+admin panel, and on each route outside those layouts (`admin_.sign-in`,
+`admin_.change-password`, `admin_.sign-out`, and the image/favicon resource
+routes) — FR-018f forbids serving the admin panel, not just the public
+pages, from an unreadable or empty store. Public content is readable only
+with a `FullViewGrant` the gate issues for the `full` decision, so a
+gated request returns no content from **any** loader, and the hydration
+payload of a holding page carries nothing the holding page doesn't show
+(FR-014a/FR-011c). `root.tsx` stays document shell + providers only
+(`react-routing.md` §4). The holding and temporary-error surfaces are
+ordinary pages (`src/pages/holding/`).
+
+| Condition | Visitor (no admin session) | Signed-in admin |
+|---|---|---|
+| Store unreadable or zero admin accounts (FR-018f) | 503 temporary-error page, `no-store`; reason + store identity logged | same 503 |
+| `launched = false`, `launched_once = false` | 200 holding page: author name if set + "coming soon", `<meta name="robots" content="noindex">` + `X-Robots-Tag: noindex`, `no-cache` (FR-011c) | full pages, placeholders for missing content |
+| `launched = false`, `launched_once = true` | **503** holding page: "temporarily unavailable" + `Retry-After`, **no** noindex/removal signal (FR-011c) | full pages |
+| `launched = true` | full public pages | full pages + admin chrome |
+
+"Signed-in admin" throughout this table means a session whose account has
+**completed** any forced password change. A `must_change_password` session
+is treated as a visitor on public routes and reaches only
+`/admin/change-password` and `/admin/sign-out` (FR-018d: no access except
+that step, through any interface).
+
+## Public routes
+
+| Route | Method | Behavior |
+|---|---|---|
+| `/` | GET | Home: hero (cover, title, subtitle, blurb, buy buttons — only configured retailers, FR-002; no buy area and no "Buy the Book" nav when zero retailers, FR-002a), author section (headshot, short bio, "Read more", FR-003). `#buy` anchors the hero; navigating to it makes the buttons fully visible and moves focus to them (FR-008). Server-rendered `<title>`, meta description, OpenGraph/Twitter share tags with FR-011b fallbacks. LCP markup: the hero cover is an eager `<img fetchpriority="high">` with `srcset`/`sizes` over the WebP rungs, explicit `width`/`height`, and a `<link rel="preload" as="image" imagesrcset imagesizes>` in the SSR head (SC-007). Anonymous: `Cache-Control: no-cache` (revalidated on every load, SC-003, yet back/forward-cache eligible); admin-rendered: `private, no-store` |
+| `/about` | GET | About: full biography rendered server-side from rich-text JSON (allowlist renderer), About photos alongside (FR-004, FR-005); FR-011b meta with fallbacks; same `Cache-Control` rule as `/` |
+| `/images/:photoId/:variant-:hash.:ext` | GET | Public photo variant (never `original`, FR-011a). Served **only** while the photo is publicly visible now: site launched (or the variant is the site icon, which the holding page may use) and the photo referenced by public content (FR-014a); store-health middleware applies. Hit: bytes with `Cache-Control: private, max-age=31536000, immutable` — **`private`** so no shared cache (ISP/corporate proxy, or a CDN switched on later) can keep a copy nothing can purge; visitors' browsers are the only external copies (research R9). Refusal/miss: 404 with `no-store` (refusals never cached beyond the window, FR-014a) |
+| `/favicon.ico` | GET | Site icon when configured (served like a public variant, same `Cache-Control`), else the bundled default |
+| `/robots.txt` | GET | **Always allows crawling.** Keeping pages out of the index pre-first-launch is done by the holding page's `noindex` meta (and `X-Robots-Tag` header) — a robots.txt disallow would stop crawlers from ever fetching the page, so they could never see the `noindex` and might index the bare URL from external links. Post-launch switch-off likewise stays crawlable so the 503 + `Retry-After` is visible and rankings are preserved (FR-011c). Nothing admin-specific revealed |
+| `/healthz` | GET | 200 iff the server is up, the DB is reachable, **and** migrations are applied (any of those broken → non-200). The zero-admins state is still 200 — serving the FR-018f 503 pages *is* the intended behavior there — so a fresh `docker compose up` (whose migrate one-shot has run) becomes healthy before seeding (Rule VII bootability). The body is a bare `ok`: the degraded reason and store identity go to the server logs (FR-018f), never to this public, unauthenticated response — an anonymous caller must not learn the site has zero admin accounts |
+
+Public requests to anything under `/admin` except sign-in redirect to
+`/admin/sign-in` (pages) or get 401 (non-GET and `.data` requests),
+revealing nothing (SC-005).
+
+## Request limits (all routes; research R17)
+
+Enforced by the server entry (`src/server/main.ts`) **before** React Router
+sees the request, because `request.formData()` would otherwise buffer an
+unbounded body in the one container that also serves the public site:
+
+- `POST /admin/photos/upload`: body ≤ **21 MB** (FR-016b's 20 MB file plus
+  multipart overhead). Every other request: body ≤ **256 KB**.
+- A declared `Content-Length` over the cap → **413** immediately, body
+  never read. Chunked bodies are counted as they stream and aborted with
+  413 the moment the cap is crossed.
+- Session and CSRF checks run in route middleware **before** any action
+  reads the body; an unauthenticated or cross-origin upload is refused
+  without parsing a byte of it.
+- The upload action parses with a streaming multipart parser
+  (`@remix-run/form-data-parser`: `maxFileSize` 20 MB, `maxFiles` 1, 16 KB
+  per non-file field).
+- The TLS-terminating proxy in front of a deployment must allow ≥ 21 MB
+  request bodies (nginx defaults to `client_max_body_size 1m`; T062
+  deployment notes).
+
+## Admin panel routes (`/admin/**`)
+
+All server-rendered React Router routes; mutations are route **actions**
+(POST with form data or JSON). Route files: the authenticated panel nests
+under the `admin.tsx` layout (`admin._index.tsx` is the dashboard;
+`admin.book.tsx`, `admin.photos.$id.$file.ts`, …), whose middleware runs
+store-health → `requireAdmin` → origin check → `private, no-store` for
+every page, `.data`, action, and resource request beneath it, and whose
+children each also call `getAdmin(context)` in their own loader/action.
+`/admin/sign-in`, `/admin/change-password`, and `/admin/sign-out` are
+`admin_.sign-in.tsx`, `admin_.change-password.tsx`, and
+`admin_.sign-out.ts` — the trailing underscore opts them **out** of the
+`admin.tsx` layout, whose guard would otherwise redirect an anonymous
+sign-in (or a forced password change) to itself forever — and each
+declares its own middleware (research R17).
+
+CSRF is covered by SameSite=Lax cookies plus an `Origin`-header check on
+**every** mutation — every admin action, and sign-in and sign-out too
+(login CSRF) — against the configured `PUBLIC_ORIGIN` env value (never the
+proxy-supplied `Host` header, which a misconfigured proxy makes
+attacker-influencable). A mutation whose `Origin` header is **absent** is
+refused (403) like a mismatched one: every supported browser sends
+`Origin` on POST.
+
+Every edit form carries an `orig_<field>` hidden input per field — the
+SHA-256 of the canonical JSON of the value it rendered — and the action
+writes only the fields whose submitted value hashes differently, so
+per-field saves (FR-013b) hold for a full-form post made before hydration
+or from a stale tab (research R15).
+
+| Route | Methods | Behavior |
+|---|---|---|
+| `/admin/sign-in` | GET, POST | POST: normalize email → per-source + per-email throttle checks (FR-021, order: source block → email delay → verify) → Argon2 verify (dummy verify for unknown emails, FR-020) → create session, set HttpOnly SameSite=Lax cookie (`Secure` per `PUBLIC_ORIGIN` scheme; see Headers). Failures: one generic message; throttle messages identical whether the email exists (FR-020). Temporary password: valid only within 72 h of `temp_password_set_at` (FR-018d; seeded passwords have no `temp_password_set_at` and don't expire). **Expired temporary password**: only after Argon2 verifies the submitted password as correct does the response say "This temporary password has expired. Ask another admin to set a new one, or ask the site operator to run recovery." — it tells nothing to anyone who doesn't already hold the password (FR-020 intact), timing is identical to every other outcome, and it counts as neither a throttle failure nor a success (the email row is neither incremented nor cleared; source counters unchanged). Success with `must_change_password` lands on `/admin/change-password` |
+| `/admin/sign-out` | POST | Deletes the session row, clears the cookie |
+| `/admin/change-password` | GET, POST | With `/admin/sign-out`, the only route a `must_change_password` session may use (FR-018d). POST: the current password is **always** required (FR-018d, US5 scenario 5) — for a forced change that is the temporary password itself, so a hijacked session cannot set a password without knowing it; the 72 h window applies wherever that temporary password is verified, so a change-password submission after it expires is refused too (mid-flow included), with the same expired-password message, and another admin or the recover CLI is then the path, exactly as the recover output's "replace within 72 h" instructs (seeded passwords don't expire); new password per policy (≥ 12 chars, not on breached list, FR-018d); sets `password_self_set = true`, clears markers, and deletes **all** the account's sessions, issuing the submitting client a fresh session cookie in the same response (rotation) — FR-018c's "end that account's active admin sessions" holds with no carve-out, so a hijacked parallel session dies with the change |
+| `/admin` | GET | Dashboard: launch state, content checklists |
+| `/admin/book` | GET, POST | Edit book details + retailer links; one save publishes both (FR-012a); per-field update (FR-013b); link/launch-gate validation (FR-017a, FR-011d) |
+| `/admin/author` | GET, POST | Name, short bio, full bio (rich-text JSON validated server-side per research R10), headshot, About photos list |
+| `/admin/site` | GET, POST | Footer (copyright, contact email FR-017b, social links FR-017c, newsletter FR-009a), page titles/share meta, logo, site icon |
+| `/admin/launch` | POST | Turn `launched` on (gate per FR-011d) or off; off after first launch requires `confirm_phrase` to equal `take the site offline` (trimmed, case-insensitive), typed by the admin into the warning dialog and **compared server-side** — missing or wrong → refused with a message, nothing changes (FR-011c; research R14) |
+| `/admin/photos` | GET | Photo library: status, alt text, where used; `failed_upload`/`remove_failed` marked and unselectable (FR-016) |
+| `/admin/photos/upload` | POST | Session + origin checked by middleware before the body is read; streamed multipart ≤ 20 MB (FR-016b; Request limits above); magic-byte type allowlist (FR-016c); header-declared dimensions checked before decoding (≤ 100 MP HEIC/HEIF, ≤ 210 MP otherwise — refused with a message naming the limit); creates the `processing` row **before** storing bytes; pipeline per research R8 runs in the worker pool — when its bounded queue is full the upload is refused with 503 + `Retry-After` and "the server is busy processing photos, try again in a minute", nothing stored; progress/processing state visible (FR-016c) |
+| `/admin/photos/:id` | POST | Update alt text (not clearable while in a page use, FR-016d); remove (refused with usage list when in use, FR-016a; always permitted for `failed_upload` photos, which are never in use); retry removal for `remove_failed` (FR-016) |
+| `/admin/photos/:id/:variant-:hash.:ext` | GET | **Admin-only image address** for photos visitors can't currently see (FR-014a); under the `admin.tsx` middleware **and** calls `getAdmin(context)` itself (a resource route must never rely on a parent alone); never serves `original`; `Cache-Control: private, no-store` |
+| `/admin/accounts` | GET, POST | List admins; add admin (email + password per policy; sets `must_change_password`, `temp_password_set_at`, FR-018d); remove admin (last-admin rule FR-019, locks rows, ends sessions FR-018c); set another admin's password (same markers + rules) |
+
+## Error semantics
+
+- Validation failures return the form with field-level messages; nothing
+  partial is saved (FR-017, FR-013a).
+- A save that cannot be stored durably surfaces an error and is not shown
+  as saved (FR-013a); there is no client-side optimistic success state.
+- 404s and refusals never reveal whether an email or resource exists
+  (FR-020, SC-005).
+
+## Headers (all responses)
+
+Strict security headers. `Content-Security-Policy`:
+
+```text
+default-src 'self'; script-src 'self' 'nonce-<per-request>';
+style-src 'self' 'unsafe-inline'; img-src 'self';
+base-uri 'none'; form-action 'self'; frame-ancestors 'none';
+object-src 'none'
+```
+
+`base-uri`, `form-action`, and `frame-ancestors` do **not** fall back to
+`default-src`, so they are stated explicitly; `frame-ancestors 'none'`
+covers public pages as well as admin. The nonce is generated per request
+in the server entry's `getLoadContext` and must reach **every** inline
+script React Router emits: `<ServerRouter nonce>` in `entry.server.tsx`
+(the streamed hydration chunks), and `<Scripts nonce>` and
+`<ScrollRestoration nonce>` in `root.tsx` (via a nonce context provider) —
+missing any one silently breaks hydration in production. No other inline
+script is permitted. `style-src 'unsafe-inline'` is because the Radix
+primitives under the shadcn components set inline `style` attributes for
+portal positioning; inline *styles* without inline scripts are an
+accepted, low-risk carve-out. Also: `X-Content-Type-Options: nosniff`,
+`Referrer-Policy: strict-origin-when-cross-origin`, and
+`X-Frame-Options: DENY` on all responses (legacy browsers; CSP
+`frame-ancestors` is the modern control). `Cache-Control`: anonymous
+public HTML `no-cache` (SC-003; keeps the back/forward cache), anything
+rendered for an admin session `private, no-store`, image hits
+`private, max-age=31536000, immutable`. Reduced-motion is honored in CSS
+(FR-010c), not headers.
+TLS terminates at the deployment host's reverse proxy; the session cookie's
+`Secure` attribute follows `PUBLIC_ORIGIN`'s scheme (set for `https://`
+origins — production — and omitted for the plain-HTTP local compose stack,
+where WebKit would otherwise drop the cookie and break sign-in).
