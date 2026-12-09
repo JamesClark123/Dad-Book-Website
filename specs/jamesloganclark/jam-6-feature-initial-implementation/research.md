@@ -786,7 +786,8 @@ constitution amendment says otherwise.
         adding "(The photo uploading now may still appear in the
         library.)" while one is in flight: clearing aborts that request,
         but can't recall a row it already committed. The store also
-        records the account id that enqueued its files. If a different
+        records the account id that enqueued its files (the admin layout
+        loader's `adminId`, T046). If a different
         admin's session is in use, from a sign-in in this tab or
         another, the store is cleared, with a notice, instead of
         offering Resume under the new session. The server checks this on
@@ -825,7 +826,7 @@ constitution amendment says otherwise.
     with the retry delay in the body as well as in `Retry-After`. Two
     JSON answers come from before the action and have no
     `queueSlotsFree`: 409 `account-changed` and the store-health guard's
-    503 `unavailable` (with `retryAfterSeconds`). The client classifies
+    503 `unavailable` (no retry delay; it pauses for Resume). The client classifies
     by the JSON `code` first and the status second. Every
     other outcome is classified as above. After each settled upload, the
     store emits a "settled" event, and the library, while it's mounted,
