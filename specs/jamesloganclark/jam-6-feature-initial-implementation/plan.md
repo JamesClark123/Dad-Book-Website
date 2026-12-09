@@ -27,10 +27,10 @@ behind them are in [research.md](research.md) (R1–R17).
 `@react-router/fs-routes`, `ssr: true` per Amendment A, `future.v8_middleware`
 for route-guard middleware — R17), `@react-router/express` + Express (the
 server entry: load context, request-body limits — R17), Vite, esbuild
-(bundles the server entry and the seed/recover CLIs — R13), Tailwind CSS
+(bundles the server entry, the image worker, and the CLIs — R13), Tailwind CSS
 v4 + shadcn/ui primitives, TipTap (rich text, ProseMirror JSON), Drizzle ORM
 + postgres-js, Zod, `@node-rs/argon2`, `sharp` + `libheif-js` (WASM
-libheif, run in a `worker_threads` pool — R8), `@remix-run/form-data-parser`
+libheif, run in a per-job image worker process — R8), `@remix-run/form-data-parser`
 (streaming multipart with limits), Biome, Vitest + `@vitest/coverage-v8`,
 Storybook 9 (+ Vitest addon), MSW, Playwright, Husky
 
@@ -60,8 +60,11 @@ that is still back/forward-cache eligible)
 **Constraints**: FR-021 throttle parameters (10 s cap; 100/150/250 hourly
 source caps) persisted in Postgres, sources derived per `TRUST_PROXY` hop
 count with IPv4-mapped normalization (R7); FR-016b 20 MB uploads with HEIC
-conversion inside container resources (header-checked pixel caps, worker
-pool, ≥ 1 GB container memory — R8); request bodies capped before parsing
+conversion inside container resources (header-checked pixel caps that
+cover HEIF grids and tiles, a per-job image worker process whose memory is
+returned after each job and which an out-of-memory kills instead of the
+site, a CI-measured peak-memory budget, ≥ 1 GB container memory — R8);
+request bodies capped before parsing
 (21 MB upload / 256 KB otherwise — R17); FR-014/SC-005 single HTTP surface,
 guarded by route middleware on every document, `.data`, action, and
 resource request (R17); WCAG 2.2 AA (FR-010a–c)
@@ -189,11 +192,15 @@ switched on later) never hold copies and visitors' browsers are the only
 external ones; adding a CDN later means revisiting that header together
 with a purge story. HEIC stays accepted-and-converted via WASM libheif
 (R8), now with: Display P3 → sRGB colour conversion (FR-016e), any other
-HEIC colour space refused with an "export as JPEG" message, decoding in a
-worker-thread pool, and header-checked size limits the spec doesn't name —
-**100 MP for HEIC/HEIF and 210 MP for other formats** (above current phone
-and camera output, so FR-016b holds) — plus a **≥ 1 GB container memory**
-requirement. The **seeded password does not expire** (spec-literal:
+HEIC colour space refused with an "export as JPEG" message, decoding in
+a per-job image worker process, and header-checked size limits the spec
+doesn't name — **64 MP for HEIC/HEIF and 210 MP for other formats** (above
+current phone and camera output, so FR-016b holds) — plus a **≥ 1 GB
+container memory** requirement. The HEIF cap and the memory floor are a
+pair: 64 MP fits the ≥ 1 GB floor (the CI check measures the image
+process's peak against a 700 MB budget); keeping 100 MP would need a
+≥ 2 GB container. The working default is 64 MP with 1 GB. The **seeded
+password does not expire** (spec-literal:
 FR-018d's 72 h rule lists another admin, recovery, and storage, not
 seeding; it must still be replaced at first sign-in) — if the owner wants
 the stricter "seed expires in 72 h too", that is a one-line change, but it

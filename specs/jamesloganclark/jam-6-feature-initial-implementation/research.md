@@ -187,8 +187,29 @@ constitution amendment says otherwise.
     (T062) say the web port must not be reachable except through the
     proxy when `TRUST_PROXY ≥ 1` (bind the compose port to `127.0.0.1` or
     firewall it), because a direct caller could otherwise write its own
-    `X-Forwarded-For`. Counters are pruned opportunistically; recovering
-    from throttling never needs deployment action.
+    `X-Forwarded-For`. Three more operational rules go in the same notes,
+    because each one quietly defeats FR-021 when broken:
+    - **Every proxy must append, never overwrite.** nginx needs
+      `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for`, not
+      `$remote_addr`. With `TRUST_PROXY = 2` (e.g. Cloudflare → nginx →
+      app), an overwriting inner proxy leaves one entry. That is fewer than
+      N, so the socket address is used. That address is nginx's container
+      IP, so every visitor shares one bucket, and 100 failures an hour
+      lock **everyone** out, the owner included.
+    - **Every hop, not just the app port.** For N ≥ 2, each inner proxy
+      must be reachable only from the next proxy out. If nginx is reachable
+      directly, a client can send `X-Forwarded-For: <victim>`, nginx
+      appends the real address, and the entry 2 from the right is then the
+      spoofed value: an attacker can evade the caps or get the owner's
+      address blocked.
+    - **The fallback is logged.** A request with fewer than N entries, or
+      whose N-th entry from the right doesn't parse as an IP address, falls
+      back to the socket address (never the raw string as a bucket key)
+      and logs a rate-limited warning (at most one a minute, naming the
+      entry count and `TRUST_PROXY`). Either case means the proxy chain
+      is misconfigured.
+    Counters are pruned opportunistically; recovering from throttling
+    never needs deployment action.
 - **Rationale**: Numbers and behavior are lifted directly from FR-021 and
   its edge cases. Postgres gives the required restart-survival and
   cross-server view with `INSERT … ON CONFLICT` upserts; no Redis needed.
@@ -198,70 +219,144 @@ constitution amendment says otherwise.
 
 ## R8. Image pipeline: sharp + WASM libheif for HEIC
 
-- **Decision**: `src/libs/images` (`@tms/images`) wraps the pipeline:
+- **Decision**: `src/libs/images` (`@tms/images`) wraps the pipeline in two
+  stages. A cheap **pre-flight** runs on the main thread before anything is
+  stored. The **decode/encode** stage runs in a separate image worker
+  process, after the `processing` row exists.
+
+  **Pre-flight** (main thread; reads headers only and decodes nothing).
+  Every refusal here happens **before** the `processing` row is inserted, so
+  a refused upload leaves no row behind ("nothing stored",
+  contracts/http.md upload):
   1. Sniff the real content type (magic bytes); enforce the FR-016c
      allowlist (JPEG/PNG/WebP/AVIF/HEIC/HEIF, ICO for the site icon only)
      and the 20 MB cap (FR-016b).
   2. **Read dimensions from the header before decoding anything** and
-     refuse oversize inputs with a message naming the limit. For HEIC/HEIF
-     the dimensions come from the primary item's `ispe` property; for
-     everything else, from `sharp(input).metadata()`, which reads only the
-     header. A 20 MB file can declare enormous dimensions (a HEIF grid, or
-     a long-run PNG/WebP), and decoding it would exhaust the one container
-     that also serves the public site. The limits are
-     `MAX_HEIF_PIXELS = 100 MP`, because the WASM decode materializes full
-     RGBA (≈ 400 MB at the cap), and `MAX_RASTER_PIXELS = 210 MP` for
-     sharp-decoded formats, where libvips streams and JPEG shrink-on-load
-     keeps memory bounded. Both sit above current phone and camera output
-     (48 MP iPhone HEIC, ~63 MP iPhone panoramas, 200 MP phone JPEGs), so
-     FR-016b's "straight from a phone or camera" holds. sharp also gets
-     `limitInputPixels: MAX_RASTER_PIXELS` as a backstop.
-  3. HEIC/HEIF: decode the pixels with **`libheif-js`** (libheif compiled
+     refuse oversize inputs with a message naming the limit. A 20 MB file
+     can declare enormous dimensions (a HEIF grid, or a long-run PNG/WebP),
+     and decoding it would exhaust the one container that also serves the
+     public site. The limits are `MAX_HEIF_PIXELS = 64 MP` (64,000,000 px),
+     because the WASM decode materializes full RGBA (step 10 has the
+     budget), and `MAX_RASTER_PIXELS = 210 MP` for sharp-decoded formats,
+     where libvips streams and JPEG shrink-on-load keeps memory bounded.
+     Both sit above current phone and camera output (48 MP iPhone HEIC,
+     ~63 MP iPhone panoramas, 50 MP Android HEIF, 200 MP phone JPEGs), so
+     FR-016b's "straight from a phone or camera" holds. The 64 MP HEIF cap
+     and the container memory it allows are an owner decision (step 10).
+     - **Non-HEIF rasters**: `sharp(input).metadata()`, which reads only
+       the header. sharp also gets `limitInputPixels: MAX_RASTER_PIXELS`
+       as a backstop.
+     - **HEIC/HEIF**: a small ISOBMFF box walker (`ftyp`; `meta` → `pitm`,
+       `iinf`, `iloc`, `iref`, `idat`, `iprp` → `ipco`/`ipma`). The primary
+       item's `ispe` alone is **not** what libheif sizes its output from. A
+       `grid` primary's canvas comes from the `output_width`/`output_height`
+       in the grid item's own payload, and each tile is decoded at its coded
+       HEVC size. Nearly every phone HEIC (all iPhone ones) is a grid. A
+       file could declare a small `ispe` on a grid whose descriptor says
+       30000×30000, with `dimg` pointing at one tiny tile many times, and
+       libheif would try to allocate gigabytes inside WASM. So the walker:
+       - accepts a primary item only of type `hvc1`, or `grid` whose `dimg`
+         references are all `hvc1` items. Anything else (`iovl`, `iden`,
+         nested grids, non-HEVC codecs) is refused with the format message;
+       - for a `grid`, reads rows, columns and output size from its payload
+         (via `iloc`, from `idat` or the file). It requires the `dimg`
+         count to equal rows × columns and be ≤ **1024**, all tiles to share
+         one size, and `(columns − 1) × tile_w < output_width ≤ columns ×
+         tile_w` (likewise for height). The primary's `ispe` must equal the
+         grid's output size;
+       - for every HEVC item libheif will decode (the primary or each tile,
+         plus any alpha `auxl` item it composites, which must match the
+         primary's size), reads the coded size from the item's `hvcC` SPS
+         (`pic_width_in_luma_samples`/`pic_height_in_luma_samples`, a short
+         exp-Golomb parse after `profile_tier_level`). It refuses the file
+         when that differs from the item's `ispe`;
+       - checks the **largest** of the primary `ispe`, the grid output size
+         and tile count × tile size against `MAX_HEIF_PIXELS`.
+       If the bundled libheif-js exposes libheif's own security limits
+       (libheif ≥ 1.19 `heif_security_limits`), they are set to the same
+       caps as a second line of defense. The walker doesn't depend on them.
+  3. **Colour classification** (HEIC/HEIF, FR-016e). libheif-js doesn't
+     expose the colour profile, so the same walker reads `colr`:
+     - **Where**: the primary item's `colr`. A `grid` primary without one
+       uses the first tile's. Apple and some other encoders attach `colr`
+       to the tiles, and libheif falls back the same way. Reading only the
+       primary would classify real iPhone HEICs as "no `colr`", and they
+       would come out dull.
+     - `nclx`: primaries and transfer codes. sRGB/BT.709 (1) with the sRGB
+       or BT.709 transfer passes through. Display P3 (12, SMPTE EG 432-1)
+       with the sRGB transfer (13) is converted. Primaries or transfer
+       **unspecified (2)**, as some Android encoders write, is treated like
+       no `colr` (sRGB), not refused.
+     - `prof`/`rICC`: the ICC bytes, identified as sRGB or Display P3 by
+       their colorant tags (`rXYZ`/`gXYZ`/`bXYZ`) and TRC, within a
+       tolerance.
+     - **Both an ICC profile and an `nclx`**: the ICC takes precedence (as
+       in libheif). The file is refused only when the two disagree (e.g.
+       an ICC that says P3 next to `nclx` BT.2020 primaries).
+     - No `colr`: sRGB, the HEIF default.
+     - Any other colour space (BT.2020, PQ, HLG, an unrecognized ICC) is
+       **refused** with a clear message ("this photo uses a colour format
+       the site can't convert; export it as JPEG and upload that"), never
+       silently mis-coloured (FR-016e). The refusal is logged with the
+       colour parameters so support can be added if real uploads hit it.
+  4. **ICO structure** (site icon only). Directory sizes are single bytes
+     (0 means 256) and aren't authoritative, so every limit comes from each
+     frame's **own** header:
+     - Directory: `idReserved = 0`, `idType = 1`, 1–16 entries. Each
+       entry's `dwImageOffset + dwBytesInRes` must lie inside the file and
+       after the directory, and frames must not overlap.
+     - PNG frames: the frame's `IHDR` must be ≤ 256×256. sharp later
+       decodes it with `limitInputPixels: 65536`.
+     - BMP/DIB frames: the frame's `BITMAPINFOHEADER` must have `biSize`
+       ≥ 40, `biPlanes = 1`, `biWidth` 1–256, `|biHeight| / 2` 1–256 (the
+       height covers the colour and AND-mask halves), `biBitCount` in
+       1/4/8/24/32, and `biCompression = BI_RGB`, or `BI_BITFIELDS` at
+       32 bpp with the standard BGRA masks. The palette may hold at most
+       2^bpp entries. The expected length (header + palette × 4 +
+       colour rows at a 4-byte-aligned stride + 1-bpp AND-mask rows at a
+       4-byte-aligned stride) is computed, and the frame is refused when
+       its byte range is shorter. The decoder (step 7) reads only inside
+       those computed ranges.
+  5. **Reserve a queue slot** in the image worker pool (step 10). When the
+     bounded queue is full, the upload is refused with "the server is busy
+     processing photos, try again in a minute" (HTTP 503 + `Retry-After`).
+     Only after steps 1–5 pass does the upload action insert the
+     `processing` row and hand the job over. If the insert fails, the slot
+     is released.
+
+  **Decode/encode** (in the image worker process, step 10):
+  6. HEIC/HEIF: decode the pixels with **`libheif-js`** (libheif compiled
      to WASM). `heic-decode` was rejected because it returns bare RGBA and
      drops the colour profile. libheif applies the HEIF transformations
      (`irot`/`imir`) on decode, so HEIC pixels arrive upright and **EXIF
      orientation is not applied again** for HEIC. (Per the HEIF spec, the
      transformation properties are authoritative, and applying both
-     double-rotates portrait photos.) libheif-js doesn't expose the colour
-     profile, so `@tms/images` reads the primary item's `colr` property
-     itself with a small ISOBMFF box walker (`meta` → `iprp` → `ipco`/`ipma`,
-     the same walk that finds `ispe`):
-     - `nclx`: primaries and transfer codes. sRGB/BT.709 (1) with the sRGB
-       or BT.709 transfer is passed through. Display P3 (12, SMPTE EG 432-1)
-       with the sRGB transfer (13) is converted.
-     - `prof`/`rICC`: the ICC bytes, identified as sRGB or Display P3 by
-       their colorant tags (`rXYZ`/`gXYZ`/`bXYZ`) and TRC, within a
-       tolerance.
-     - No `colr`: sRGB, the HEIF default.
-     **Display P3 → sRGB** (iPhone HEICs are P3) is an exact conversion on
-     the decoded RGBA in `@tms/images`: linearize with the sRGB transfer
-     (which P3 shares), apply the D65 P3→sRGB 3×3 matrix, clip to gamut,
-     and re-encode. This runs before the pixels reach sharp, because
-     sharp assumes raw input is sRGB. Any other colour space (BT.2020, PQ,
-     HLG, an unrecognized ICC) is **refused** with a clear message ("this
-     photo uses a colour format the site can't convert; export it as JPEG
-     and upload that"), never silently mis-coloured (FR-016e). The refusal
-     is logged with the colour parameters so support can be added if real
-     uploads hit it.
-     ICO (site-icon only) **bypasses the raster pipeline**, since libvips
-     cannot decode ICO, and is handled by its own branch. The directory is
-     parsed, capped at **16 frames, each at most 256×256** (the format's
-     own maximum), and **every frame is decoded and re-encoded as a fresh
+     double-rotates portrait photos.) **Display P3 → sRGB** (iPhone HEICs
+     are P3, step 3) is an exact conversion done **in place** on the
+     decoded RGBA buffer: linearize with the sRGB transfer (which P3
+     shares), apply the D65 P3→sRGB 3×3 matrix, clip to gamut, and
+     re-encode. The libheif image is freed before the pixels go to sharp,
+     so at most one full-size RGBA copy exists outside WASM. This runs
+     before the pixels reach sharp, because sharp assumes raw input is
+     sRGB.
+  7. ICO (site icon only) **bypasses the raster pipeline**, since libvips
+     cannot decode ICO. **Every frame is decoded and re-encoded as a fresh
      PNG frame** in a new ICO:
      - PNG frames are decoded and re-encoded by sharp, which drops every
        ancillary chunk (`eXIf`, `tEXt`/`iTXt`/`zTXt`, `tIME`, …).
        Copying a PNG frame's bytes would keep its EXIF and GPS data.
      - BMP/DIB frames are decoded from their pixel data by our own decoder
-       (1/4/8/24/32 bpp plus the AND mask) and then encoded by sharp.
+       (1/4/8/24/32 bpp plus the AND mask, within the ranges step 4
+       validated) and then encoded by sharp.
      Trailing or non-frame data never survives. The result is stored as the
      `icon` variant alongside the private original, with no other
      derivatives, so the served variant is never a byte copy of any part
      of the upload. All other formats go to `sharp` directly.
-  4. `sharp`: apply EXIF orientation (`.rotate()`, non-HEIC only), convert
+  8. `sharp`: apply EXIF orientation (`.rotate()`, non-HEIC only), convert
      to sRGB (sharp converts from any embedded ICC profile, which covers P3
      JPEGs from phones), strip all metadata (orientation already applied),
      and emit derivatives.
-  5. **Dimensions and derivatives.** The minimum is on **width only**,
+  9. **Dimensions and derivatives.** The minimum is on **width only**,
      measured **after** orientation is applied (a 4000×300 sensor image
      rotated 90° is 300 wide), because the derivative ladder is
      width-based. A photo narrower than 320 px is **accepted**, since
@@ -293,37 +388,89 @@ constitution amendment says otherwise.
        the site icon has something to serve at `/favicon.ico`.
      The original upload is stored privately (FR-011a) and is deleted with
      the photo (FR-016).
-  6. **Off the event loop.** The whole decode/convert/encode run executes
-     in a `worker_threads` pool (`src/libs/images/src/pool.ts`, concurrency
-     1 by default and at most 2). WASM libheif runs synchronously on its
-     thread, so a decode on the main thread would stall every public SSR
-     request, image response and `/healthz` probe for seconds (SC-007, and
-     a failed healthcheck could restart the container mid-upload). The
-     queue is bounded: at most 4 uploads wait, and beyond that the upload
-     is refused with "the server is busy processing photos, try again in
-     a minute" (HTTP 503 + `Retry-After`, nothing stored). Workers get
-     `resourceLimits` for their JS heap. WASM/ArrayBuffer memory isn't
-     covered by `resourceLimits`, which is why the step-2 pixel caps are
-     the real memory bound. Deployment notes (T062) give the container at
-     least 1 GB of memory for one concurrent 100 MP HEIC.
-  Upload-in-progress state is recorded first (the `processing` row is
-  committed before the pipeline runs). All the photo's bytes (original and
-  derivatives) are then written **in one transaction together with the
+  10. **Off the main process: one image worker process per job.** The
+     decode/convert/encode run executes in a **child Node process** that
+     `src/libs/images/src/pool.ts` starts with `child_process.fork` for each
+     job, not in a worker thread. WASM libheif runs synchronously, so a
+     decode on the main thread would stall every public SSR request, image
+     response and `/healthz` probe for seconds (SC-007; a failed
+     healthcheck could restart the container mid-upload). A process rather
+     than a thread, because:
+     - **Memory comes back after every job.** WebAssembly linear memory
+       never shrinks, so a long-lived worker would keep its high-water mark
+       (hundreds of MB) for the life of the server. A process that exits
+       after its job returns all of it. Starting one (~0.2 s for Node plus
+       sharp) is negligible next to a HEIC decode.
+     - **Running out of memory kills the job, not the site.** At start the
+       child raises its own `/proc/self/oom_score_adj` to 1000 (raising it
+       needs no privilege). If the container reaches its cgroup memory
+       limit, the kernel's OOM killer then picks the image process, the
+       job is marked `failed_upload` ("processing ran out of memory"), and
+       the public site keeps serving. `RLIMIT_AS` is **not** used: V8
+       reserves large virtual ranges for WebAssembly, so an address-space
+       limit would break decoding without bounding resident memory. The
+       child's JS heap is capped with `--max-old-space-size`. WASM and
+       Buffer memory aren't covered by that, which is why the pre-flight
+       caps are the real bound.
+     - sharp's glibc requirement for worker threads (load sharp on the
+       main thread before any worker does, so its shared library isn't
+       unloaded when a worker exits) doesn't apply to a separate process.
+     Concurrency is **1**: one image process at a time. At most 4 further
+     jobs wait, each holding its ≤ 20 MB body; a 6th is refused at
+     pre-flight (step 5). The pool takes an explicit `workerPath` (no
+     implicit default): the server entry passes the bundled
+     `dist/images-worker.js` (R13), and tests and the E2E fixture script
+     pass the TypeScript source run through `tsx`
+     (`execArgv: ['--import', 'tsx']`). The server entry creates the pool
+     and hands it to actions through load context (R17), so the React
+     Router server build never constructs a worker itself.
+     **Memory budget, measured rather than estimated.** A rough peak at the
+     64 MP cap: the 20 MB input plus decoded 8-bit 4:2:0 planes (≈ 100 MB)
+     and RGBA (≈ 256 MB) inside WASM, the RGBA handed to sharp (≈ 256 MB),
+     and sharp's working set. That is about 0.7 GB for the image process.
+     The main process (SSR, postgres-js, up to 4 queued 20 MB bodies) adds
+     about 0.25 GB. T013b runs a synthetic HEIC grid of exactly
+     `MAX_HEIF_PIXELS` through the real worker process. Before exiting, the
+     child reports its peak RSS (`process.resourceUsage().maxRSS`), and
+     the test fails above `HEIF_PEAK_BUDGET_MB = 700`. The T062 deployment
+     notes state the container floor from that budget: main-process
+     baseline + image budget + headroom = **≥ 1 GB**. A 100 MP cap would
+     put the image process alone at roughly 1–1.4 GB and need a ≥ 2 GB
+     container. The pair (64 MP with ≥ 1 GB, the working default, or
+     100 MP with ≥ 2 GB) is an **owner decision** flagged in the PR.
+  **Upload order and acceptance** (contracts/http.md upload): pre-flight
+  (steps 1–5) → insert and commit the `processing` row → hand the job and
+  its bytes to the pool → **respond at once**. The response doesn't wait
+  for processing. A synchronous response would sit behind up to four
+  queued HEIC decodes and run into the TLS proxy's read timeout (nginx's
+  default `proxy_read_timeout` is 60 s). The admin would then see an error
+  for an upload that later turns `ready`, and a retry would create a
+  duplicate. The photo library lists the row as processing (FR-016c). While
+  any row is `processing`, the library revalidates every 2 s
+  (`useRevalidator`); without JavaScript, the page says to refresh. The
+  library's file input uploads multiple selected files **one at a time**
+  (one request in flight per tab), so a normal multi-select never trips
+  the "busy" refusal. When the job finishes, the action's un-awaited
+  continuation stores the result: all the photo's bytes (original and
+  derivatives) are written **in one transaction together with the
   `processing → ready` flip**, which is conditional on the row still being
-  `processing` (data-model.md photo transitions). A crash therefore leaves
-  a listed `processing` row with no bytes, never an unlisted orphaned
-  original, and the staleness sweep marks it `failed_upload` so the admin
-  can remove it (FR-016).
+  `processing` (data-model.md photo transitions). When the job fails (a
+  decode error, an out-of-memory kill, a crashed worker), the row is set to
+  `failed_upload` with the error, which the library shows. A crash of the
+  whole server leaves a listed `processing` row with no bytes, never an
+  unlisted orphaned original, and the staleness sweep marks it
+  `failed_upload` so the admin can remove it (FR-016).
 - **Rationale**: `sharp`'s prebuilt libvips does **not** decode HEIC
   (HEVC patent licensing), so plain sharp silently fails iPhone uploads,
   which is the exact risk the spec's "budget for it" note flags. WASM
   libheif needs no custom native build, which keeps the Dockerfile simple
   and multi-arch. In our own container the decode cost (a few seconds and
   a few hundred MB peak for a 48 MP photo) is acceptable and documented,
-  because it runs in the worker pool and the main thread stays free;
-  FR-016c's "processing" indicator covers the wait. FR-016e's "keep colour
-  appearance" is the reason the colour profile is read and converted
-  explicitly rather than trusted to a decoder that drops it.
+  because it runs in a separate image process, the main process stays
+  free, and the memory goes back when the job ends; FR-016c's "processing"
+  indicator covers the wait. FR-016e's "keep colour appearance" is the
+  reason the colour profile is read and converted explicitly rather than
+  trusted to a decoder that drops it.
 - **Alternatives considered**: *Custom libvips build with libheif* —
   fastest at runtime but a fragile, slow Docker build and a patent-exposure
   question to answer alone. *Dropping HEIC* — the spec's working default
@@ -336,7 +483,16 @@ constitution amendment says otherwise.
   profiles no phone emits; the refusal message plus logging covers the
   rare case, and the converter can be swapped in later behind the same
   function. *Decoding on the main thread* — stalls the whole site for
-  seconds per HEIC (SC-007, `/healthz`).
+  seconds per HEIC (SC-007, `/healthz`). *A long-lived `worker_threads`
+  pool* (this plan's previous choice) — WASM memory never shrinks in a
+  long-lived thread, an out-of-memory takes down the whole process and the
+  public site with it, and sharp needs special loading order for threads.
+  *Trusting the primary `ispe` for the HEIF cap* — bypassable with a grid
+  descriptor or HEVC tiles that disagree with it (step 2). *Waiting for
+  processing in the upload response* — proxy read timeouts and duplicate
+  retries (above). *Running pre-flight checks in the worker* — every
+  refusal would leave a `processing` row behind that later turns
+  `failed_upload` and needs removing by hand.
 
 ## R9. Image serving and caching
 
@@ -447,16 +603,29 @@ constitution amendment says otherwise.
   serves only a 503 error page while logging store identity and reason.
   **Build**: `react-router build` emits only `dist/client/**` and
   `dist/server/index.js`, so the package's `build` script runs a second
-  step afterwards. **esbuild** bundles `src/cli/seed.ts`,
-  `src/cli/recover.ts` and the server entry `src/server/main.ts` (R17) to
-  `dist/cli/seed.js`, `dist/cli/recover.js` and `dist/main.js`
-  (`--platform=node --format=esm`). The `@tms/*` workspace packages are
-  inlined, so the pruned runtime image needs no TypeScript sources. Native
-  and WASM dependencies (`sharp`, `@node-rs/argon2`, `libheif-js`) and
-  `postgres` stay external and come from the pruned production
-  `node_modules`. CI smoke-runs `node dist/cli/seed.js` in the built image
-  with no seed variables and asserts exit code 2, so a broken bundle fails
-  the PR.
+  step afterwards. **esbuild** bundles five entries
+  (`--platform=node --format=esm`):
+  - the server entry `src/server/main.ts` (R17) → `dist/main.js`;
+  - the image worker `@tms/images`' `src/worker.ts` (R8 step 10) →
+    `dist/images-worker.js`. Vite's SSR build doesn't emit a separate
+    entry for a file that is only started with `fork`, so without this
+    step every upload in the built image would fail when the worker
+    starts, while dev and Vitest (TypeScript sources) still passed;
+  - `src/cli/seed.ts` → `dist/cli/seed.js`;
+  - `src/cli/recover.ts` → `dist/cli/recover.js`;
+  - `src/cli/images-selftest.ts` → `dist/cli/images-selftest.js`, which
+    runs two embedded tiny fixtures (a JPEG and a HEIC grid) through the
+    pool with the same `dist/images-worker.js` the server uses, and exits
+    0 only if both produce derivatives. It reads no env and touches no
+    database.
+  The `@tms/*` workspace packages are inlined, so the pruned runtime image
+  needs no TypeScript sources. Native and WASM dependencies (`sharp`,
+  `@node-rs/argon2`, `libheif-js`) and `postgres` stay external and come
+  from the pruned production `node_modules`. In the built image, CI
+  smoke-runs `node dist/cli/seed.js` with no seed variables and asserts
+  exit code 2, then runs `node dist/cli/images-selftest.js` and asserts
+  exit code 0. A broken bundle or a missing worker entry then fails the PR
+  that introduces it, not T056 several stacks later.
   Seeded accounts get `must_change_password = true` but
   **no** `temp_password_set_at`, so the seeded password does not expire.
   FR-018d lists the passwords that expire after 72 h ("set by another
@@ -527,12 +696,20 @@ constitution amendment says otherwise.
       fresh READ COMMITTED statement) sees that save's reference.
     Removal is a **single transaction**: lock, in-use check, then
     `DELETE FROM photo` (cascading to `photo_version` and `photo_blob`).
+    The in-use check runs for **every** status, not only `ready`. It is
+    one query, and it makes a retry safe by construction.
     There is no persisted `removing` state, because an uncommitted status
     is visible to no one and a committed one could strand a photo if the
     process died before the delete. If the transaction fails it rolls
     back whole, so every version still exists and nothing is half-removed.
     A **separate** follow-up transaction then marks the photo
-    `remove_failed` with the error. That makes it unselectable, and its
+    `remove_failed` with the error. Between the two transactions another
+    admin may save a list that references the photo (it is still `ready`,
+    so that save passes). The marking transaction therefore locks the row
+    `FOR UPDATE`, re-runs the in-use check, and updates conditionally
+    (`UPDATE … WHERE id = $1 AND status = $prior`). If the photo is now in
+    use, it stays at its prior status and the admin sees the usage-list
+    refusal instead. A `remove_failed` photo is unselectable, and its
     only action is retrying the same single-transaction removal. If even
     that marking fails, the photo keeps its prior status with all bytes
     intact and the admin sees the error, so it never ends up stuck.
@@ -552,6 +729,28 @@ constitution amendment says otherwise.
     edit and can't overwrite another admin's newer save. Actions `UPDATE`
     only those columns. Lists are single JSONB columns, so a list is one
     field by construction.
+    **Both hashes are taken over the same normalized representation.**
+    The loader hashes a DB value and the action hashes raw form data, and
+    those differ for untouched fields unless both pass through one
+    normalizer: `subtitle = NULL` renders as `""`; lists are stored as
+    jsonb but posted as repeated inputs (`retailer[0].url`, …); and TipTap
+    re-serializes stored ProseMirror JSON with default attributes and
+    normalized marks. Each form therefore has one field-kind table, and
+    `@tms/domain` owns the normalizer per kind (`normalizeField(kind,
+    value)`):
+    - text: trimmed, `""` → `null`;
+    - lists: parsed into an array of objects with a fixed key order, each
+      string trimmed, rows with every value empty dropped;
+    - rich text: parsed against the bio schema (R10) and re-serialized
+      (`Node.fromJSON(schema, json).toJSON()`), which fills default
+      attributes and orders marks canonically. The save stores this
+      normalized form, so the DB value is canonical already;
+    - photo references: a UUID or `null`.
+    The loader hashes `normalizeField(kind, fromRecord(record))`, and the
+    action hashes `normalizeField(kind, fromFormData(formData))`. A
+    round-trip test (`fromFormData(render(fromRecord(x)))` normalizes to the
+    same value as `fromRecord(x)`) runs for every field kind, so an
+    untouched field can't hash differently from what was loaded.
   - Sign-in throttle (FR-021): the per-email delay slot is claimed
     atomically before the password is verified (R7), so concurrent
     attempts cannot multiply password checks.
@@ -565,7 +764,7 @@ constitution amendment says otherwise.
   `test:integration`, `env:check`, then builds the compose stack and runs
   `test:e2e` against it (`E2E_TARGET=local`). After the image build it
   smoke-runs the bundled seed CLI with no seed variables and asserts exit
-  code 2 (R13). Husky pre-commit runs the fast subset per Rule V.
+  code 2, and the bundled image self-test and asserts exit code 0 (R13). Husky pre-commit runs the fast subset per Rule V.
   **SC-007 is not a PR gate.** A wall-clock p75 on a shared CI runner is
   too noisy to block merges on. It is measured by a separate Playwright
   project (`perf`, Chromium only) that a second workflow runs nightly and
@@ -595,24 +794,57 @@ constitution amendment says otherwise.
   `@react-router/serve`. It is Express with `@react-router/express`'s
   `createRequestHandler` over the framework's server build, as
   `.claude/rules/server-rendering.md` allows ("the framework's server
-  build"). It exists for three things `@react-router/serve` can't do:
+  build"). It exists for the things `@react-router/serve` can't do:
   - **`getLoadContext`**: hands each request a `RouterContextProvider`
-    carrying the socket's remote address (for R7's source derivation)
-    and a per-request CSP nonce.
+    carrying the socket's remote address (for R7's source derivation), a
+    per-request CSP nonce, and the image worker pool (R8 step 10), which
+    `main.ts` creates once with `workerPath` set to the bundled
+    `dist/images-worker.js`.
   - **Request-body limits**, enforced before React Router sees the
     request (below).
-  - **Static assets** served from `dist/client` with long-lived caching.
+  - **Security headers on every response.** React Router calls
+    `entry.server.tsx` only for **document** requests. `.data` responses,
+    resource routes (`/images/*`, `/favicon.ico`, `/robots.txt`, the admin
+    image route) and Express's own responses (static assets, 413s) never
+    pass through it. So an Express middleware that runs first sets
+    `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and
+    `Referrer-Policy: strict-origin-when-cross-origin` on **every**
+    response, and `app.disable('x-powered-by')` drops Express's banner.
+    `nosniff` matters most on the image routes, which serve bytes derived
+    from uploads. Only the nonce CSP is set in `entry.server.tsx`. Each
+    header is set in exactly one place, because the adapter may append
+    response headers rather than replace them, and a duplicated CSP is
+    enforced as the intersection of both.
+  - **Static assets**, split as in React Router's Express template:
+    `app.use('/assets', express.static('dist/client/assets', { immutable:
+    true, maxAge: '1y' }))` for Vite's content-hashed files, and a short
+    `maxAge` (1 h) for the rest of `dist/client`, which holds `public/`'s
+    unhashed copies. Nothing the app serves dynamically lives in
+    `public/`. The bundled default favicon is imported by the
+    `[favicon.ico]` route, and `robots.txt` is a route too. Otherwise
+    `express.static` would answer `/favicon.ico` before React Router, the
+    configured site icon would never appear, and the default would be
+    pinned in browsers. A build check fails when `public/` contains
+    `favicon.ico` or `robots.txt`.
 - **Decision — request-body limits** (the single container also serves
   the public site, so an unauthenticated multi-GB POST must never be
   buffered):
-  1. **Global cap at the server entry**, before routing: `POST
-     /admin/photos/upload` may carry at most **21 MB** (FR-016b's 20 MB
-     file plus multipart overhead), and every other request at most
-     **256 KB**, which is ample for the largest admin form (two
-     rich-text bios). A `Content-Length` over the cap gets **413** at
-     once and the body is never read. Bodies without a declared length
-     (chunked) are wrapped in a byte-counting stream that aborts with 413
-     the moment the cap is crossed.
+  1. **Global cap at the server entry**, before routing: an upload may
+     carry at most **21 MB** (FR-016b's 20 MB file plus multipart
+     overhead), and every other request at most **256 KB**, which is ample
+     for the largest admin form (two rich-text bios). The upload allowance
+     is keyed on the **normalized** path, not a literal string, because
+     the hydrated UI may not post to the literal path. Single fetch sends
+     a client-side route-action submission to `<path>.data`, and React
+     Router matches case-insensitively and with a trailing slash. The
+     normalization lower-cases and percent-decodes the path, drops the
+     query string, strips one trailing `.data`, and strips trailing
+     slashes. A `POST` whose normalized path is `/admin/photos/upload` gets
+     21 MB. Anything the normalization misses fails safe, with the smaller
+     cap. A `Content-Length` over the cap gets **413** at once and the
+     body is never read. Bodies without a declared length (chunked) are
+     wrapped in a byte-counting stream that aborts with 413 the moment the
+     cap is crossed.
   2. **Authentication and the CSRF origin check run before the body is
      read.** They live in route middleware (below), which runs before any
      action and reads only headers and the cookie. Only then does an
@@ -624,6 +856,24 @@ constitution amendment says otherwise.
      20 MB`, `maxFiles: 1`, and a 16 KB cap on non-file fields). Anything
      over the limit is refused with FR-016b's message before the
      pipeline runs.
+  4. **FR-016b's message for files over 21 MB.** A 413 sent while the
+     browser is still sending a large body usually reaches the page as a
+     connection reset or a failed `fetch`, not a readable response, so the
+     server alone can't deliver "a clear message stating the limit":
+     - The upload UI checks `file.size` against `MAX_UPLOAD_BYTES` before
+       sending anything and shows FR-016b's message ("This photo is
+       larger than 20 MB…"). That is the only reliable path. The constant
+       comes from the side-effect-free `@tms/images/limits` subpath, so the
+       client bundle doesn't pull in sharp.
+     - A 413 status or a network failure on an upload request is mapped
+       to the same message.
+     - Without JavaScript, the file input shows "Maximum 20 MB" next to it,
+       and the server's 413 for the upload path is a small HTML page that
+       states the limit and links back to `/admin/photos` (other paths get
+       a plain-text 413). The browser may still show a reset, which is why
+       the visible hint is there.
+     - Behind nginx, an over-limit body gets nginx's own 413 page. T062
+       suggests an `error_page 413` that states the limit.
   Deployment notes (T062) say the TLS-terminating proxy's own body limit
   must allow the 21 MB upload. nginx defaults to `client_max_body_size
   1m`, which would turn every phone-photo upload into a bare 413.
@@ -653,15 +903,61 @@ constitution amendment says otherwise.
     `const grant = getFullViewGrant(context)`. When it is null (gated, or
     the middleware didn't run) the loader returns `{ gated: true }` and
     reads nothing. "Forgot to check" is then a type error, not a leak.
+  - **The `_site.tsx` layout's own loader is covered too.** It feeds the
+    holding page (the author's name) and, for full pages, the header and
+    footer chrome (T040–T042): logo, author name, nav with "Buy the Book"
+    depending on retailer links, copyright, contact email, social links,
+    newsletter URL. If it read chrome unconditionally and left the
+    holding-vs-full choice to the component, all of that would be
+    serialized into the holding page's hydration payload and served by
+    `/_root.data` and `?_routes=routes/_site` before launch. Its return
+    shape is fixed per decision:
+    - `holding` / `unavailable` → exactly `{ decision, authorName }`, read
+      by a dedicated narrow reader (`readHoldingView()`), which returns
+      only what the holding page shows. The site icon needs no data: it is
+      always `/favicon.ico`.
+    - `full` → `{ decision, chrome }`, with the chrome read by
+      grant-taking readers (`readSiteChrome(grant)`).
+  - **The document head on gated requests.** In React Router the leaf
+    route's `meta` replaces its ancestors'. On a gated request each
+    `_site` child's `meta` must itself emit the holding head: the holding
+    `<title>`, `<meta name="robots" content="noindex">` before the first
+    launch, and no book title, description or OG/Twitter tags. Every
+    `_site` child's `meta` starts with a shared `holdingMeta(matches)`
+    helper, which reads the layout's decision and returns the holding head
+    when the decision isn't `full` (or the child's data is
+    `{ gated: true }`). Otherwise quickstart §3's `noindex` check would
+    disappear on `/`.
   - `admin.tsx` layout middleware (the authenticated panel):
-    store-health → `requireAdmin` (a valid session whose account has
-    completed any forced change; otherwise redirect to `/admin/sign-in`
-    or `/admin/change-password` for page requests, 401/403 for data
-    requests and actions) → CSRF origin check on non-GET → `private,
-    no-store` on the response. Each admin child loader and action **also**
-    obtains the admin through `getAdmin(context)`, which throws when the
-    middleware didn't populate it. That is defense in depth, and it makes
-    the guard explicit in every route task.
+    store-health → `requireAdmin` → CSRF origin check on non-GET →
+    `noStore` (`private, no-store` on the response). Each admin child
+    loader and action **also** obtains the admin through
+    `getAdmin(context)`, which throws when the middleware didn't populate
+    it. That is defense in depth, and it makes the guard explicit in every
+    route task. `requireAdmin` without a valid, fully set-up session:
+    - **GET requests, document and `.data` alike**, throw
+      `redirect('/admin/sign-in')` (or `/admin/change-password` while
+      `must_change_password`). Single fetch carries a thrown redirect
+      correctly and reveals nothing (SC-005). A 401 here would show the
+      `ErrorBoundary` ("401") on an admin's open tab whenever FR-018c ends
+      a session on purpose (a password set by another admin, removal,
+      the 30-day lifetime), instead of taking them to sign-in.
+    - **Actions** get a 401 that never redirects, so unsaved input
+      survives: admin edit forms submit through `useFetcher`, and a 401
+      response shows inline "Your session has ended. Sign in again in a
+      new tab, then resubmit." while the form keeps its field values.
+      T046 verifies against the pinned React Router whether a
+      `data({ sessionEnded: true }, { status: 401 })` returned from
+      middleware reaches `fetcher.data`. If it doesn't, admin forms save
+      their unsent values to `sessionStorage` on submit and restore them
+      after re-authentication. Either way the T056 E2E case is the same.
+      A no-JS document POST gets a short 401 page with a sign-in link.
+  - **The CSRF origin refusal is a page, not a bare 403.** An `Origin`
+    that doesn't match `PUBLIC_ORIGIN` (e.g. an owner signing in through
+    `www.example.com`, or `127.0.0.1:3000` locally) gets a 403 page that
+    says "Please sign in at `<PUBLIC_ORIGIN>/admin`". The origin is public,
+    so this reveals nothing. T062 tells operators to 301 every
+    non-canonical host to `PUBLIC_ORIGIN` at the proxy.
   - Routes that must **not** sit under the authenticated layout opt out
     with the flat-routes trailing-underscore convention:
     `admin_.sign-in.tsx`, `admin_.change-password.tsx` and
@@ -669,11 +965,16 @@ constitution amendment says otherwise.
     `admin.tsx`, the guard would redirect an anonymous `GET
     /admin/sign-in` to itself forever, and a `must_change_password`
     session to `/admin/change-password` forever. Each declares its own
-    middleware:
-    - sign-in: store-health + origin check;
-    - change-password: store-health +
+    middleware, and each includes the same shared `noStore` middleware
+    that `admin.tsx` uses. `/admin/change-password` is rendered for a
+    signed-in session (without `no-store`, Back could restore it from the
+    back/forward cache after sign-out), and the sign-in POST response
+    carries the new session's `Set-Cookie`, which a misconfigured shared
+    cache must never store:
+    - sign-in: store-health + `noStore` + origin check;
+    - change-password: store-health + `noStore` +
       `requireSessionAllowingPasswordChange` + origin check;
-    - sign-out: store-health + origin check.
+    - sign-out: store-health + `noStore` + origin check.
     The dashboard moves to `admin._index.tsx`.
   - **Resource routes declare their guards themselves**, since they have
     no UI parent to inherit from. `images.$photoId.$file.ts` and

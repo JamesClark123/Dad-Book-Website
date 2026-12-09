@@ -66,7 +66,7 @@ same row so one `UPDATE` publishes them together (FR-012a).
 | alt_text | text nullable | required (non-whitespace) before the photo is selectable for page uses: cover, headshot, About photo, logo (FR-016d); cannot be cleared while the photo is in such a use (FR-016d) |
 | original_content_type | text | one of image/jpeg, image/png, image/webp, image/avif, image/heic, image/heif, image/x-icon — enforced by magic-byte sniffing, not the client's claim (FR-016c) |
 | original_size_bytes | int | ≤ 20 MB (FR-016b) |
-| width / height | int nullable | the image's dimensions **after** orientation is applied (research R8), written with the `ready` flip; NULL for ICO uploads (which are usable only as the site icon). Header-declared size must be ≤ 100 MP for HEIC/HEIF and ≤ 210 MP otherwise, or the upload is refused before decoding (research R8). `width < 320` photos are accepted but selectable **only** as the logo or site icon; cover, headshot, About photos, and share images require `width ≥ 320`, re-checked inside the save transaction |
+| width / height | int nullable | the image's dimensions **after** orientation is applied (research R8), written with the `ready` flip; NULL for ICO uploads (which are usable only as the site icon). Header-declared size must be ≤ 64 MP for HEIC/HEIF (the largest of the primary `ispe`, the grid output size, and tile count × tile size, with HEVC coded sizes matching `ispe`) and ≤ 210 MP otherwise, or the upload is refused by pre-flight, before any row is inserted (research R8). `width < 320` photos are accepted but selectable **only** as the logo or site icon; cover, headshot, About photos, and share images require `width ≥ 320`, re-checked inside the save transaction |
 | error | text nullable | why `failed_upload` / `remove_failed` (FR-016) |
 | created_at / updated_at | timestamptz | |
 
@@ -106,9 +106,14 @@ photo query and never exposes the table to callers.
 
 **Photo state transitions (FR-016)**
 
-- A row is inserted with `processing` and committed **before** the
-  pipeline runs; no bytes are stored yet, so no stored version can exist
-  without a listed photo.
+- A row is inserted with `processing` and committed only **after** the
+  upload passes pre-flight (research R8 steps 1–5: type, header
+  dimensions, colour, ICO structure, a reserved queue slot) and **before**
+  the decode/encode runs. A pre-flight refusal inserts nothing, so a
+  refused upload never leaves a row to time out and remove by hand. No
+  bytes are stored with the row, so no stored version can exist without a
+  listed photo. The upload response returns once the row is committed;
+  the job's result is stored when it finishes.
 - `processing → ready`: one transaction inserts every version row and blob
   (original included) and flips the status with
   `UPDATE photo SET status = 'ready', width = …, height = … WHERE id = $1
@@ -125,7 +130,9 @@ photo query and never exposes the table to callers.
   are held). If generation fails, the save fails — `site_icon_photo_id`
   never references a photo without an `icon` variant, and the photo simply
   stays `ready` without one.
-- `processing → failed_upload`: processing failed or was abandoned. Because
+- `processing → failed_upload`: processing failed (a decode error, the
+  image worker process killed for running out of memory, or a crash;
+  `error` records which) or was abandoned. Because
   bytes are written only with the `ready` flip, a failed or abandoned
   upload has stored nothing; the row stays listed as failed (not
   selectable) until the admin removes it (FR-016). A crash or restart
@@ -133,21 +140,30 @@ photo query and never exposes the table to callers.
   photo-library reads) marks any `processing` row older than 15 minutes as
   `failed_upload` (`UPDATE … WHERE status = 'processing' AND created_at <
   now() - interval '15 minutes'`) — abandoned uploads always become
-  removable, never stuck "still processing". (The worker pool's bounded
-  queue keeps a legitimate upload's wait far below 15 minutes.)
+  removable, never stuck "still processing". (The image worker's bounded
+  queue, one job at a time with at most 4 waiting, keeps a legitimate
+  upload's wait far below 15 minutes.)
 - **Removal** (`ready`, `failed_upload`, or `remove_failed` → deleted) is
   **one transaction**: lock the photo `FOR UPDATE`, run the in-use check
-  (`ready` photos only — `failed_upload`/`remove_failed` are never
-  selectable, so never in use; FR-016a), then `DELETE FROM photo`, which
+  for **every** status (one query; `failed_upload`/`remove_failed` aren't
+  selectable, but checking regardless makes a retry safe by construction;
+  FR-016a), then `DELETE FROM photo`, which
   cascades to every `photo_version` and `photo_blob` row (FR-016). There is
   no persisted `removing` state: uncommitted, it would be visible to no
   one; committed before the delete, a crash in between would strand the
   photo with no sweep to rescue it (research R15).
 - **Removal failure → `remove_failed`**: the delete transaction rolled back,
-  so every version still exists. A **separate** transaction then sets
-  `status = 'remove_failed'` and `error`, so the photo stays listed, marked,
-  and unselectable, and the only action is retrying the same removal
-  transaction (FR-016). If even that marking transaction fails, the photo
+  so every version still exists. A **separate** transaction then locks
+  the photo `FOR UPDATE`, re-runs the in-use check, and sets
+  `status = 'remove_failed'` and `error` conditionally (`UPDATE … WHERE
+  id = $1 AND status = $prior`), so the photo stays listed, marked, and
+  unselectable, and the only action is retrying the same removal
+  transaction (FR-016). If another admin's save started using the photo
+  between the two transactions, the marking re-check finds it in use and
+  leaves the photo at its prior status, and the admin sees the usage-list
+  refusal. Without that re-check, the photo would be in use yet
+  unselectable, and a retry could delete it from under an `about_photos`
+  list, which has no FK. If even that marking transaction fails, the photo
   keeps its prior status with all its bytes intact and the admin sees the
   error — it can never be left half-removed or stuck.
 - Photos are selectable for a use only when `status = ready`, with alt
@@ -251,4 +267,9 @@ under half the /64 cap, as FR-021 requires. Counts persist across restarts
   carries an `orig_<field>` hash of what it loaded and the server diffs
   (`changedFields()`, research R15), so the rule holds without JavaScript
   and for stale tabs; `retailer_links`, `social_links`, and `about_photos`
-  are single jsonb columns, so each list is one field.
+  are single jsonb columns, so each list is one field. Both the loaded and
+  the submitted value pass through the same per-kind normalizer before
+  hashing (text trimmed with `""` → null, lists in a fixed key order with
+  empty rows dropped, rich text re-serialized through its schema), and
+  rich text is stored in that normalized form, so an untouched field
+  always hashes the same as what was loaded.

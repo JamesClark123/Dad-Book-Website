@@ -56,6 +56,9 @@ which is why the weak-password refusal above had to be demonstrated first.
 - `curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/admin/sign-in`
   → `200` (sign-in sits outside the guarded admin layout, so no redirect
   loop).
+- Use `http://localhost:3000`, the local `PUBLIC_ORIGIN`: signing in
+  through `http://127.0.0.1:3000` is refused by the origin check, with a
+  page naming the right address (contracts/http.md).
 - Sign in at `/admin/sign-in` with the seeded credentials → forced to
   `/admin/change-password` (FR-018d); until the password is changed, every
   other admin URL redirects back and every data mutation is refused.
@@ -65,7 +68,10 @@ which is why the weak-password refusal above had to be demonstrated first.
 
 ## 4. Enter launch content and launch (FR-011d)
 
-In `/admin`: upload a cover and headshot (JPEG and a real iPhone HEIC; the
+In `/admin`: upload a cover and headshot through the photo library. Each
+is listed as processing at once and turns ready a few seconds later, and
+choosing a file over 20 MB shows the 20 MB message without uploading.
+Use a JPEG and a real iPhone HEIC (the
 HEIC displays upright — not double-rotated — with no GPS metadata in any
 served variant — `exiftool` on a downloaded variant shows none — and its
 colours match the photo on the phone rather than looking dull, since its
