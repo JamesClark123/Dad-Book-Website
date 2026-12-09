@@ -291,7 +291,13 @@ constitution amendment says otherwise.
          exp-Golomb parse after `profile_tier_level`) and the **conformance
          window** that follows it (`conformance_window_flag` and the four
          offsets, scaled by `SubWidthC`/`SubHeightC` for the chroma
-         format). The coded size is a multiple of the minimum coding block
+         format: `SubWidthC`/`SubHeightC` = 1/1 for `chroma_format_idc` 0
+         (monochrome, common for alpha planes), 2/2 for 1 (4:2:0, what
+         phones write), 2/1 for 2 (4:2:2)). `chroma_format_idc` **3**
+         (4:4:4) is refused as an unsupported format: its SPS carries an
+         extra `separate_colour_plane_flag` before the size fields, no
+         phone writes it, and the walker only accepts what it was tested
+         on. The coded size is a multiple of the minimum coding block
          (8), so any image whose size isn't is legitimately cropped: a
          single-image HEIF at a non-aligned size, an edited and re-saved
          photo, an alpha plane. The **cropped** size must equal the item's
@@ -300,8 +306,15 @@ constitution amendment says otherwise.
          that is the output size (the primary `ispe`, which must equal it).
          libheif allocates the canvas at that size and decodes the tiles
          one at a time, each bounded by the tile limit above. For a single
-         `hvc1` primary, it is the **coded** size (never smaller than
-         `ispe`). Padded tile area (tile count × tile size) is **not**
+         (non-grid) `hvc1` item, the primary or an alpha, libde265 decodes
+         the whole picture into its own buffer and libheif copies it, so a
+         single picture costs more per pixel than a grid. Its **coded** size
+         (never smaller than `ispe`) is therefore capped lower, at
+         `MAX_HEIF_SINGLE_PIXELS` = 35,651,584: HEVC level 6.2's
+         `MaxLumaPs`, the largest picture any conforming encoder writes.
+         Phones and cameras switch to grids well below it, so only a
+         hand-crafted file reaches it. The 64 MP cap applies to grids.
+         Padded tile area (tile count × tile size) is **not**
          compared with the cap: Apple's 512-pixel tiles overshoot the
          output by up to 511 pixels in each direction, so a ~63 MP iPhone
          panorama (e.g. 16000 × 3936 → 32 × 8 tiles = 16384 × 4096 =
@@ -324,15 +337,20 @@ constitution amendment says otherwise.
          `16 ≤ largesize ≤ remaining`. `size = 0` ("to the end") is allowed
          only for a top-level box, where it means to the end of the file.
          Every loop therefore advances by at least 8 bytes;
-       - at most **10,000** boxes are visited per file;
+       - at most **10,000** boxes are visited per file. The walker
+         counts its work (boxes visited plus bytes read) and returns the
+         count with its result, so the fuzz tests bound it
+         deterministically rather than by wall-clock time;
        - every count (`entry_count`, `item_count`, `ipma` association
          counts, `iref` reference counts, `hvcC` array and NAL counts) is
          checked against the bytes remaining, as count × the entry's
          minimum size, **before** the loop runs;
-       - item references are resolved by id lookup in a map, one level
-         only (grid → tiles, primary → alpha). A self-referencing or
-         cyclic `dimg` can't recurse, and it fails the "tiles are `hvc1`"
-         rule;
+       - item references are resolved by id lookup in a map, and only
+         these three shapes are followed: primary grid → its tiles,
+         primary → its alpha, alpha grid → its tiles. Nothing else is
+         followed, so no chain is longer than primary → alpha grid →
+         alpha tiles. A self-referencing or cyclic `dimg` can't recurse,
+         and it fails the "tiles are `hvc1`" rule;
        - the SPS reader works inside the NAL's own length,
          `sps_max_sub_layers_minus1` must be ≤ 6, and `ue(v)` refuses
          more than 31 leading zero bits.
@@ -386,8 +404,10 @@ constitution amendment says otherwise.
      bounded queue is full, or the server is shutting down, the upload is
      refused with "the server is busy processing photos, try again in a
      minute" (HTTP 503 + `Retry-After: 5`). That refusal is the server's
-     safety valve. The library's uploader waits and resends instead of
-     showing it (see "Upload order and acceptance" below). Only after
+     safety valve. The library's uploader checks for a free slot before
+     sending, so it rarely meets this refusal, and waits rather than
+     showing it when it does (see "Upload order and acceptance" below).
+     Only after
      steps 1–5 pass does the upload action insert the `processing` row and
      hand the job over. If the insert fails, the slot is released and the
      temp file deleted.
@@ -499,8 +519,16 @@ constitution amendment says otherwise.
      `'advanced'` serialization still copies whole buffers through the
      pipe. So:
      - The upload's multipart parser streams the file part straight to a
-       per-upload directory under `os.tmpdir()/tms-images/` (an
-       `uploadHandler`), so the main process never holds the 20 MB body.
+       per-upload directory (an `uploadHandler`), so the main process
+       never holds the 20 MB body. The directory is created with `mkdtemp`
+       (mode 0700) under the pool's own root (below), and the file inside
+       it always has the fixed name `input`. The client's filename is
+       attacker-controlled and is never part of any path. The action owns
+       the directory in a `try/finally` from `mkdtemp` until it hands the
+       job over, and the handoff passes ownership to the pool. A parse that
+       fails first (the parser's `MaxFileSizeExceededError`, the body
+       limit's 413 abort, a client that disconnects mid-upload) therefore
+       leaves no partial file behind.
        Pre-flight reads headers from that file (sharp `metadata()` by path,
        the walker through positional reads). The directory is the
        container's writable layer on disk, **not** a `tmpfs`, whose pages
@@ -511,12 +539,25 @@ constitution amendment says otherwise.
        whether `oom_score_adj` was set). The child writes each derivative
        to a file in the job directory.
      - The parent reads the files **one at a time** into the `ready`
-       transaction, so at most one file's bytes (the ≤ 20 MB original at
-       worst) are in the main process at once.
+       transaction, so at most one file is in the main process at once.
+       That file still costs more than its size: postgres-js sends
+       parameters as text and encodes a `bytea` Buffer as `\x` plus hex,
+       so the ≤ 20 MB original becomes a ~40 MB string and another ~40 MB
+       in the outgoing message, about 100 MB transient in all, and the
+       encoding runs on the main event loop. This is the main process's
+       largest allocation in the upload path, so the parent measurement
+       below spans this transaction against a real Postgres.
      - The job directory is deleted in a `finally` whether the job
-       succeeds, fails or is refused, and the pool deletes every leftover
-       directory under `tms-images/` when it is created at startup (no job
-       can be running then).
+       succeeds, fails or is refused.
+     - **Each pool has its own temp root**, passed in explicitly like
+       `workerPath` (`tmpRoot`), and the pool only ever deletes inside it.
+       When it is created, it empties that root, since leftovers there can
+       only come from a crash of the same owner. The server entry passes
+       `os.tmpdir()/tms-images/server`, which only the one server process
+       in the container uses. Tests and the `images-selftest` CLI pass a
+       fresh `mkdtemp` root and remove it afterwards, so parallel Vitest
+       files and a self-test run with `compose exec` beside a live
+       server never touch each other's jobs.
      - The main process calls `sharp.cache(false)`, since it only reads
        metadata, so libvips' operation cache doesn't hold memory there.
      **The detached job's lifecycle.** The upload responds before the job
@@ -536,8 +577,9 @@ constitution amendment says otherwise.
        WASM decode spinning on a bitstream that passed pre-flight, a
        deadlock in sharp) would block the queue forever. The pool
        `SIGKILL`s a job's child after `IMAGE_JOB_TIMEOUT_MS = 180_000`, a
-       constant set well above a measured 64 MP decode (T013b asserts the
-       budget fixture finishes within a third of it). The row becomes
+       constant set well above a measured 64 MP decode (the coverage-free
+       perf run asserts the budget fixtures finish within a third of it;
+       see the memory budget below). The row becomes
        `failed_upload` with a typed `timeout` error, and the next job
        starts.
      - **Every failure write is conditional.** Like the `ready` flip,
@@ -545,15 +587,28 @@ constitution amendment says otherwise.
        `UPDATE … WHERE id = $1 AND status = 'processing'`, so a late
        failure can't overwrite what the sweep or an admin did to the row
        in the meantime.
-     - **Shutdown drains rather than drops.** On `SIGTERM` the server entry
-       closes the pool to new jobs (pre-flight then answers "busy"), marks
-       every **queued** job's row `failed_upload` ("interrupted by a server
-       restart; upload it again") and deletes its temp file, and gives the
-       running job up to 20 s to finish. It then kills the job if it is
-       still running, marks it the same way, closes the HTTP server and
-       the database pool, and exits. Compose's `stop_grace_period: 30s`
-       (T026) covers this. The admin sees the interrupted rows as failed
-       at once, instead of polling a "processing" row for 15 minutes.
+     - **Shutdown drains jobs, not just the child.** The pool counts a job
+       as live from its slot reservation (step 5) until its continuation
+       settles: the action hands the continuation's promise to the pool
+       with the job, and a reservation released without a job ends at the
+       release. On `SIGTERM` the server entry, in order:
+       1. stops accepting connections (`server.close()` plus
+          `server.closeIdleConnections()`) and closes the pool to new
+          reservations (pre-flight then answers "busy");
+       2. fails every queued job, and every reservation not yet handed
+          over, as `interrupted` ("interrupted by a server restart; upload
+          it again"), so their continuations mark the rows `failed_upload`
+          and delete the temp files;
+       3. waits for every live job's continuation to settle, killing the
+          running child at 20 s (marked the same way), so a job whose
+          child has already exited still finishes its `ready` transaction;
+       4. ends the database pool **last**, then exits.
+       A hard deadline exits at 27 s whatever is still open (an upload
+       still streaming over a slow link, say), inside Compose's
+       `stop_grace_period: 30s` (T026). A row that deadline cuts off is
+       left `processing` for the sweep. The admin sees interrupted rows as
+       failed at once, instead of polling a "processing" row for
+       15 minutes.
      - **No orphaned children.** The child exits when its IPC channel
        disconnects (`process.on('disconnect', …)`), so a crashed or
        restarted parent (dev watch restarts, Vitest teardown) never leaves
@@ -569,21 +624,33 @@ constitution amendment says otherwise.
      64 MP cap: the 20 MB input plus decoded 8-bit 4:2:0 planes (≈ 100 MB)
      and RGBA (≈ 256 MB) inside WASM, the RGBA handed to sharp (≈ 256 MB),
      and sharp's working set. That is about 0.7 GB for the image process.
-     The main process (SSR, postgres-js, one file at a time read back from
-     disk) is expected to add about 0.25 GB, and that share is measured
-     too, not assumed. T013b runs a synthetic HEIC grid of exactly
-     `MAX_HEIF_PIXELS`, built from the largest allowed tiles (the worst
-     case), through the real worker process. Before exiting, the child
+     The main process (SSR, postgres-js, the hex-encoded original in the
+     `ready` transaction) is expected to add about 0.25 GB, and that share
+     is measured too, not assumed. T013b runs **two** synthetic HEICs
+     through the real worker process, one per allocation shape: a grid of
+     exactly `MAX_HEIF_PIXELS` built from 4096-pixel tiles, and a single
+     `hvc1` of exactly `MAX_HEIF_SINGLE_PIXELS`. Before exiting, the child
      reports its peak RSS (`process.resourceUsage().maxRSS`), and the test
-     fails above `HEIF_PEAK_BUDGET_MB = 700`. The same test records the
+     fails if either exceeds `HEIF_PEAK_BUDGET_MB = 700`. The larger of
+     the two is the image peak. The timing measurements are kept out of
+     the per-PR suites, which run under v8 coverage on shared runners
+     where wall-clock gates flake. A `*.perf.test.ts` file per package,
+     run by a `test:perf` script with coverage off in T003's nightly
+     `perf` workflow, asserts that each budget fixture finishes within a
+     third of the job timeout (`@tms/images`), and records the
      **parent's** RSS delta and event-loop delay
      (`perf_hooks.monitorEventLoopDelay`) across the pre-flight, handoff
-     and read-back of a 20 MB upload, and fails if the p99 delay reaches
-     50 ms. T003's smoke step records the built container's idle memory
-     (cgroup `memory.current` after boot and a few public requests). The
-     T062 deployment notes state the container floor from the **sum of
-     the measured numbers**: idle main process + parent handoff delta +
-     image peak + 15% headroom. At the 64 MP cap that is expected to be
+     and `ready` transaction of a 20 MB upload against test Postgres with
+     the real postgres-js client (`@tms/web`), failing at a p99 delay of
+     50 ms or more. If that delay or delta comes out too high, the
+     original is streamed into its `photo_blob` row with `COPY … FROM
+     STDIN` instead of being bound as a parameter, an implementation-phase
+     change behind the same T019 function. T003's smoke step records the
+     built container's idle memory (cgroup `memory.current` after boot
+     and a few public requests). The T062 deployment notes state the
+     container floor from the **sum of the measured numbers**: idle main
+     process + parent `ready`-transaction delta + image peak + 15%
+     headroom. At the 64 MP cap that is expected to be
      **≥ 1 GB**, and T062 states the measured figure if it comes out
      higher. A 100 MP cap would
      put the image process alone at roughly 1–1.4 GB and need a ≥ 2 GB
@@ -604,37 +671,63 @@ constitution amendment says otherwise.
     file at a time no longer keeps a multi-select under the queue limit:
     ten iPhone photos would fill the worker and its 4-slot queue by the
     fifth file. The library's uploader therefore sends selected files one
-    at a time (one request in flight per tab) **and is queue-aware**:
-    - A successful upload response includes `queueSlotsFree`. When it is
-      0, the uploader holds the next file until the library's next
-      revalidation shows one of this tab's uploads has left `processing`,
-      or 5 s pass, whichever comes first.
-    - A "busy" 503 isn't shown as an error. The uploader keeps that file
-      and the rest client-side, shows "Waiting for the server… (N photos
-      left)", waits `Retry-After`, and resends.
-    - Only after **5 minutes** of continuous "busy" for one file (the
-      queue isn't draining, e.g. a long run of uploads from another admin)
-      does it show the busy message, listing the files that weren't sent
-      so the admin can retry them.
+    at a time (one request in flight per tab) **and checks for a free
+    slot before sending**, so a busy server costs a short wait, not a
+    re-sent 20 MB body:
+    - The library loader returns `queueSlotsFree` (read from the pool in
+      load context), and so does every upload response. The uploader
+      sends the next file only when the freshest of those two values is
+      above 0. Otherwise it waits for the next revalidation, which runs
+      every 2 s while files are waiting (see Polling).
+    - A "busy" 503 now means another tab or admin took the slot first.
+      It isn't shown as an error: the uploader keeps that file and the
+      rest client-side, shows "Waiting for the server… (N photos left)",
+      waits `retryAfterSeconds`, and then applies the same free-slot
+      check before resending.
+    - Only after **5 minutes** of waiting for one file (the queue isn't
+      draining, e.g. a long run of uploads from another admin) does it
+      show the busy message. That time counts only while the tab is
+      visible, so a phone tab returning from the background doesn't trip
+      it at once.
+    - The files not yet sent stay listed on the page while they wait.
+      While that list isn't empty, the page registers a `beforeunload`
+      prompt, and the route blocks in-app navigation with `useBlocker`
+      ("N photos haven't been uploaded yet. Leave anyway?"), so leaving
+      the library doesn't silently drop them.
     The busy refusal stays the server's safety valve rather than something
     a normal multi-select hits.
-  - **Without JavaScript (or before hydration) the upload uses
-    post/redirect/get.** `admin.photos.upload.ts` is a resource route, so
-    answering a browser's document POST with data would show the admin a
-    raw payload. A document submission (`Sec-Fetch-Mode: navigate`) gets a
-    **303** instead: to `/admin/photos?uploaded=1` on success, or to
+  - **The uploader's transport is `fetch()`, not `useFetcher`.** It needs
+    the HTTP status (a 413 from the body limit is an HTML page that React
+    Router's data decoding can't read) and the retry delay. It posts to
+    `/admin/photos/upload` with an `X-Requested-With: tms-uploader`
+    header and gets one JSON contract on every outcome the action
+    produces: `{ ok, code, photo?, queueSlotsFree, retryAfterSeconds? }`,
+    with the retry delay in the body as well as in `Retry-After`. A 413,
+    a 401 (session ended, shown inline as for the edit forms) and a
+    network failure are handled by status or exception. After each
+    settled upload, the uploader calls `useRevalidator().revalidate()`.
+  - **Everything else gets post/redirect/get.** `admin.photos.upload.ts`
+    is a resource route, so answering a browser's document POST with data
+    would show the admin a raw payload. Only a request carrying the
+    uploader's header gets JSON. Any other POST (no JavaScript, before
+    hydration, or a browser or proxy that omits Fetch Metadata headers)
+    gets a **303**: to `/admin/photos?uploaded=1` on success, or to
     `/admin/photos?uploadError=<code>` on a refusal, where `<code>` is
     one of a fixed set (`too-large`, `type`, `pixels`, `colour`, `icon`,
     `busy`, `invalid`). The library renders that code's FR-016b/c message
-    and never reflects free text from the URL. Fetcher submissions keep
-    the data response (with its status codes).
-  - **Polling.** While any row is `processing`, the library revalidates
-    every 2 s (`useRevalidator`), but only while
-    `document.visibilityState === 'visible'`. It resumes on
-    `visibilitychange`, and stops once no `processing` row is younger
-    than the sweep's 15-minute window, so a tab left open across a
-    restart doesn't poll for 15 minutes. Without JavaScript, the page
-    says to refresh.
+    and never reflects free text from the URL. Once hydrated, the route
+    drops the parameter with a `replace` navigation, so a reload or
+    Back→Forward doesn't show the banner again.
+  - **Polling.** While any row is `processing`, or the uploader has files
+    waiting, the library revalidates every 2 s (`useRevalidator`), but
+    only while `document.visibilityState === 'visible'`. It resumes on
+    `visibilitychange`. The loader returns `pollWhileProcessing`, true
+    when a `processing` row is younger than the sweep's 15-minute window
+    by the **database's** clock, and polling for processing rows stops
+    when it is false. A tab left open across a restart therefore doesn't
+    poll for 15 minutes, and a phone with a wrong clock can't stop
+    polling too early or keep polling forever. Without JavaScript, the page says to
+    refresh.
   When the job finishes, the action's un-awaited
   continuation stores the result: all the photo's bytes (original and
   derivatives) are written **in one transaction together with the
@@ -645,7 +738,12 @@ constitution amendment says otherwise.
   being `processing`, and the library shows it. A crash of the
   whole server leaves a listed `processing` row with no bytes, never an
   unlisted orphaned original, and the staleness sweep marks it
-  `failed_upload` so the admin can remove it (FR-016).
+  `failed_upload` so the admin can remove it (FR-016). The sweep skips
+  every photo the live pool still holds (`pool.activeIds()`, exact with
+  one server process): with a 180 s job timeout and 4 jobs waiting, a
+  legitimate job can finish close to 15 minutes after its row was
+  created, and the sweep must not fail a photo that is only waiting its
+  turn.
 - **Rationale**: `sharp`'s prebuilt libvips does **not** decode HEIC
   (HEVC patent licensing), so plain sharp silently fails iPhone uploads,
   which is the exact risk the spec's "budget for it" note flags. WASM
@@ -810,7 +908,8 @@ constitution amendment says otherwise.
   - `src/cli/recover.ts` → `dist/cli/recover.js`;
   - `src/cli/images-selftest.ts` → `dist/cli/images-selftest.js`, which
     runs two embedded tiny fixtures (a JPEG and a HEIC grid) through the
-    pool with the same `dist/images-worker.js` the server uses, and exits
+    pool with the same `dist/images-worker.js` the server uses (and its
+    own `mkdtemp` temp root, so it never touches a live server's jobs), and exits
     0 only if both produce derivatives **and** the worker reports that its
     `oom_score_adj` write succeeded (R8 step 10). It reads no env and
     touches no database.
@@ -969,7 +1068,9 @@ constitution amendment says otherwise.
     **wrote** (from `changedFields()`). On a successful fetcher response
     the form replaces exactly those entries in its snapshot, which are
     now what those inputs show, and leaves every other entry alone. A
-    field refused by validation isn't written, so its entry stays too.
+    save is all-or-nothing (contracts/http.md Error semantics): a
+    validation failure writes nothing and returns no `savedHashes`, so it
+    changes no entry.
     The snapshot is re-taken only when the form remounts, i.e. a
     navigation away and back or a reload, when values and hashes come
     from the same loader data again. A no-JS document POST re-renders the
@@ -1006,7 +1107,10 @@ constitution amendment says otherwise.
   - asserts the p75 is ≤ 2.5 s, retrying the whole sample once before
     failing.
   The PR-gating E2E run excludes it (`--project` list), so Rule V's
-  every-PR E2E stays deterministic.
+  every-PR E2E stays deterministic. The same workflow runs
+  `pnpm -r run test:perf`: the image pipeline's timing measurements
+  (R8 step 10), in `*.perf.test.ts` files that the coverage-gated
+  `test:unit`/`test:integration` runs exclude, run with coverage off.
 - **Rationale**: Mandated by `verification-before-merge.md`; the stack
   build doubles as the Rule VII "bootable with one command" check.
 - **Alternatives considered**: *A timing assertion inside the PR E2E run*

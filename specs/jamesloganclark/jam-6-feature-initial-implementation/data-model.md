@@ -66,7 +66,7 @@ same row so one `UPDATE` publishes them together (FR-012a).
 | alt_text | text nullable | required (non-whitespace) before the photo is selectable for page uses: cover, headshot, About photo, logo (FR-016d); cannot be cleared while the photo is in such a use (FR-016d) |
 | original_content_type | text | one of image/jpeg, image/png, image/webp, image/avif, image/heic, image/heif, image/x-icon — enforced by magic-byte sniffing, not the client's claim (FR-016c) |
 | original_size_bytes | int | ≤ 20 MB (FR-016b) |
-| width / height | int nullable | the image's dimensions **after** orientation is applied (research R8), written with the `ready` flip; NULL for ICO uploads (which are usable only as the site icon). Header-declared size must be ≤ 64 MP for HEIC/HEIF (a grid's output size, which must equal the primary `ispe`, or a single image's HEVC coded size; grid tiles ≤ 4096×4096 each and consistent with the output; every decoded HEVC item's conformance-cropped size equal to its `ispe`. Padded tile area isn't capped, so ~63 MP panoramas fit) and ≤ 210 MP otherwise, or the upload is refused by pre-flight, before any row is inserted (research R8). `width < 320` photos are accepted but selectable **only** as the logo or site icon; cover, headshot, About photos, and share images require `width ≥ 320`, re-checked inside the save transaction |
+| width / height | int nullable | the image's dimensions **after** orientation is applied (research R8), written with the `ready` flip; NULL for ICO uploads (which are usable only as the site icon). Header-declared size must be ≤ 64 MP for HEIC/HEIF (a grid's output size, which must equal the primary `ispe`; a single, non-grid HEVC image's coded size must be ≤ 35,651,584, HEVC level 6.2's maximum picture; grid tiles ≤ 4096×4096 each and consistent with the output; every decoded HEVC item's conformance-cropped size equal to its `ispe`. Padded tile area isn't capped, so ~63 MP panoramas fit) and ≤ 210 MP otherwise, or the upload is refused by pre-flight, before any row is inserted (research R8). `width < 320` photos are accepted but selectable **only** as the logo or site icon; cover, headshot, About photos, and share images require `width ≥ 320`, re-checked inside the save transaction |
 | error | text nullable | why `failed_upload` / `remove_failed` (FR-016) |
 | created_at / updated_at | timestamptz | |
 
@@ -143,10 +143,12 @@ photo query and never exposes the table to callers.
   mid-upload leaves the row `processing`, so an opportunistic sweep (run on
   photo-library reads) marks any `processing` row older than 15 minutes as
   `failed_upload` (`UPDATE … WHERE status = 'processing' AND created_at <
-  now() - interval '15 minutes'`) — abandoned uploads always become
-  removable, never stuck "still processing". (The image worker's bounded
-  queue, one job at a time with at most 4 waiting, keeps a legitimate
-  upload's wait far below 15 minutes.)
+  now() - interval '15 minutes' AND id <> ALL($live)`) — abandoned uploads
+  always become removable, never stuck "still processing". `$live` is the
+  image pool's `activeIds()`: with one job at a time, 4 waiting and a
+  180 s job timeout, a legitimate job can finish close to 15 minutes after
+  its row was created, so the sweep skips every photo the pool still holds
+  (exact, since one server process owns the pool; research R8).
 - **Removal** (`ready`, `failed_upload`, or `remove_failed` → deleted) is
   **one transaction**: lock the photo `FOR UPDATE`, run the in-use check
   for **every** status (one query; `failed_upload`/`remove_failed` aren't
