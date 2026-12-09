@@ -204,7 +204,9 @@ lossless 4:4:4 HEICs, are refused with an "export it as JPEG" message) — plus 
 container memory** requirement. The HEIF cap and the memory floor are a
 pair: 64 MP fits the ≥ 1 GB floor (CI measures the image process's peak
 against a 700 MB budget for both HEIC shapes, plus the main process's
-share across the photo's database write); keeping 100 MP would need a
+share across the photo's database write; if a fixture with a transparent
+background can't fit, transparent HEICs above a measured size are refused
+with an "export it as PNG" message); keeping 100 MP would need a
 ≥ 2 GB container. The working default is 64 MP with 1 GB. The **seeded
 password does not expire** (spec-literal:
 FR-018d's 72 h rule lists another admin, recovery, and storage, not

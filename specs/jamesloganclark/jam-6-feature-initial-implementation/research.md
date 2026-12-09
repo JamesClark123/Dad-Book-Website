@@ -602,7 +602,14 @@ constitution amendment says otherwise.
        with the job, and a reservation released without a job ends at the
        release. On `SIGTERM` the server entry, in order:
        1. closes the pool to new reservations (`pool.close()`; pre-flight
-          then answers "busy");
+          then answers "busy"). From then on the pool reports **zero free
+          slots**, so `queueSlotsFree` is 0 in the slot-check `GET` and in
+          every upload response, even after step 2 empties the queue. An
+          uploader with files waiting keeps polling that cheap `GET`
+          instead of re-sending a 20 MB body that pre-flight would refuse.
+          Once step 4 closes the listener, its next check fails as a
+          network error, the queue pauses, and Resume reaches the new
+          process;
        2. fails every queued job, and every reservation not yet handed
           over, as `interrupted` ("interrupted by a server restart; upload
           it again"), so their continuations mark the rows `failed_upload`
@@ -653,9 +660,19 @@ constitution amendment says otherwise.
      reports its peak RSS (`process.resourceUsage().maxRSS`), and the test
      fails if either exceeds `HEIF_PEAK_BUDGET_MB = 700`. The larger of
      the two is the image peak. If a fixture with alpha can't fit the
-     budget, alpha is refused on HEICs above `MAX_HEIF_SINGLE_PIXELS`
-     (alpha HEICs come from exports of transparent PNGs, not cameras), an
-     implementation-phase change to the pre-flight caps. The timing measurements are kept out of
+     budget, the fallback is a pre-flight cap on HEICs **with an alpha**,
+     set per fixture (alpha HEICs come from exports of transparent PNGs,
+     not cameras): if the grid fixture is over, alpha is refused on grids
+     above `MAX_HEIF_SINGLE_PIXELS`; if the single-picture fixture is
+     over, alpha is refused on single pictures above a lower size that
+     T013b measures to fit (the "above 35.6 MP" rule alone would not
+     cover it, since that fixture is exactly 35.6 MP). Either refusal
+     uses its own code, `heic-alpha`, and message: "This HEIC has a
+     transparent background and is too large to process with it. Export
+     it as PNG and upload that." (PNG, not JPEG, because JPEG drops the
+     transparency.) The code exists only if CI shows the fallback is
+     needed, and the PR's HEIC sign-off item names it as a conditional
+     refusal. The timing measurements are kept out of
      the per-PR suites, which run under v8 coverage on shared runners
      where wall-clock gates flake. A `*.perf.test.ts` file per package,
      run by a `test:perf` script with coverage off in T003's nightly
@@ -727,15 +744,56 @@ constitution amendment says otherwise.
       blocker would see. The queue keeps its files across in-app
       navigation, so there's no `useBlocker` prompt. While the list isn't
       empty, the store registers a `beforeunload` prompt, so closing or
-      reloading the page doesn't silently drop them.
+      reloading the page doesn't silently drop them. Its lifecycle:
+      - **Server rendering.** Importing the module has no side effects.
+        The store is created lazily in the browser on the first enqueue,
+        and only then touches `window` (`beforeunload`,
+        `visibilitychange`). Components read it through
+        `useSyncExternalStore`, whose `getServerSnapshot` returns an
+        empty queue, so SSR of `/admin/photos` neither throws nor shares
+        state between requests, and hydration matches.
+      - **The library isn't mounted.** The store keeps sending in the
+        background across in-app navigation, and keeps each file's
+        outcome (a refusal such as `pixels`, the busy message, a pause)
+        until the library shows it. Route revalidation is not the
+        store's job: it emits a "settled" event per upload, and the
+        library subscribes while it's mounted and revalidates itself.
+        Elsewhere in the admin panel, a compact status line in the admin
+        chrome (`admin.tsx`'s page) shows "N photos waiting to upload"
+        (or "paused") with a link to the photo library.
+      - **The session ends mid-batch.** The library's next revalidation
+        is redirected to `/admin/sign-in`, so the admin no longer sees
+        the queue. The sign-in page reads the same store, and while it
+        holds files it says "N photos are waiting to upload. Sign in,
+        then open the photo library and press Resume." Sign-in is a
+        client-side submission, so the store survives it, and the admin
+        chrome's status line links back to the paused queue from
+        wherever sign-in (or a forced password change) lands. No
+        redirect target is taken from the request, so there's no open
+        redirect.
+      - **Sign-out and a different admin.** Signing out clears the
+        store. While files are waiting, the sign-out button first asks
+        "N photos haven't uploaded yet. Sign out and discard them?".
+        The store also records the account id that enqueued its files.
+        If a different admin signs in in the same tab, the store is
+        cleared, with a notice, instead of offering Resume under the
+        new session.
     - **Anything outside the contract pauses the queue.** A response the
       action never produced (a non-JSON body, a proxy 5xx, a 403 origin
       refusal), a network failure, a 401, or an opaque redirect (the
       session ended) on an upload or a slot check stops the queue with
-      every unsent file still listed, including the one being sent. It
-      shows "Couldn't reach the server" or "Your session has ended. Sign
-      in in a new tab, then press Resume", with a **Resume** button that
-      restarts from the free-slot check. A refusal inside the contract
+      every unsent file still listed. It shows "Couldn't reach the
+      server" or "Your session has ended. Sign in again, then press
+      Resume" (the same tab works, because the store survives sign-in),
+      with a **Resume** button that restarts from the free-slot check.
+      The file that was being sent depends on why the queue paused. A
+      401, a 403 or an opaque redirect is refused before the body is
+      read, so that file is re-sent on Resume. After a network failure,
+      a proxy 5xx or a non-JSON body, though, the server may already
+      have committed its `processing` row and only the response was
+      lost. That file is marked "May already be uploaded. Check the
+      library." and Resume leaves it out unless the admin adds it again.
+      A refusal inside the contract
       (`type`, `pixels`, …) shows that file's message and moves on, and a
       413 shows FR-016b's message for that file, as before.
     The busy refusal stays the server's safety valve rather than something
@@ -748,8 +806,9 @@ constitution amendment says otherwise.
     produces: `{ ok, code, photo?, queueSlotsFree, retryAfterSeconds? }`,
     with the retry delay in the body as well as in `Retry-After`. Every
     other outcome is classified as above. After each settled upload, the
-    uploader calls `useRevalidator().revalidate()` so the new row is
-    listed; a failure of that revalidation doesn't touch the queue.
+    store emits a "settled" event, and the library, while it's mounted,
+    calls `useRevalidator().revalidate()` so the new row is listed; a
+    failure of that revalidation doesn't touch the queue.
   - **Everything else gets post/redirect/get.** `admin.photos.upload.ts`
     is a resource route, so answering a browser's document POST with data
     would show the admin a raw payload. Only a request carrying the
@@ -759,7 +818,8 @@ constitution amendment says otherwise.
     gets a **303**: to `/admin/photos?uploaded=1` on success, or to
     `/admin/photos?uploadError=<code>` on a refusal, where `<code>` is
     one of a fixed set (`too-large`, `type`, `pixels`, `heic-single`,
-    `colour`, `icon`, `busy`, `invalid`). The library renders that code's FR-016b/c message
+    `colour`, `icon`, `busy`, `invalid`, plus `heic-alpha` only if the alpha
+    fallback above is taken). The library renders that code's FR-016b/c message
     and never reflects free text from the URL. Once hydrated, the route
     drops the parameter with a `replace` navigation, so a reload or
     Back→Forward doesn't show the banner again.
