@@ -66,7 +66,7 @@ same row so one `UPDATE` publishes them together (FR-012a).
 | alt_text | text nullable | required (non-whitespace) before the photo is selectable for page uses: cover, headshot, About photo, logo (FR-016d); cannot be cleared while the photo is in such a use (FR-016d) |
 | original_content_type | text | one of image/jpeg, image/png, image/webp, image/avif, image/heic, image/heif, image/x-icon — enforced by magic-byte sniffing, not the client's claim (FR-016c) |
 | original_size_bytes | int | ≤ 20 MB (FR-016b) |
-| width / height | int nullable | the image's dimensions **after** orientation is applied (research R8), written with the `ready` flip; NULL for ICO uploads (which are usable only as the site icon). Header-declared size must be ≤ 64 MP for HEIC/HEIF (the largest of the primary `ispe`, the grid output size, and tile count × tile size, with HEVC coded sizes matching `ispe`) and ≤ 210 MP otherwise, or the upload is refused by pre-flight, before any row is inserted (research R8). `width < 320` photos are accepted but selectable **only** as the logo or site icon; cover, headshot, About photos, and share images require `width ≥ 320`, re-checked inside the save transaction |
+| width / height | int nullable | the image's dimensions **after** orientation is applied (research R8), written with the `ready` flip; NULL for ICO uploads (which are usable only as the site icon). Header-declared size must be ≤ 64 MP for HEIC/HEIF (a grid's output size, which must equal the primary `ispe`, or a single image's HEVC coded size; grid tiles ≤ 4096×4096 each and consistent with the output; every decoded HEVC item's conformance-cropped size equal to its `ispe`. Padded tile area isn't capped, so ~63 MP panoramas fit) and ≤ 210 MP otherwise, or the upload is refused by pre-flight, before any row is inserted (research R8). `width < 320` photos are accepted but selectable **only** as the logo or site icon; cover, headshot, About photos, and share images require `width ≥ 320`, re-checked inside the save transaction |
 | error | text nullable | why `failed_upload` / `remove_failed` (FR-016) |
 | created_at / updated_at | timestamptz | |
 
@@ -131,8 +131,12 @@ photo query and never exposes the table to callers.
   never references a photo without an `icon` variant, and the photo simply
   stays `ready` without one.
 - `processing → failed_upload`: processing failed (a decode error, the
-  image worker process killed for running out of memory, or a crash;
-  `error` records which) or was abandoned. Because
+  image worker process killed for running out of memory, the 180 s job
+  timeout, a crash, or a server shutdown that interrupted the job;
+  `error` records which) or was abandoned. Like the `ready` flip, the
+  write is conditional (`UPDATE … WHERE id = $1 AND status =
+  'processing'`), so a late failure never overwrites what the sweep or an
+  admin did to the row first. Because
   bytes are written only with the `ready` flip, a failed or abandoned
   upload has stored nothing; the row stays listed as failed (not
   selectable) until the admin removes it (FR-016). A crash or restart
@@ -272,4 +276,8 @@ under half the /64 cap, as FR-021 requires. Counts persist across restarts
   hashing (text trimmed with `""` → null, lists in a fixed key order with
   empty rows dropped, rich text re-serialized through its schema), and
   rich text is stored in that normalized form, so an untouched field
-  always hashes the same as what was loaded.
+  always hashes the same as what was loaded. Across `useFetcher` saves the
+  form keeps each `orig_<field>` paired with the value its input shows: a
+  snapshot taken at mount, updated only from the action's `savedHashes`
+  for the fields it wrote, never from revalidated loader data (research
+  R15).

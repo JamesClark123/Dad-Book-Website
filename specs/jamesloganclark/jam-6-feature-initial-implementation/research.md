@@ -243,8 +243,8 @@ constitution amendment says otherwise.
      ~63 MP iPhone panoramas, 50 MP Android HEIF, 200 MP phone JPEGs), so
      FR-016b's "straight from a phone or camera" holds. The 64 MP HEIF cap
      and the container memory it allows are an owner decision (step 10).
-     - **Non-HEIF rasters**: `sharp(input).metadata()`, which reads only
-       the header. sharp also gets `limitInputPixels: MAX_RASTER_PIXELS`
+     - **Non-HEIF rasters**: `sharp(path).metadata()` on the upload's temp
+       file (step 10), which reads only the header. sharp also gets `limitInputPixels: MAX_RASTER_PIXELS`
        as a backstop.
      - **HEIC/HEIF**: a small ISOBMFF box walker (`ftyp`; `meta` → `pitm`,
        `iinf`, `iloc`, `iref`, `idat`, `iprp` → `ipco`/`ipma`). The primary
@@ -255,26 +255,91 @@ constitution amendment says otherwise.
        file could declare a small `ispe` on a grid whose descriptor says
        30000×30000, with `dimg` pointing at one tiny tile many times, and
        libheif would try to allocate gigabytes inside WASM. So the walker:
+       - checks only the items libheif decodes for display: the primary,
+         its tiles, and its **alpha** auxiliary image. An `auxl` item is
+         alpha only when its `auxC` type is `urn:mpeg:hevc:2015:auxid:1`
+         or `urn:mpeg:mpegB:cicp:systems:auxiliary:alpha`, the ones libheif
+         composites. Every other auxiliary item is ignored by the size and
+         codec checks below, because libheif never decodes it here: Apple's
+         HDR gain map (`urn:com:apple:photo:2020:aux:hdrgainmap`, on every
+         iPhone 12-or-later photo, usually at a lower resolution), depth
+         and portrait-matte maps, and `thmb` thumbnails. So are metadata
+         items (`Exif`, `mime`). Treating every `auxl` as alpha would
+         refuse every modern iPhone photo;
        - accepts a primary item only of type `hvc1`, or `grid` whose `dimg`
          references are all `hvc1` items. Anything else (`iovl`, `iden`,
-         nested grids, non-HEVC codecs) is refused with the format message;
+         nested grids, non-HEVC codecs) is refused with the format message.
+         An alpha item must have the same shape: an `hvc1` the size of a
+         non-grid primary, or, for a grid primary, an `hvc1` or a grid of
+         `hvc1` tiles whose output size equals the primary's (checked
+         exactly like the primary's grid);
        - for a `grid`, reads rows, columns and output size from its payload
          (via `iloc`, from `idat` or the file). It requires the `dimg`
          count to equal rows × columns and be ≤ **1024**, all tiles to share
          one size, and `(columns − 1) × tile_w < output_width ≤ columns ×
          tile_w` (likewise for height). The primary's `ispe` must equal the
-         grid's output size;
-       - for every HEVC item libheif will decode (the primary or each tile,
-         plus any alpha `auxl` item it composites, which must match the
-         primary's size), reads the coded size from the item's `hvcC` SPS
-         (`pic_width_in_luma_samples`/`pic_height_in_luma_samples`, a short
-         exp-Golomb parse after `profile_tier_level`). It refuses the file
-         when that differs from the item's `ispe`;
-       - checks the **largest** of the primary `ispe`, the grid output size
-         and tile count × tile size against `MAX_HEIF_PIXELS`.
+         grid's output size. Each tile's coded size must also be at most
+         **4096 × 4096** (`MAX_HEIF_TILE_SIDE`). Phone encoders use 256- or
+         512-pixel tiles, and the consistency check alone doesn't bound a
+         1 × 1 grid's tile from above;
+       - for every HEVC item it checks (the primary or each tile, plus the
+         alpha item), reads the SPS from the item's `hvcC`. It first strips
+         the emulation-prevention bytes (each `0x00 0x00 0x03` becomes
+         `0x00 0x00`), since otherwise every field after the first escape
+         is misread. It then reads the coded size
+         (`pic_width_in_luma_samples`/`pic_height_in_luma_samples`, an
+         exp-Golomb parse after `profile_tier_level`) and the **conformance
+         window** that follows it (`conformance_window_flag` and the four
+         offsets, scaled by `SubWidthC`/`SubHeightC` for the chroma
+         format). The coded size is a multiple of the minimum coding block
+         (8), so any image whose size isn't is legitimately cropped: a
+         single-image HEIF at a non-aligned size, an edited and re-saved
+         photo, an alpha plane. The **cropped** size must equal the item's
+         `ispe`, and a mismatch refuses the file;
+       - checks the pixel cap against what libheif allocates. For a grid,
+         that is the output size (the primary `ispe`, which must equal it).
+         libheif allocates the canvas at that size and decodes the tiles
+         one at a time, each bounded by the tile limit above. For a single
+         `hvc1` primary, it is the **coded** size (never smaller than
+         `ispe`). Padded tile area (tile count × tile size) is **not**
+         compared with the cap: Apple's 512-pixel tiles overshoot the
+         output by up to 511 pixels in each direction, so a ~63 MP iPhone
+         panorama (e.g. 16000 × 3936 → 32 × 8 tiles = 16384 × 4096 =
+         67.1 MP) would be refused. The consistency check already limits
+         the padding to less than one tile row and column, and a file whose
+         tiles don't fit its stated output is refused by that check, not
+         by the cap.
        If the bundled libheif-js exposes libheif's own security limits
        (libheif ≥ 1.19 `heif_security_limits`), they are set to the same
        caps as a second line of defense. The walker doesn't depend on them.
+     - **The walker's parsing invariants.** Pre-flight runs on the main
+       thread, so a parser bug against admin-supplied bytes (a phished
+       admin's included) would hang the whole site, not one job. The
+       walker and the SPS reader therefore hold these invariants, all
+       enforced as typed "unsupported format" refusals:
+       - the walker is **iterative** (an explicit stack, no recursion), and
+         nesting is at most **8** boxes deep;
+       - every box satisfies `8 ≤ size ≤ bytes remaining in its parent`.
+         `size = 1` means a 64-bit `largesize`, which must satisfy
+         `16 ≤ largesize ≤ remaining`. `size = 0` ("to the end") is allowed
+         only for a top-level box, where it means to the end of the file.
+         Every loop therefore advances by at least 8 bytes;
+       - at most **10,000** boxes are visited per file;
+       - every count (`entry_count`, `item_count`, `ipma` association
+         counts, `iref` reference counts, `hvcC` array and NAL counts) is
+         checked against the bytes remaining, as count × the entry's
+         minimum size, **before** the loop runs;
+       - item references are resolved by id lookup in a map, one level
+         only (grid → tiles, primary → alpha). A self-referencing or
+         cyclic `dimg` can't recurse, and it fails the "tiles are `hvc1`"
+         rule;
+       - the SPS reader works inside the NAL's own length,
+         `sps_max_sub_layers_minus1` must be ≤ 6, and `ue(v)` refuses
+         more than 31 leading zero bits.
+       The ICO checks (step 4) are bounded by their 16 entries. The walker
+       reads through a small positional-read interface
+       (`read(offset, length)`), backed by the upload's temp file in
+       production (step 10) and by a Buffer in tests.
   3. **Colour classification** (HEIC/HEIF, FR-016e). libheif-js doesn't
      expose the colour profile, so the same walker reads `colr`:
      - **Where**: the primary item's `colr`. A `grid` primary without one
@@ -318,11 +383,14 @@ constitution amendment says otherwise.
        its byte range is shorter. The decoder (step 7) reads only inside
        those computed ranges.
   5. **Reserve a queue slot** in the image worker pool (step 10). When the
-     bounded queue is full, the upload is refused with "the server is busy
-     processing photos, try again in a minute" (HTTP 503 + `Retry-After`).
-     Only after steps 1–5 pass does the upload action insert the
-     `processing` row and hand the job over. If the insert fails, the slot
-     is released.
+     bounded queue is full, or the server is shutting down, the upload is
+     refused with "the server is busy processing photos, try again in a
+     minute" (HTTP 503 + `Retry-After: 5`). That refusal is the server's
+     safety valve. The library's uploader waits and resends instead of
+     showing it (see "Upload order and acceptance" below). Only after
+     steps 1–5 pass does the upload action insert the `processing` row and
+     hand the job over. If the insert fails, the slot is released and the
+     temp file deleted.
 
   **Decode/encode** (in the image worker process, step 10):
   6. HEIC/HEIF: decode the pixels with **`libheif-js`** (libheif compiled
@@ -403,7 +471,12 @@ constitution amendment says otherwise.
        sharp) is negligible next to a HEIC decode.
      - **Running out of memory kills the job, not the site.** At start the
        child raises its own `/proc/self/oom_score_adj` to 1000 (raising it
-       needs no privilege). If the container reaches its cgroup memory
+       needs no privilege). The write is **best-effort**: where the file
+       doesn't exist (macOS and Windows, where developers run T013b) or the
+       write fails, the child logs a warning and carries on. The child
+       reports whether the write succeeded, and the `images-selftest` CLI
+       (T003's smoke step, R13) fails unless it did, so the built image
+       never silently loses this property. If the container reaches its cgroup memory
        limit, the kernel's OOM killer then picks the image process, the
        job is marked `failed_upload` ("processing ran out of memory"), and
        the public site keeps serving. `RLIMIT_AS` is **not** used: V8
@@ -416,8 +489,76 @@ constitution amendment says otherwise.
        main thread before any worker does, so its shared library isn't
        unloaded when a worker exits) doesn't apply to a separate process.
      Concurrency is **1**: one image process at a time. At most 4 further
-     jobs wait, each holding its ≤ 20 MB body; a 6th is refused at
-     pre-flight (step 5). The pool takes an explicit `workerPath` (no
+     jobs wait, each as a ≤ 20 MB temp file on disk; a 6th is refused at
+     pre-flight (step 5).
+     **Bytes cross the process boundary as files, never over IPC.**
+     `child_process.fork` defaults to `serialization: 'json'`, which turns
+     a Buffer into `{"type":"Buffer","data":[…]}`. For a 20 MB upload that
+     is a ~70 MB string built synchronously on the main event loop, and a
+     20-million-element array (≈ 160 MB+) inside the child's capped heap.
+     `'advanced'` serialization still copies whole buffers through the
+     pipe. So:
+     - The upload's multipart parser streams the file part straight to a
+       per-upload directory under `os.tmpdir()/tms-images/` (an
+       `uploadHandler`), so the main process never holds the 20 MB body.
+       Pre-flight reads headers from that file (sharp `metadata()` by path,
+       the walker through positional reads). The directory is the
+       container's writable layer on disk, **not** a `tmpfs`, whose pages
+       are charged to the container's memory limit.
+     - IPC carries only small JSON: the job's directory, input path and
+       parameters out, and back, for each derivative, its path, byte
+       size, dimensions and content hash (plus the child's peak RSS and
+       whether `oom_score_adj` was set). The child writes each derivative
+       to a file in the job directory.
+     - The parent reads the files **one at a time** into the `ready`
+       transaction, so at most one file's bytes (the ≤ 20 MB original at
+       worst) are in the main process at once.
+     - The job directory is deleted in a `finally` whether the job
+       succeeds, fails or is refused, and the pool deletes every leftover
+       directory under `tms-images/` when it is created at startup (no job
+       can be running then).
+     - The main process calls `sharp.cache(false)`, since it only reads
+       metadata, so libvips' operation cache doesn't hold memory there.
+     **The detached job's lifecycle.** The upload responds before the job
+     runs, so nothing awaits the job inside a request. Each failure mode
+     is handled explicitly:
+     - **No unhandled rejections.** Node exits on an unhandled promise
+       rejection, which would take the public site down, the failure this
+       design exists to prevent. The continuation is
+       `pool.run(job).then(storeReady, markFailed).catch(logJobError)`:
+       a failure of `storeReady` (a DB blip, a serialization failure, the
+       row gone) goes to `markFailed` too, and a failure of `markFailed`
+       itself is caught and logged. The row is then left `processing` for
+       the 15-minute sweep. The server entry also installs an
+       `unhandledRejection` handler that logs, as a backstop rather than
+       the mechanism.
+     - **A per-job timeout.** With concurrency 1, a child that hangs (a
+       WASM decode spinning on a bitstream that passed pre-flight, a
+       deadlock in sharp) would block the queue forever. The pool
+       `SIGKILL`s a job's child after `IMAGE_JOB_TIMEOUT_MS = 180_000`, a
+       constant set well above a measured 64 MP decode (T013b asserts the
+       budget fixture finishes within a third of it). The row becomes
+       `failed_upload` with a typed `timeout` error, and the next job
+       starts.
+     - **Every failure write is conditional.** Like the `ready` flip,
+       `processing → failed_upload` is
+       `UPDATE … WHERE id = $1 AND status = 'processing'`, so a late
+       failure can't overwrite what the sweep or an admin did to the row
+       in the meantime.
+     - **Shutdown drains rather than drops.** On `SIGTERM` the server entry
+       closes the pool to new jobs (pre-flight then answers "busy"), marks
+       every **queued** job's row `failed_upload` ("interrupted by a server
+       restart; upload it again") and deletes its temp file, and gives the
+       running job up to 20 s to finish. It then kills the job if it is
+       still running, marks it the same way, closes the HTTP server and
+       the database pool, and exits. Compose's `stop_grace_period: 30s`
+       (T026) covers this. The admin sees the interrupted rows as failed
+       at once, instead of polling a "processing" row for 15 minutes.
+     - **No orphaned children.** The child exits when its IPC channel
+       disconnects (`process.on('disconnect', …)`), so a crashed or
+       restarted parent (dev watch restarts, Vitest teardown) never leaves
+       a ~700 MB process behind.
+     The pool takes an explicit `workerPath` (no
      implicit default): the server entry passes the bundled
      `dist/images-worker.js` (R13), and tests and the E2E fixture script
      pass the TypeScript source run through `tsx`
@@ -428,35 +569,80 @@ constitution amendment says otherwise.
      64 MP cap: the 20 MB input plus decoded 8-bit 4:2:0 planes (≈ 100 MB)
      and RGBA (≈ 256 MB) inside WASM, the RGBA handed to sharp (≈ 256 MB),
      and sharp's working set. That is about 0.7 GB for the image process.
-     The main process (SSR, postgres-js, up to 4 queued 20 MB bodies) adds
-     about 0.25 GB. T013b runs a synthetic HEIC grid of exactly
-     `MAX_HEIF_PIXELS` through the real worker process. Before exiting, the
-     child reports its peak RSS (`process.resourceUsage().maxRSS`), and
-     the test fails above `HEIF_PEAK_BUDGET_MB = 700`. The T062 deployment
-     notes state the container floor from that budget: main-process
-     baseline + image budget + headroom = **≥ 1 GB**. A 100 MP cap would
+     The main process (SSR, postgres-js, one file at a time read back from
+     disk) is expected to add about 0.25 GB, and that share is measured
+     too, not assumed. T013b runs a synthetic HEIC grid of exactly
+     `MAX_HEIF_PIXELS`, built from the largest allowed tiles (the worst
+     case), through the real worker process. Before exiting, the child
+     reports its peak RSS (`process.resourceUsage().maxRSS`), and the test
+     fails above `HEIF_PEAK_BUDGET_MB = 700`. The same test records the
+     **parent's** RSS delta and event-loop delay
+     (`perf_hooks.monitorEventLoopDelay`) across the pre-flight, handoff
+     and read-back of a 20 MB upload, and fails if the p99 delay reaches
+     50 ms. T003's smoke step records the built container's idle memory
+     (cgroup `memory.current` after boot and a few public requests). The
+     T062 deployment notes state the container floor from the **sum of
+     the measured numbers**: idle main process + parent handoff delta +
+     image peak + 15% headroom. At the 64 MP cap that is expected to be
+     **≥ 1 GB**, and T062 states the measured figure if it comes out
+     higher. A 100 MP cap would
      put the image process alone at roughly 1–1.4 GB and need a ≥ 2 GB
      container. The pair (64 MP with ≥ 1 GB, the working default, or
      100 MP with ≥ 2 GB) is an **owner decision** flagged in the PR.
-  **Upload order and acceptance** (contracts/http.md upload): pre-flight
-  (steps 1–5) → insert and commit the `processing` row → hand the job and
-  its bytes to the pool → **respond at once**. The response doesn't wait
+  **Upload order and acceptance** (contracts/http.md upload): stream the
+  file to its temp file → pre-flight (steps 1–5) → insert and commit the
+  `processing` row → hand the job (its temp file path) to the pool →
+  **respond at once**. The response doesn't wait
   for processing. A synchronous response would sit behind up to four
   queued HEIC decodes and run into the TLS proxy's read timeout (nginx's
   default `proxy_read_timeout` is 60 s). The admin would then see an error
   for an upload that later turns `ready`, and a retry would create a
-  duplicate. The photo library lists the row as processing (FR-016c). While
-  any row is `processing`, the library revalidates every 2 s
-  (`useRevalidator`); without JavaScript, the page says to refresh. The
-  library's file input uploads multiple selected files **one at a time**
-  (one request in flight per tab), so a normal multi-select never trips
-  the "busy" refusal. When the job finishes, the action's un-awaited
+  duplicate. The photo library lists the row as processing (FR-016c).
+  - **Multi-select waits for the queue instead of failing.** Each request
+    now finishes in roughly the upload time, while the queue drains at
+    the decode time (several seconds per 12–48 MP HEIC). So uploading one
+    file at a time no longer keeps a multi-select under the queue limit:
+    ten iPhone photos would fill the worker and its 4-slot queue by the
+    fifth file. The library's uploader therefore sends selected files one
+    at a time (one request in flight per tab) **and is queue-aware**:
+    - A successful upload response includes `queueSlotsFree`. When it is
+      0, the uploader holds the next file until the library's next
+      revalidation shows one of this tab's uploads has left `processing`,
+      or 5 s pass, whichever comes first.
+    - A "busy" 503 isn't shown as an error. The uploader keeps that file
+      and the rest client-side, shows "Waiting for the server… (N photos
+      left)", waits `Retry-After`, and resends.
+    - Only after **5 minutes** of continuous "busy" for one file (the
+      queue isn't draining, e.g. a long run of uploads from another admin)
+      does it show the busy message, listing the files that weren't sent
+      so the admin can retry them.
+    The busy refusal stays the server's safety valve rather than something
+    a normal multi-select hits.
+  - **Without JavaScript (or before hydration) the upload uses
+    post/redirect/get.** `admin.photos.upload.ts` is a resource route, so
+    answering a browser's document POST with data would show the admin a
+    raw payload. A document submission (`Sec-Fetch-Mode: navigate`) gets a
+    **303** instead: to `/admin/photos?uploaded=1` on success, or to
+    `/admin/photos?uploadError=<code>` on a refusal, where `<code>` is
+    one of a fixed set (`too-large`, `type`, `pixels`, `colour`, `icon`,
+    `busy`, `invalid`). The library renders that code's FR-016b/c message
+    and never reflects free text from the URL. Fetcher submissions keep
+    the data response (with its status codes).
+  - **Polling.** While any row is `processing`, the library revalidates
+    every 2 s (`useRevalidator`), but only while
+    `document.visibilityState === 'visible'`. It resumes on
+    `visibilitychange`, and stops once no `processing` row is younger
+    than the sweep's 15-minute window, so a tab left open across a
+    restart doesn't poll for 15 minutes. Without JavaScript, the page
+    says to refresh.
+  When the job finishes, the action's un-awaited
   continuation stores the result: all the photo's bytes (original and
   derivatives) are written **in one transaction together with the
   `processing → ready` flip**, which is conditional on the row still being
   `processing` (data-model.md photo transitions). When the job fails (a
-  decode error, an out-of-memory kill, a crashed worker), the row is set to
-  `failed_upload` with the error, which the library shows. A crash of the
+  decode error, an out-of-memory kill, a timeout, a crashed worker), the
+  row is set to `failed_upload` with the error, conditionally on it still
+  being `processing`, and the library shows it. A crash of the
   whole server leaves a listed `processing` row with no bytes, never an
   unlisted orphaned original, and the staleness sweep marks it
   `failed_upload` so the admin can remove it (FR-016).
@@ -488,7 +674,16 @@ constitution amendment says otherwise.
   long-lived thread, an out-of-memory takes down the whole process and the
   public site with it, and sharp needs special loading order for threads.
   *Trusting the primary `ispe` for the HEIF cap* — bypassable with a grid
-  descriptor or HEVC tiles that disagree with it (step 2). *Waiting for
+  descriptor or HEVC tiles that disagree with it (step 2), which is why
+  the grid, tiles and SPS are checked for consistency with it. *Capping
+  padded tile area (tile count × tile size)* — refuses ~63 MP iPhone
+  panoramas that the cap is meant to admit, and isn't what libheif
+  allocates (step 2). *Passing the upload's bytes over `fork` IPC* —
+  JSON serialization stalls the main event loop and inflates the child's
+  heap (step 10). *Moving pre-flight into the image process* — every
+  upload would then wait for a process start and the single job slot
+  just to be refused; the walker's invariants (step 2) bound its main-thread
+  cost instead. *Waiting for
   processing in the upload response* — proxy read timeouts and duplicate
   retries (above). *Running pre-flight checks in the worker* — every
   refusal would leave a `processing` row behind that later turns
@@ -616,8 +811,9 @@ constitution amendment says otherwise.
   - `src/cli/images-selftest.ts` → `dist/cli/images-selftest.js`, which
     runs two embedded tiny fixtures (a JPEG and a HEIC grid) through the
     pool with the same `dist/images-worker.js` the server uses, and exits
-    0 only if both produce derivatives. It reads no env and touches no
-    database.
+    0 only if both produce derivatives **and** the worker reports that its
+    `oom_score_adj` write succeeded (R8 step 10). It reads no env and
+    touches no database.
   The `@tms/*` workspace packages are inlined, so the pruned runtime image
   needs no TypeScript sources. Native and WASM dependencies (`sharp`,
   `@node-rs/argon2`, `libheif-js`) and `postgres` stay external and come
@@ -751,6 +947,36 @@ constitution amendment says otherwise.
     round-trip test (`fromFormData(render(fromRecord(x)))` normalizes to the
     same value as `fromRecord(x)`) runs for every field kind, so an
     untouched field can't hash differently from what was loaded.
+    **The hashes must stay paired with the inputs across `useFetcher`
+    saves.** An `orig_<field>` must always be the hash of the value that
+    field's input was initialized with in the DOM right now, never of
+    loader data refreshed independently of it. After a fetcher action,
+    React Router revalidates the loaders but keeps the form mounted, and
+    the visible inputs are uncontrolled (`defaultValue`), so they keep
+    what the admin sees. Either naive way of rendering the hidden inputs
+    then breaks FR-013b on the **second** save from a tab:
+    - Hidden inputs that follow loader data: tab B saves title "C", tab A
+      saves the subtitle, revalidation sets tab A's `orig_title` to
+      hash("C") while its title input still shows "A", and tab A's next
+      save writes "A" over "C".
+    - Hidden inputs frozen at mount: tab A saves title "A" → "B", but
+      `orig_title` stays hash("A"), so every later save from that tab
+      rewrites the title and clobbers newer titles from other admins.
+    So each edit form keeps one **snapshot**: the field values it
+    rendered and their hashes, taken together from loader data when the
+    form mounts and never re-read from revalidated loader data. The
+    action returns `savedHashes`, the normalized hash of each field it
+    **wrote** (from `changedFields()`). On a successful fetcher response
+    the form replaces exactly those entries in its snapshot, which are
+    now what those inputs show, and leaves every other entry alone. A
+    field refused by validation isn't written, so its entry stays too.
+    The snapshot is re-taken only when the form remounts, i.e. a
+    navigation away and back or a reload, when values and hashes come
+    from the same loader data again. A no-JS document POST re-renders the
+    whole page from fresh loader data, so values and hashes stay paired
+    there as well. One shared hook (`useEditFormSnapshot`, T046) owns
+    this for all three edit forms, so no form renders `orig_<field>` from
+    loader data directly.
   - Sign-in throttle (FR-021): the per-email delay slot is claimed
     atomically before the password is verified (R7), so concurrent
     attempts cannot multiply password checks.
@@ -841,7 +1067,10 @@ constitution amendment says otherwise.
      query string, strips one trailing `.data`, and strips trailing
      slashes. A `POST` whose normalized path is `/admin/photos/upload` gets
      21 MB. Anything the normalization misses fails safe, with the smaller
-     cap. A `Content-Length` over the cap gets **413** at once and the
+     cap. That includes a path that fails to decode:
+     `decodeURIComponent` throws `URIError` on a malformed escape such as
+     `%E0%A4%A`, so the normalizer catches it and returns no match (256 KB
+     cap), rather than letting it become a 500 with a stack trace. A `Content-Length` over the cap gets **413** at once and the
      body is never read. Bodies without a declared length (chunked) are
      wrapped in a byte-counting stream that aborts with 413 the moment the
      cap is crossed.

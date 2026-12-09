@@ -71,6 +71,8 @@ which is why the weak-password refusal above had to be demonstrated first.
 In `/admin`: upload a cover and headshot through the photo library. Each
 is listed as processing at once and turns ready a few seconds later, and
 choosing a file over 20 MB shows the 20 MB message without uploading.
+Selecting ten photos at once uploads them all: while the server's queue is
+full the library shows "Waiting for the server…", not an error.
 Use a JPEG and a real iPhone HEIC (the
 HEIC displays upright — not double-rotated — with no GPS metadata in any
 served variant — `exiftool` on a downloaded variant shows none — and its

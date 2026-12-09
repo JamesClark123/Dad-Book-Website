@@ -63,7 +63,9 @@ count with IPv4-mapped normalization (R7); FR-016b 20 MB uploads with HEIC
 conversion inside container resources (header-checked pixel caps that
 cover HEIF grids and tiles, a per-job image worker process whose memory is
 returned after each job and which an out-of-memory kills instead of the
-site, a CI-measured peak-memory budget, ≥ 1 GB container memory — R8);
+site, upload bytes handed to it as temp files rather than over IPC, a
+per-job timeout and a shutdown drain, a CI-measured memory budget for both
+processes, ≥ 1 GB container memory — R8);
 request bodies capped before parsing
 (21 MB upload / 256 KB otherwise — R17); FR-014/SC-005 single HTTP surface,
 guarded by route middleware on every document, `.data`, action, and
@@ -197,8 +199,8 @@ a per-job image worker process, and header-checked size limits the spec
 doesn't name — **64 MP for HEIC/HEIF and 210 MP for other formats** (above
 current phone and camera output, so FR-016b holds) — plus a **≥ 1 GB
 container memory** requirement. The HEIF cap and the memory floor are a
-pair: 64 MP fits the ≥ 1 GB floor (the CI check measures the image
-process's peak against a 700 MB budget); keeping 100 MP would need a
+pair: 64 MP fits the ≥ 1 GB floor (CI measures the image process's peak
+against a 700 MB budget, plus the main process's share); keeping 100 MP would need a
 ≥ 2 GB container. The working default is 64 MP with 1 GB. The **seeded
 password does not expire** (spec-literal:
 FR-018d's 72 h rule lists another admin, recovery, and storage, not
