@@ -674,7 +674,10 @@ constitution amendment says otherwise.
      uses its own code, `heic-alpha`, and message: "This HEIC has a
      transparent background and is too large to process with it (over N
      megapixels). Export it smaller than N megapixels, or as WebP, and
-     upload that." (Not JPEG, which drops the transparency, and not PNG,
+     upload that." (N is the smallest alpha threshold in force, since the
+     code is fixed and the admin can't tell a grid from a single picture;
+     implementation should lead with "smaller", WebP being secondary, see
+     T051's note.) (Not JPEG, which drops the transparency, and not PNG,
      which at this size is usually over the 20 MB limit. WebP keeps the
      alpha and is on FR-016c's list.) The code exists only if CI shows the fallback is
      needed, and the PR's HEIC sign-off item names it as a conditional
@@ -787,7 +790,10 @@ constitution amendment says otherwise.
         admin's session is in use, from a sign-in in this tab or
         another, the store is cleared, with a notice, instead of
         offering Resume under the new session. The server checks this on
-        every slot check and upload, before reading the body (T051).
+        every slot check and upload, before reading the body: the
+        uploader sends the recorded id as `X-Upload-Account`, and a
+        different or missing one is refused with a 409 JSON
+        `account-changed` (T051; contracts/http.md).
     - **Anything outside the contract pauses the queue.** A response the
       action never produced (a non-JSON body, a proxy 5xx, a 403 origin
       refusal), a network failure, a 401, or an opaque redirect (the
@@ -797,8 +803,10 @@ constitution amendment says otherwise.
       Resume" (the same tab works, because the store survives sign-in),
       with a **Resume** button that restarts from the free-slot check.
       The file that was being sent depends on why the queue paused. A
-      401, a 403 or an opaque redirect is refused before the body is
-      read, so that file is re-sent on Resume. After a network failure,
+      401, a 403, an opaque redirect or a JSON `unavailable` 503 (the
+      store-health guard, which also pauses, with "The site's database
+      is unavailable") is refused before the body is read, so that file
+      is re-sent on Resume. After a network failure,
       a proxy 5xx or a non-JSON body, though, the server may already
       have committed its `processing` row and only the response was
       lost. That file is marked "May already be uploaded. Check the
@@ -814,7 +822,11 @@ constitution amendment says otherwise.
     `/admin/photos/upload` with an `X-Requested-With: tms-uploader`
     header and gets one JSON contract on every outcome the action
     produces: `{ ok, code, photo?, queueSlotsFree, retryAfterSeconds? }`,
-    with the retry delay in the body as well as in `Retry-After`. Every
+    with the retry delay in the body as well as in `Retry-After`. Two
+    JSON answers come from before the action and have no
+    `queueSlotsFree`: 409 `account-changed` and the store-health guard's
+    503 `unavailable` (with `retryAfterSeconds`). The client classifies
+    by the JSON `code` first and the status second. Every
     other outcome is classified as above. After each settled upload, the
     store emits a "settled" event, and the library, while it's mounted,
     calls `useRevalidator().revalidate()` so the new row is listed; a
