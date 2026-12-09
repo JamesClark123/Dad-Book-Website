@@ -666,11 +666,17 @@ constitution amendment says otherwise.
      above `MAX_HEIF_SINGLE_PIXELS`; if the single-picture fixture is
      over, alpha is refused on single pictures above a lower size that
      T013b measures to fit (the "above 35.6 MP" rule alone would not
-     cover it, since that fixture is exactly 35.6 MP). Either refusal
+     cover it, since that fixture is exactly 35.6 MP). When the fallback
+     is taken, T013b replaces each over-budget fixture with two that must
+     each fit the budget, the same shape **without** alpha at the cap and
+     the shape **with** alpha at the new threshold, and the largest
+     remaining fixture is the image peak. Either refusal
      uses its own code, `heic-alpha`, and message: "This HEIC has a
-     transparent background and is too large to process with it. Export
-     it as PNG and upload that." (PNG, not JPEG, because JPEG drops the
-     transparency.) The code exists only if CI shows the fallback is
+     transparent background and is too large to process with it (over N
+     megapixels). Export it smaller than N megapixels, or as WebP, and
+     upload that." (Not JPEG, which drops the transparency, and not PNG,
+     which at this size is usually over the 20 MB limit. WebP keeps the
+     alpha and is on FR-016c's list.) The code exists only if CI shows the fallback is
      needed, and the PR's HEIC sign-off item names it as a conditional
      refusal. The timing measurements are kept out of
      the per-PR suites, which run under v8 coverage on shared runners
@@ -773,11 +779,15 @@ constitution amendment says otherwise.
         redirect.
       - **Sign-out and a different admin.** Signing out clears the
         store. While files are waiting, the sign-out button first asks
-        "N photos haven't uploaded yet. Sign out and discard them?".
-        The store also records the account id that enqueued its files.
-        If a different admin signs in in the same tab, the store is
-        cleared, with a notice, instead of offering Resume under the
-        new session.
+        "N photos haven't uploaded yet. Sign out and discard them?",
+        adding "(The photo uploading now may still appear in the
+        library.)" while one is in flight: clearing aborts that request,
+        but can't recall a row it already committed. The store also
+        records the account id that enqueued its files. If a different
+        admin's session is in use, from a sign-in in this tab or
+        another, the store is cleared, with a notice, instead of
+        offering Resume under the new session. The server checks this on
+        every slot check and upload, before reading the body (T051).
     - **Anything outside the contract pauses the queue.** A response the
       action never produced (a non-JSON body, a proxy 5xx, a 403 origin
       refusal), a network failure, a 401, or an opaque redirect (the
@@ -821,7 +831,7 @@ constitution amendment says otherwise.
     `colour`, `icon`, `busy`, `invalid`, plus `heic-alpha` only if the alpha
     fallback above is taken). The library renders that code's FR-016b/c message
     and never reflects free text from the URL. Once hydrated, the route
-    drops the parameter with a `replace` navigation, so a reload or
+    drops `uploaded` and `uploadError` with a `replace` navigation, so a reload or
     Back→Forward doesn't show the banner again.
   - **Polling.** While any row is `processing`, the library revalidates
     every 2 s (`useRevalidator`), but
