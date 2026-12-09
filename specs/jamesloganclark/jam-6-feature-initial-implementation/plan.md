@@ -198,8 +198,9 @@ HEIC colour space refused with an "export as JPEG" message, decoding in
 a per-job image worker process, and header-checked size limits the spec
 doesn't name — **64 MP for HEIC/HEIF and 210 MP for other formats** (above
 current phone and camera output, so FR-016b holds; a single, non-grid HEIC
-picture is held to HEVC's own maximum of 35.6 MP, which no camera reaches
-because they all switch to grids) — plus a **≥ 1 GB
+picture is held to HEVC's own maximum of 35.6 MP; cameras and phones
+switch to grids below that, but desktop-converted HEICs above it, and
+lossless 4:4:4 HEICs, are refused with an "export it as JPEG" message) — plus a **≥ 1 GB
 container memory** requirement. The HEIF cap and the memory floor are a
 pair: 64 MP fits the ≥ 1 GB floor (CI measures the image process's peak
 against a 700 MB budget for both HEIC shapes, plus the main process's

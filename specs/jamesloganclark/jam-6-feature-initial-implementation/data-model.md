@@ -148,7 +148,11 @@ photo query and never exposes the table to callers.
   image pool's `activeIds()`: with one job at a time, 4 waiting and a
   180 s job timeout, a legitimate job can finish close to 15 minutes after
   its row was created, so the sweep skips every photo the pool still holds
-  (exact, since one server process owns the pool; research R8).
+  (exact, since one server process owns the pool; research R8). The live
+  ids are a **required** argument (no default), and an empty pool is
+  passed as `'{}'`, never `NULL`: `id <> ALL(NULL)` is NULL and would
+  sweep nothing. The library's `pollWhileProcessing` takes the same live
+  ids, so a live row past 15 minutes keeps the library polling.
 - **Removal** (`ready`, `failed_upload`, or `remove_failed` → deleted) is
   **one transaction**: lock the photo `FOR UPDATE`, run the in-use check
   for **every** status (one query; `failed_upload`/`remove_failed` aren't

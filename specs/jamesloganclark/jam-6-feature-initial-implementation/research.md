@@ -294,10 +294,13 @@ constitution amendment says otherwise.
          format: `SubWidthC`/`SubHeightC` = 1/1 for `chroma_format_idc` 0
          (monochrome, common for alpha planes), 2/2 for 1 (4:2:0, what
          phones write), 2/1 for 2 (4:2:2)). `chroma_format_idc` **3**
-         (4:4:4) is refused as an unsupported format: its SPS carries an
-         extra `separate_colour_plane_flag` before the size fields, no
-         phone writes it, and the walker only accepts what it was tested
-         on. The coded size is a multiple of the minimum coding block
+         (4:4:4) is refused: its SPS carries an
+         extra `separate_colour_plane_flag` before the size fields, and the
+         walker only accepts what it was tested on. No phone writes it, but
+         desktop tools' lossless HEIF export does (GIMP, `heif-enc -L`), so
+         the refusal uses the colour refusal's code and "export it as JPEG
+         and upload that" remedy (step 3), not a bare "unsupported
+         format". The coded size is a multiple of the minimum coding block
          (8), so any image whose size isn't is legitimately cropped: a
          single-image HEIF at a non-aligned size, an edited and re-saved
          photo, an alpha plane. The **cropped** size must equal the item's
@@ -311,9 +314,15 @@ constitution amendment says otherwise.
          single picture costs more per pixel than a grid. Its **coded** size
          (never smaller than `ispe`) is therefore capped lower, at
          `MAX_HEIF_SINGLE_PIXELS` = 35,651,584: HEVC level 6.2's
-         `MaxLumaPs`, the largest picture any conforming encoder writes.
-         Phones and cameras switch to grids well below it, so only a
-         hand-crafted file reaches it. The 64 MP cap applies to grids.
+         `MaxLumaPs`. Phones and cameras switch to grids well below it,
+         but desktop converters built on libheif + x265 (`heif-enc`,
+         ImageMagick, GIMP) write one picture unless tiling is requested
+         (signalling HEVC level 8.5, which has no size limit), so a
+         40–60 MP camera JPEG converted to HEIC on a desktop is refused
+         here. That refusal has its own code (`heic-single`) and message:
+         "This HEIC is stored as one large picture, and HEICs stored that
+         way can be at most 35.6 MP. Export it as JPEG and upload that."
+         The 64 MP cap applies to grids.
          Padded tile area (tile count × tile size) is **not**
          compared with the cap: Apple's 512-pixel tiles overshoot the
          output by up to 511 pixels in each direction, so a ~63 MP iPhone
@@ -592,17 +601,23 @@ constitution amendment says otherwise.
        settles: the action hands the continuation's promise to the pool
        with the job, and a reservation released without a job ends at the
        release. On `SIGTERM` the server entry, in order:
-       1. stops accepting connections (`server.close()` plus
-          `server.closeIdleConnections()`) and closes the pool to new
-          reservations (pre-flight then answers "busy");
+       1. closes the pool to new reservations (`pool.close()`; pre-flight
+          then answers "busy");
        2. fails every queued job, and every reservation not yet handed
           over, as `interrupted` ("interrupted by a server restart; upload
           it again"), so their continuations mark the rows `failed_upload`
           and delete the temp files;
        3. waits for every live job's continuation to settle, killing the
           running child at 20 s (marked the same way), so a job whose
-          child has already exited still finishes its `ready` transaction;
-       4. ends the database pool **last**, then exits.
+          child has already exited still finishes its `ready` transaction.
+          HTTP is **still served** during this step, so the public site
+          doesn't answer the proxy with refused connections for the whole
+          drain;
+       4. stops accepting connections (`server.close()` plus
+          `server.closeIdleConnections()`) and **awaits** its callback, so
+          in-flight requests (an SSR loader's second query, an admin save,
+          a sign-in) finish against a live database pool;
+       5. ends the database pool (`sql.end()`) **last**, then exits.
        A hard deadline exits at 27 s whatever is still open (an upload
        still streaming over a slow link, say), inside Compose's
        `stop_grace_period: 30s` (T026). A row that deadline cuts off is
@@ -629,10 +644,18 @@ constitution amendment says otherwise.
      is measured too, not assumed. T013b runs **two** synthetic HEICs
      through the real worker process, one per allocation shape: a grid of
      exactly `MAX_HEIF_PIXELS` built from 4096-pixel tiles, and a single
-     `hvc1` of exactly `MAX_HEIF_SINGLE_PIXELS`. Before exiting, the child
+     `hvc1` of exactly `MAX_HEIF_SINGLE_PIXELS`. Each carries a
+     **full-size alpha of the same shape** (a grid alpha on the grid, a
+     single `hvc1` alpha on the single picture), because libheif decodes
+     the alpha into its own canvas (≈ 64 MB at 64 MP) that is live during
+     the RGBA conversion, so an image with alpha is the worst accepted
+     case of each shape. Before exiting, the child
      reports its peak RSS (`process.resourceUsage().maxRSS`), and the test
      fails if either exceeds `HEIF_PEAK_BUDGET_MB = 700`. The larger of
-     the two is the image peak. The timing measurements are kept out of
+     the two is the image peak. If a fixture with alpha can't fit the
+     budget, alpha is refused on HEICs above `MAX_HEIF_SINGLE_PIXELS`
+     (alpha HEICs come from exports of transparent PNGs, not cameras), an
+     implementation-phase change to the pre-flight caps. The timing measurements are kept out of
      the per-PR suites, which run under v8 coverage on shared runners
      where wall-clock gates flake. A `*.perf.test.ts` file per package,
      run by a `test:perf` script with coverage off in T003's nightly
@@ -674,26 +697,47 @@ constitution amendment says otherwise.
     at a time (one request in flight per tab) **and checks for a free
     slot before sending**, so a busy server costs a short wait, not a
     re-sent 20 MB body:
-    - The library loader returns `queueSlotsFree` (read from the pool in
-      load context), and so does every upload response. The uploader
-      sends the next file only when the freshest of those two values is
-      above 0. Otherwise it waits for the next revalidation, which runs
-      every 2 s while files are waiting (see Polling).
+    - Every upload response returns `queueSlotsFree` (read from the pool
+      in load context). Before the first file, and whenever the last
+      response showed 0, the uploader checks for a free slot with its own
+      `fetch()`: a `GET` of the same
+      resource route, `/admin/photos/upload`, with the uploader's header
+      and `redirect: 'manual'`, answered `{ ok, code, queueSlotsFree }`.
+      It repeats that check every 2 s while files are waiting and the tab
+      is visible, and sends the next file only when a slot is free. The
+      library's route revalidation plays no part in the queue.
     - A "busy" 503 now means another tab or admin took the slot first.
+      It counts as busy **only** when its JSON body says `code: "busy"`.
       It isn't shown as an error: the uploader keeps that file and the
       rest client-side, shows "Waiting for the server… (N photos left)",
-      waits `retryAfterSeconds`, and then applies the same free-slot
-      check before resending.
+      waits `retryAfterSeconds` (else `Retry-After`, else 5 s), and then
+      applies the same free-slot check before resending.
     - Only after **5 minutes** of waiting for one file (the queue isn't
       draining, e.g. a long run of uploads from another admin) does it
       show the busy message. That time counts only while the tab is
       visible, so a phone tab returning from the background doesn't trip
       it at once.
-    - The files not yet sent stay listed on the page while they wait.
-      While that list isn't empty, the page registers a `beforeunload`
-      prompt, and the route blocks in-app navigation with `useBlocker`
-      ("N photos haven't been uploaded yet. Leave anyway?"), so leaving
-      the library doesn't silently drop them.
+    - **The queue lives in a module-level store**
+      (`src/pages/admin-photos/upload-queue.ts`), not in the library
+      route's component state, and the library renders the store's
+      pending list. A revalidation that throws (a deploy, a proxy 502,
+      the store-health 503) renders the route's `ErrorBoundary`, and a
+      session that ends mid-batch redirects a revalidation to sign-in.
+      Neither destroys the store, and neither is a navigation that a
+      blocker would see. The queue keeps its files across in-app
+      navigation, so there's no `useBlocker` prompt. While the list isn't
+      empty, the store registers a `beforeunload` prompt, so closing or
+      reloading the page doesn't silently drop them.
+    - **Anything outside the contract pauses the queue.** A response the
+      action never produced (a non-JSON body, a proxy 5xx, a 403 origin
+      refusal), a network failure, a 401, or an opaque redirect (the
+      session ended) on an upload or a slot check stops the queue with
+      every unsent file still listed, including the one being sent. It
+      shows "Couldn't reach the server" or "Your session has ended. Sign
+      in in a new tab, then press Resume", with a **Resume** button that
+      restarts from the free-slot check. A refusal inside the contract
+      (`type`, `pixels`, …) shows that file's message and moves on, and a
+      413 shows FR-016b's message for that file, as before.
     The busy refusal stays the server's safety valve rather than something
     a normal multi-select hits.
   - **The uploader's transport is `fetch()`, not `useFetcher`.** It needs
@@ -702,32 +746,36 @@ constitution amendment says otherwise.
     `/admin/photos/upload` with an `X-Requested-With: tms-uploader`
     header and gets one JSON contract on every outcome the action
     produces: `{ ok, code, photo?, queueSlotsFree, retryAfterSeconds? }`,
-    with the retry delay in the body as well as in `Retry-After`. A 413,
-    a 401 (session ended, shown inline as for the edit forms) and a
-    network failure are handled by status or exception. After each
-    settled upload, the uploader calls `useRevalidator().revalidate()`.
+    with the retry delay in the body as well as in `Retry-After`. Every
+    other outcome is classified as above. After each settled upload, the
+    uploader calls `useRevalidator().revalidate()` so the new row is
+    listed; a failure of that revalidation doesn't touch the queue.
   - **Everything else gets post/redirect/get.** `admin.photos.upload.ts`
     is a resource route, so answering a browser's document POST with data
     would show the admin a raw payload. Only a request carrying the
-    uploader's header gets JSON. Any other POST (no JavaScript, before
+    uploader's header gets JSON (a `GET` without it gets 404). Any other
+    POST (no JavaScript, before
     hydration, or a browser or proxy that omits Fetch Metadata headers)
     gets a **303**: to `/admin/photos?uploaded=1` on success, or to
     `/admin/photos?uploadError=<code>` on a refusal, where `<code>` is
-    one of a fixed set (`too-large`, `type`, `pixels`, `colour`, `icon`,
-    `busy`, `invalid`). The library renders that code's FR-016b/c message
+    one of a fixed set (`too-large`, `type`, `pixels`, `heic-single`,
+    `colour`, `icon`, `busy`, `invalid`). The library renders that code's FR-016b/c message
     and never reflects free text from the URL. Once hydrated, the route
     drops the parameter with a `replace` navigation, so a reload or
     Back→Forward doesn't show the banner again.
-  - **Polling.** While any row is `processing`, or the uploader has files
-    waiting, the library revalidates every 2 s (`useRevalidator`), but
+  - **Polling.** While any row is `processing`, the library revalidates
+    every 2 s (`useRevalidator`), but
     only while `document.visibilityState === 'visible'`. It resumes on
     `visibilitychange`. The loader returns `pollWhileProcessing`, true
     when a `processing` row is younger than the sweep's 15-minute window
-    by the **database's** clock, and polling for processing rows stops
+    by the **database's** clock **or** is one the pool still holds (its
+    id is in `pool.activeIds()`, the live ids the sweep skips), and
+    polling for processing rows stops
     when it is false. A tab left open across a restart therefore doesn't
-    poll for 15 minutes, and a phone with a wrong clock can't stop
-    polling too early or keep polling forever. Without JavaScript, the page says to
-    refresh.
+    poll for 15 minutes, a phone with a wrong clock can't stop
+    polling too early or keep polling forever, and a live job that runs
+    past 15 minutes is still polled until it settles. Without JavaScript,
+    the page says to refresh.
   When the job finishes, the action's un-awaited
   continuation stores the result: all the photo's bytes (original and
   derivatives) are written **in one transaction together with the
@@ -1111,6 +1159,10 @@ constitution amendment says otherwise.
   `pnpm -r run test:perf`: the image pipeline's timing measurements
   (R8 step 10), in `*.perf.test.ts` files that the coverage-gated
   `test:unit`/`test:integration` runs exclude, run with coverage off.
+  Both workflows give `test:integration` and `test:perf` the same test
+  Postgres, a `postgres:17` workflow service container. The compose
+  `postgres` service publishes no host port (T014), so tests run on the
+  runner can't reach it.
 - **Rationale**: Mandated by `verification-before-merge.md`; the stack
   build doubles as the Rule VII "bootable with one command" check.
 - **Alternatives considered**: *A timing assertion inside the PR E2E run*
