@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`textarea > snapshot: Default 1`] = `
+"<div class="flex w-80 flex-col gap-2 p-4">
+  <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="textarea-bio">
+    Short biography
+  </label>
+  <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="textarea-bio" placeholder="A few sentences about the author…">
+  </textarea>
+</div>"
+`;
+
+exports[`textarea > snapshot: Disabled 1`] = `
+"<div class="flex w-80 flex-col gap-2 p-4">
+  <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="textarea-disabled">
+    Short biography
+  </label>
+  <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="textarea-disabled" disabled="">
+    Read-only while saving.
+  </textarea>
+</div>"
+`;
+
+exports[`textarea > snapshot: Interaction 1`] = `
+"<div class="flex w-80 flex-col gap-2 p-4">
+  <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="textarea-bio">
+    Short biography
+  </label>
+  <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="textarea-bio" placeholder="A few sentences about the author…">
+  </textarea>
+</div>"
+`;
+
+exports[`textarea > snapshot: Invalid 1`] = `
+"<div class="flex w-80 flex-col gap-2 p-4">
+  <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="textarea-invalid">
+    Short biography
+  </label>
+  <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="textarea-invalid" aria-invalid="true" aria-describedby="textarea-invalid-error">
+  </textarea>
+  <p id="textarea-invalid-error" class="text-destructive text-sm">
+    The biography cannot be empty.
+  </p>
+</div>"
+`;

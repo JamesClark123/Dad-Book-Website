@@ -33,10 +33,10 @@ same row so one `UPDATE` publishes them together (FR-012a).
 |---|---|---|
 | id | int PK | `= 1` |
 | name | text | required to launch (FR-011d); shown in the header (FR-006) |
-| short_bio | jsonb | rich text (research R10): one paragraph, bold/italic, links; links per FR-017a; required to launch (FR-011d) |
-| full_bio | jsonb | rich text: paragraphs, headings, bold/italic, lists, links per FR-017a; required to launch (FR-011d) |
+| short_bio | jsonb | rich text (research R10): one paragraph, bold/italic, links, line breaks; links per FR-017a; required to launch (FR-011d) |
+| full_bio | jsonb | rich text: paragraphs, headings, bold/italic, lists, line breaks, links per FR-017a; required to launch (FR-011d) |
 | headshot_photo_id | uuid FK → photo nullable | required to launch (FR-011d); `ready` + alt text (FR-016d) |
-| about_photos | jsonb | array of `{ photoId, caption? }`; **one field** (FR-013b); each referenced photo `ready` + alt text (FR-016d); optional (FR-011e) |
+| about_photos | jsonb | array of `{ photoId, caption? }`; **one field** (FR-013b); each referenced photo `ready` + alt text (FR-016d), at most once in the list; optional (FR-011e) |
 | updated_at | timestamptz | |
 
 ### site_settings (singleton)
@@ -46,7 +46,7 @@ same row so one `UPDATE` publishes them together (FR-012a).
 | id | int PK | `= 1` |
 | logo_photo_id | uuid FK → photo nullable | optional (FR-011e); `ready` + alt text when set (FR-016d) |
 | copyright_line | text nullable | optional; `© <year> <author name>` is rendered when unset |
-| contact_email | text nullable | valid email when set (FR-017b); omitted from footer when unset (FR-009) |
+| contact_email | text nullable | valid email when set (FR-017b), stored lower-cased, with no `?`, `&`, `,`, `;` or `#` (it becomes a parameterless `mailto:` link, like bio links per FR-017a); omitted from footer when unset (FR-009) |
 | social_links | jsonb | array of `{ platform, url }`; **one field** (FR-013b); `platform` ∈ {facebook, instagram, x, tiktok, youtube, goodreads} (FR-017c); `url` absolute `https://` (FR-017a); at most one entry per platform |
 | newsletter_url | text nullable | absolute `https://` when set (FR-017a, FR-009a) |
 | home_title / about_title | text nullable | FR-011b fallbacks apply when unset |
@@ -222,14 +222,19 @@ the sole admin), and are not subject to it.
 |---|---|---|
 | id | uuid PK | |
 | token_hash | text unique | SHA-256 of the opaque cookie token; raw token never stored |
-| admin_account_id | uuid FK → admin_account on delete cascade | |
-| created_at / last_seen_at | timestamptz | |
-| expires_at | timestamptz | 30-day absolute lifetime (assumption; spec is silent) |
+| admin_account_id | uuid FK → admin_account on delete cascade | indexed (`session_admin_account_id_idx`, migration 0001) for "end this admin's sessions" |
+| created_at / last_seen_at | timestamptz | `last_seen_at` is informational: refreshed at most once a minute |
+| expires_at | timestamptz | 30-day absolute lifetime (assumption; spec is silent); set and checked on the database's clock (`now()`); indexed (`session_expires_at_idx`) for the prune |
 
 Removing an account or setting its password deletes its sessions in the
 same transaction (FR-018c). The FK cascade backstops **removal only** — a
 password change deletes no rows via FK, so the explicit same-transaction
 delete is the sole enforcement there and must never be refactored away.
+Validating a session is a single indexed read (no per-request writes
+beyond the throttled `last_seen_at`); expired rows are pruned when a new
+session is created (sign-in), not on every request. The owner's own
+password change is a compare-and-swap on the verified `password_hash` and
+the submitting session's row, so a concurrent reset by another admin wins.
 
 ### email_throttle (per-account delay, FR-021, FR-020)
 
@@ -243,15 +248,15 @@ timing.
 | email | text PK | normalized |
 | consecutive_failures | int | a successful sign-in past the delay **deletes the row** (matching research R7), clearing the count and any residual `not_before` from the successful attempt's own claim, so e.g. a second device signs in immediately after |
 | not_before | timestamptz | next allowed password check: delay 1, 2, 4, 8 s doubling, capped at **10 s** (FR-021); attempts before it are refused immediately without a password check. The slot is **claimed atomically** (single upsert advancing `not_before`) before Argon2 runs, so concurrent attempts across servers get one check per window (FR-019a; research R7/R15) |
-| updated_at | timestamptz | rows older than a day are pruned opportunistically |
+| updated_at | timestamptz | rows older than a day are pruned opportunistically on failures and successes, at most once a minute per server; indexed (`email_throttle_updated_at_idx`) |
 
 ### source_throttle (per-source blocking, FR-021)
 
 | Field | Type | Constraints |
 |---|---|---|
 | bucket | text PK | `ip4:<addr>`, `ip6-64:<prefix>`, `ip6-56:<prefix>`, `ip6-48:<prefix>`; derived by the server from the socket address or the `TRUST_PROXY`-th `X-Forwarded-For` entry from the right, never from client-settable input (FR-021; research R7). The address is normalized first: port/brackets stripped, IPv4-mapped/compatible IPv6 (`::ffff:a.b.c.d`, `::ffff:0:a.b.c.d`) collapsed to `ip4:a.b.c.d` — otherwise a server listening on `::` would put every IPv4 client in one /64 bucket — and IPv6 expanded before prefixing |
-| window_start | timestamptz | fixed 1-hour window |
-| count | int | every failed or refused attempt increments all of the source's buckets |
+| window_start | timestamptz | fixed 1-hour window; indexed (`source_throttle_window_start_idx`) for the prune of windows idle 2 h (at most once a minute per server) |
+| count | int | every attempt increments all of the source's buckets **before** any other work, in one atomic upsert that also returns whether the bucket is over its cap (so a concurrent burst is capped as it arrives); a success, or the expired-temporary-password outcome, decrements it again (never below 0) — failed and refused attempts stay counted |
 | blocked_until | timestamptz nullable | set when `count` exceeds the bucket's cap |
 
 Hourly caps (FR-021): IPv4 address and IPv6 /64 → **100**; /56 → **150**;

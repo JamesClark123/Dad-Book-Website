@@ -1,0 +1,67 @@
+# The nightly/on-demand performance workflow (T003, T034a; research R16).
+# SC-007 (hero LCP p75 ≤ 2.5 s under the emulated mobile profile) and the
+# image pipeline's timing measurements run here, never as a PR gate — a
+# wall-clock p75 on a shared runner is too noisy to block merges on.
+name: Perf (nightly)
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: tms
+          POSTGRES_PASSWORD: tms-ci-only
+          POSTGRES_DB: tms_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U tms -d tms_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgres://tms:tms-ci-only@localhost:5433/tms_test
+      TRUST_PROXY: "0"
+      PUBLIC_ORIGIN: http://localhost:3000
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 12.26.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apply migrations to the test Postgres
+        run: MIGRATIONS_DIR=src/repositories/main-postgres/migrations sh src/repositories/main-postgres/migrations/apply.sh
+      - name: Image pipeline timing measurements (coverage off)
+        run: pnpm -r --workspace-concurrency=1 run test:perf
+      - name: Boot the compose stack
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 60); do
+            docker compose ps --format '{{.Status}}' web | grep -q '(healthy)' && break
+            sleep 2
+          done
+      - name: Install Playwright browsers
+        run: cd src/apps/web-e2e && pnpm exec playwright install --with-deps chromium
+      - name: Build E2E content fixtures
+        run: cd src/apps/web-e2e && pnpm run build-fixtures
+      - name: SC-007 hero LCP (perf project)
+        run: cd src/apps/web-e2e && pnpm exec playwright test --project=perf
+        env:
+          E2E_TARGET: local
+          E2E_PERF: "1"

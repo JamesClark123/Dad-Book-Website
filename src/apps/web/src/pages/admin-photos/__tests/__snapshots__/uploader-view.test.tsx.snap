@@ -1,0 +1,303 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`uploader-view > snapshot: BusyWaiting 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+  <p role="status" class="text-muted-foreground text-sm">
+    Waiting for the server… (2 photos left) — The server is busy processing photos — try again in a minute.
+  </p>
+  <ul aria-label="Upload queue" class="flex flex-col gap-1">
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        a.heic — uploaded
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        b.heic — uploading…
+      </span>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3" type="button" aria-label="Cancel b.heic">
+        Cancel
+      </button>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        c.heic — waiting
+      </span>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3" type="button" aria-label="Cancel c.heic">
+        Cancel
+      </button>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-destructive text-sm">
+      <span class="min-w-0 break-words">
+        e.heic — May already be uploaded. Check the library.
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-destructive text-sm">
+      <span class="min-w-0 break-words">
+        d.png — That file isn’t an image type the site accepts: JPEG, PNG, WebP, AVIF, or HEIC (or .ico for the site icon).
+      </span>
+    </li>
+  </ul>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: Default 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: ErrorBanner 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <p role="status" class="text-destructive text-sm">
+    This HEIC is stored as one large picture, and HEICs stored that way can be at most 35.6 MP. Export it as JPEG and upload that.
+  </p>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: InheritedPropertyCode 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: Interaction 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+  <div role="alert" class="flex items-center gap-3 rounded-md border border-destructive p-3 text-sm">
+    <span>
+      Your session has ended. Sign in again, then press Resume.
+      <a href="/admin/sign-in" class="text-primary underline underline-offset-4">
+        Sign in again
+      </a>
+    </span>
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="button">
+      Resume
+    </button>
+  </div>
+  <ul aria-label="Upload queue" class="flex flex-col gap-1">
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        a.heic — uploaded
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        b.heic — uploading…
+      </span>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3" type="button" aria-label="Cancel b.heic">
+        Cancel
+      </button>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        c.heic — waiting
+      </span>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3" type="button" aria-label="Cancel c.heic">
+        Cancel
+      </button>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-destructive text-sm">
+      <span class="min-w-0 break-words">
+        e.heic — May already be uploaded. Check the library.
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-destructive text-sm">
+      <span class="min-w-0 break-words">
+        d.png — That file isn’t an image type the site accepts: JPEG, PNG, WebP, AVIF, or HEIC (or .ico for the site icon).
+      </span>
+    </li>
+  </ul>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: InteractionCancel 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+  <ul aria-label="Upload queue" class="flex flex-col gap-1">
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        a.heic — uploaded
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        b.heic — uploading…
+      </span>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3" type="button" aria-label="Cancel b.heic">
+        Cancel
+      </button>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        c.heic — waiting
+      </span>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3" type="button" aria-label="Cancel c.heic">
+        Cancel
+      </button>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-destructive text-sm">
+      <span class="min-w-0 break-words">
+        e.heic — May already be uploaded. Check the library.
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-destructive text-sm">
+      <span class="min-w-0 break-words">
+        d.png — That file isn’t an image type the site accepts: JPEG, PNG, WebP, AVIF, or HEIC (or .ico for the site icon).
+      </span>
+    </li>
+  </ul>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: InteractionChooseFiles 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: PauseHiddenForOtherAdmin 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+  <ul aria-label="Upload queue" class="flex flex-col gap-1">
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        done.heic — uploaded
+      </span>
+    </li>
+  </ul>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: PendingList 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+  <ul aria-label="Upload queue" class="flex flex-col gap-1">
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        a.heic — uploaded
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        b.heic — uploading…
+      </span>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3" type="button" aria-label="Cancel b.heic">
+        Cancel
+      </button>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-muted-foreground text-sm">
+      <span class="min-w-0 break-words">
+        c.heic — waiting
+      </span>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3" type="button" aria-label="Cancel c.heic">
+        Cancel
+      </button>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-destructive text-sm">
+      <span class="min-w-0 break-words">
+        e.heic — May already be uploaded. Check the library.
+      </span>
+    </li>
+    <li class="flex items-center justify-between gap-2 text-destructive text-sm">
+      <span class="min-w-0 break-words">
+        d.png — That file isn’t an image type the site accepts: JPEG, PNG, WebP, AVIF, or HEIC (or .ico for the site icon).
+      </span>
+    </li>
+  </ul>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: UnknownErrorCode 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+</section>"
+`;
+
+exports[`uploader-view > snapshot: UploadedBanner 1`] = `
+"<section aria-label="Upload photos" class="flex flex-col gap-3">
+  <p role="status" class="text-primary text-sm">
+    Photo uploaded — it appears below while it processes.
+  </p>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+      Add photos (maximum 20 MB each)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+    <noscript>
+    </noscript>
+  </div>
+</section>"
+`;

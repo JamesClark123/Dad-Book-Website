@@ -1,0 +1,539 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`admin-photos-page > snapshot: Default 1`] = `
+"<div class="flex flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Photo library
+  </h1>
+  <section aria-label="Upload photos" class="flex flex-col gap-3">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+        Add photos (maximum 20 MB each)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+      <noscript>
+      </noscript>
+    </div>
+  </section>
+  <p role="status" class="text-muted-foreground text-sm">
+    Photos are processing — this list updates on its own.
+  </p>
+  <ul aria-label="Photos" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-foreground">
+            Ready · 1200px wide
+          </span>
+          <span class="text-muted-foreground">
+            In use as the book cover
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form class="flex items-end gap-2">
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="alt-00000000-0000-4000-8000-000000000001">
+            Alt text (needed for page uses)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="alt-00000000-0000-4000-8000-000000000001" value="The cover art">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Save alt text
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          …
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Processing… · not selectable
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Upload failed · not selectable
+          </span>
+          <span class="text-destructive">
+            The photo could not be decoded.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Removal failed · 800px wide · not selectable
+          </span>
+          <span class="text-destructive">
+            Removing the photo failed.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Retry removal
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>"
+`;
+
+exports[`admin-photos-page > snapshot: Empty 1`] = `
+"<div class="flex flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Photo library
+  </h1>
+  <section aria-label="Upload photos" class="flex flex-col gap-3">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+        Add photos (maximum 20 MB each)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+      <noscript>
+      </noscript>
+    </div>
+  </section>
+  <ul aria-label="Photos" class="flex flex-col gap-3">
+  </ul>
+  <p class="text-muted-foreground text-sm">
+    No photos uploaded yet.
+  </p>
+</div>"
+`;
+
+exports[`admin-photos-page > snapshot: InteractionActionThrows 1`] = `
+"<div class="flex flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Photo library
+  </h1>
+  <section aria-label="Upload photos" class="flex flex-col gap-3">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+        Add photos (maximum 20 MB each)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+      <noscript>
+      </noscript>
+    </div>
+  </section>
+  <p role="status" class="text-muted-foreground text-sm">
+    Photos are processing — this list updates on its own.
+  </p>
+  <ul aria-label="Photos" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-foreground">
+            Ready · 1200px wide
+          </span>
+          <span class="text-muted-foreground">
+            In use as the book cover
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form class="flex items-end gap-2">
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="alt-00000000-0000-4000-8000-000000000001">
+            Alt text (needed for page uses)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="alt-00000000-0000-4000-8000-000000000001" value="The cover art">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Save alt text
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          …
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Processing… · not selectable
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Upload failed · not selectable
+          </span>
+          <span class="text-destructive">
+            The photo could not be decoded.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Removal failed · 800px wide · not selectable
+          </span>
+          <span class="text-destructive">
+            Removing the photo failed.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Retry removal
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>"
+`;
+
+exports[`admin-photos-page > snapshot: InteractionRefusalMessage 1`] = `
+"<div class="flex flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Photo library
+  </h1>
+  <section aria-label="Upload photos" class="flex flex-col gap-3">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+        Add photos (maximum 20 MB each)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+      <noscript>
+      </noscript>
+    </div>
+  </section>
+  <p role="status" class="text-muted-foreground text-sm">
+    Photos are processing — this list updates on its own.
+  </p>
+  <ul aria-label="Photos" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-foreground">
+            Ready · 1200px wide
+          </span>
+          <span class="text-muted-foreground">
+            In use as the book cover
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form class="flex items-end gap-2">
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="alt-00000000-0000-4000-8000-000000000001">
+            Alt text (needed for page uses)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="alt-00000000-0000-4000-8000-000000000001" value="The cover art">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Save alt text
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          …
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Processing… · not selectable
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Upload failed · not selectable
+          </span>
+          <span class="text-destructive">
+            The photo could not be decoded.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Removal failed · 800px wide · not selectable
+          </span>
+          <span class="text-destructive">
+            Removing the photo failed.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Retry removal
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>"
+`;
+
+exports[`admin-photos-page > snapshot: InteractionRemoveConfirms 1`] = `
+"<div class="flex flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Photo library
+  </h1>
+  <section aria-label="Upload photos" class="flex flex-col gap-3">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+        Add photos (maximum 20 MB each)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+      <noscript>
+      </noscript>
+    </div>
+  </section>
+  <p role="status" class="text-muted-foreground text-sm">
+    Photos are processing — this list updates on its own.
+  </p>
+  <ul aria-label="Photos" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-foreground">
+            Ready · 1200px wide
+          </span>
+          <span class="text-muted-foreground">
+            In use as the book cover
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form class="flex items-end gap-2">
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="alt-00000000-0000-4000-8000-000000000001">
+            Alt text (needed for page uses)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="alt-00000000-0000-4000-8000-000000000001" value="The cover art">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Save alt text
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          …
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Processing… · not selectable
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Upload failed · not selectable
+          </span>
+          <span class="text-destructive">
+            The photo could not be decoded.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Removal failed · 800px wide · not selectable
+          </span>
+          <span class="text-destructive">
+            Removing the photo failed.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Retry removal
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>"
+`;
+
+exports[`admin-photos-page > snapshot: InteractionRetryRemovalOneClick 1`] = `
+"<div class="flex flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Photo library
+  </h1>
+  <section aria-label="Upload photos" class="flex flex-col gap-3">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="photo-upload">
+        Add photos (maximum 20 MB each)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="photo-upload" multiple="" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.heic,.ico" type="file">
+      <noscript>
+      </noscript>
+    </div>
+  </section>
+  <p role="status" class="text-muted-foreground text-sm">
+    Photos are processing — this list updates on its own.
+  </p>
+  <ul aria-label="Photos" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-foreground">
+            Ready · 1200px wide
+          </span>
+          <span class="text-muted-foreground">
+            In use as the book cover
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form class="flex items-end gap-2">
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="alt-00000000-0000-4000-8000-000000000001">
+            Alt text (needed for page uses)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="alt-00000000-0000-4000-8000-000000000001" value="The cover art">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Save alt text
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          …
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Processing… · not selectable
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Upload failed · not selectable
+          </span>
+          <span class="text-destructive">
+            The photo could not be decoded.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Remove
+        </button>
+      </div>
+    </li>
+    <li class="flex flex-col gap-2 rounded-md border border-border p-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <div aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded bg-muted text-muted-foreground text-xs">
+          —
+        </div>
+        <div class="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+          <span class="text-muted-foreground">
+            Removal failed · 800px wide · not selectable
+          </span>
+          <span class="text-destructive">
+            Removing the photo failed.
+          </span>
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button">
+          Retry removal
+        </button>
+      </div>
+    </li>
+  </ul>
+</div>"
+`;

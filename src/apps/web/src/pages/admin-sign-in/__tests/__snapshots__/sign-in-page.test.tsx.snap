@@ -1,0 +1,188 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`sign-in-page > snapshot: Default 1`] = `
+"<main class="flex min-h-screen flex-col items-center justify-center px-4">
+  <form method="post" class="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-card p-6">
+    <h1 class="font-semibold text-foreground text-xl">
+      Admin sign-in
+    </h1>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-email" autocomplete="username" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-password">
+        Password
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-password" autocomplete="current-password" required="" type="password" name="password">
+    </div>
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Sign in
+    </button>
+  </form>
+</main>"
+`;
+
+exports[`sign-in-page > snapshot: Interaction 1`] = `
+"<main class="flex min-h-screen flex-col items-center justify-center px-4">
+  <form method="post" class="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-card p-6">
+    <h1 class="font-semibold text-foreground text-xl">
+      Admin sign-in
+    </h1>
+    <p role="alert" class="text-destructive text-sm">
+      Refused.
+    </p>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-email" autocomplete="username" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-password">
+        Password
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-password" autocomplete="current-password" required="" type="password" name="password">
+    </div>
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Sign in
+    </button>
+  </form>
+</main>"
+`;
+
+exports[`sign-in-page > snapshot: InteractionSubmit 1`] = `
+"<main class="flex min-h-screen flex-col items-center justify-center px-4">
+  <form method="post" class="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-card p-6">
+    <h1 class="font-semibold text-foreground text-xl">
+      Admin sign-in
+    </h1>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-email" autocomplete="username" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-password">
+        Password
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-password" autocomplete="current-password" required="" type="password" name="password">
+    </div>
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Sign in
+    </button>
+  </form>
+</main>"
+`;
+
+exports[`sign-in-page > snapshot: Refused 1`] = `
+"<main class="flex min-h-screen flex-col items-center justify-center px-4">
+  <form method="post" class="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-card p-6">
+    <h1 class="font-semibold text-foreground text-xl">
+      Admin sign-in
+    </h1>
+    <p role="alert" class="text-destructive text-sm">
+      That email and password were not accepted. Check both and try again in a moment.
+    </p>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-email" autocomplete="username" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-password">
+        Password
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-password" autocomplete="current-password" required="" type="password" name="password">
+    </div>
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Sign in
+    </button>
+  </form>
+</main>"
+`;
+
+exports[`sign-in-page > snapshot: Submitting 1`] = `
+"<main class="flex min-h-screen flex-col items-center justify-center px-4">
+  <form method="post" class="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-card p-6">
+    <h1 class="font-semibold text-foreground text-xl">
+      Admin sign-in
+    </h1>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-email" autocomplete="username" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-password">
+        Password
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-password" autocomplete="current-password" required="" type="password" name="password">
+    </div>
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit" disabled="">
+      Sign in
+    </button>
+  </form>
+</main>"
+`;
+
+exports[`sign-in-page > snapshot: WithOneWaitingUpload 1`] = `
+"<main class="flex min-h-screen flex-col items-center justify-center px-4">
+  <form method="post" class="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-card p-6">
+    <h1 class="font-semibold text-foreground text-xl">
+      Admin sign-in
+    </h1>
+    <p role="status" class="text-muted-foreground text-sm">
+      1 photo is waiting to upload. Sign in, then open the photo library and press Resume.
+    </p>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-email" autocomplete="username" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-password">
+        Password
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-password" autocomplete="current-password" required="" type="password" name="password">
+    </div>
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Sign in
+    </button>
+  </form>
+</main>"
+`;
+
+exports[`sign-in-page > snapshot: WithWaitingUploads 1`] = `
+"<main class="flex min-h-screen flex-col items-center justify-center px-4">
+  <form method="post" class="flex w-full max-w-sm flex-col gap-4 rounded-lg border border-border bg-card p-6">
+    <h1 class="font-semibold text-foreground text-xl">
+      Admin sign-in
+    </h1>
+    <p role="status" class="text-muted-foreground text-sm">
+      3 photos are waiting to upload. Sign in, then open the photo library and press Resume.
+    </p>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-email" autocomplete="username" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="sign-in-password">
+        Password
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="sign-in-password" autocomplete="current-password" required="" type="password" name="password">
+    </div>
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Sign in
+    </button>
+  </form>
+</main>"
+`;

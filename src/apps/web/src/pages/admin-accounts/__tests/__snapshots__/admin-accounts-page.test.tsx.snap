@@ -1,0 +1,901 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`admin-accounts-page > snapshot: Added 1`] = `
+"<div class="flex max-w-2xl flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Admin accounts
+  </h1>
+  <p role="status" class="text-primary text-sm">
+    new@example.com was added. They must sign in and choose their own password within 72 hours.
+  </p>
+  <ul aria-label="Admins" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            owner@example.com (you)
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <p class="text-muted-foreground text-sm">
+        To change your own password,
+        <a href="/admin/change-password" class="text-primary underline underline-offset-4">
+          use Change password
+        </a>
+        (it asks for your current one and keeps you signed in).
+      </p>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            editor@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="22222222-2222-4222-8222-222222222222" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-22222222-2222-4222-8222-222222222222">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-22222222-2222-4222-8222-222222222222" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            new@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Temporary password — must choose their own at next sign-in
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="33333333-3333-4333-8333-333333333333" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-33333333-3333-4333-8333-333333333333">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-33333333-3333-4333-8333-333333333333" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+  </ul>
+  <form method="post" class="flex flex-col gap-4 rounded-md border border-border p-4">
+    <h2 class="font-semibold text-foreground text-lg">
+      Add an admin
+    </h2>
+    <input type="hidden" value="add" name="intent">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-email" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-password">
+        Temporary password (at least 12 characters; they replace it at first sign-in, within 72 h)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-password" autocomplete="new-password" required="" minlength="12" type="password" name="password">
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Add admin
+      </button>
+    </div>
+  </form>
+</div>"
+`;
+
+exports[`admin-accounts-page > snapshot: Default 1`] = `
+"<div class="flex max-w-2xl flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Admin accounts
+  </h1>
+  <ul aria-label="Admins" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            owner@example.com (you)
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <p class="text-muted-foreground text-sm">
+        To change your own password,
+        <a href="/admin/change-password" class="text-primary underline underline-offset-4">
+          use Change password
+        </a>
+        (it asks for your current one and keeps you signed in).
+      </p>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            editor@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="22222222-2222-4222-8222-222222222222" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-22222222-2222-4222-8222-222222222222">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-22222222-2222-4222-8222-222222222222" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            new@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Temporary password — must choose their own at next sign-in
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="33333333-3333-4333-8333-333333333333" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-33333333-3333-4333-8333-333333333333">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-33333333-3333-4333-8333-333333333333" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+  </ul>
+  <form method="post" class="flex flex-col gap-4 rounded-md border border-border p-4">
+    <h2 class="font-semibold text-foreground text-lg">
+      Add an admin
+    </h2>
+    <input type="hidden" value="add" name="intent">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-email" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-password">
+        Temporary password (at least 12 characters; they replace it at first sign-in, within 72 h)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-password" autocomplete="new-password" required="" minlength="12" type="password" name="password">
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Add admin
+      </button>
+    </div>
+  </form>
+</div>"
+`;
+
+exports[`admin-accounts-page > snapshot: InteractionOwnRow 1`] = `
+"<div class="flex max-w-2xl flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Admin accounts
+  </h1>
+  <ul aria-label="Admins" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            owner@example.com (you)
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <p class="text-muted-foreground text-sm">
+        To change your own password,
+        <a href="/admin/change-password" class="text-primary underline underline-offset-4">
+          use Change password
+        </a>
+        (it asks for your current one and keeps you signed in).
+      </p>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            editor@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="22222222-2222-4222-8222-222222222222" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-22222222-2222-4222-8222-222222222222">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-22222222-2222-4222-8222-222222222222" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            new@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Temporary password — must choose their own at next sign-in
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="33333333-3333-4333-8333-333333333333" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-33333333-3333-4333-8333-333333333333">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-33333333-3333-4333-8333-333333333333" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+  </ul>
+  <form method="post" class="flex flex-col gap-4 rounded-md border border-border p-4">
+    <h2 class="font-semibold text-foreground text-lg">
+      Add an admin
+    </h2>
+    <input type="hidden" value="add" name="intent">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-email" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-password">
+        Temporary password (at least 12 characters; they replace it at first sign-in, within 72 h)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-password" autocomplete="new-password" required="" minlength="12" type="password" name="password">
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Add admin
+      </button>
+    </div>
+  </form>
+</div>"
+`;
+
+exports[`admin-accounts-page > snapshot: InteractionSessionEnded 1`] = `
+"<div class="flex max-w-2xl flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Admin accounts
+  </h1>
+  <p role="alert" class="text-destructive text-sm">
+    Your session has ended. Sign in again in a new tab, then resubmit.
+  </p>
+  <ul aria-label="Admins" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            owner@example.com (you)
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <p class="text-muted-foreground text-sm">
+        To change your own password,
+        <a href="/admin/change-password" class="text-primary underline underline-offset-4">
+          use Change password
+        </a>
+        (it asks for your current one and keeps you signed in).
+      </p>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            editor@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="22222222-2222-4222-8222-222222222222" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-22222222-2222-4222-8222-222222222222">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-22222222-2222-4222-8222-222222222222" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            new@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Temporary password — must choose their own at next sign-in
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="33333333-3333-4333-8333-333333333333" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-33333333-3333-4333-8333-333333333333">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-33333333-3333-4333-8333-333333333333" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+  </ul>
+  <form method="post" class="flex flex-col gap-4 rounded-md border border-border p-4">
+    <h2 class="font-semibold text-foreground text-lg">
+      Add an admin
+    </h2>
+    <input type="hidden" value="add" name="intent">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-email" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-password">
+        Temporary password (at least 12 characters; they replace it at first sign-in, within 72 h)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-password" autocomplete="new-password" required="" minlength="12" type="password" name="password">
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Add admin
+      </button>
+    </div>
+  </form>
+</div>"
+`;
+
+exports[`admin-accounts-page > snapshot: InteractionSubmit 1`] = `
+"<div class="flex max-w-2xl flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Admin accounts
+  </h1>
+  <ul aria-label="Admins" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            owner@example.com (you)
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <p class="text-muted-foreground text-sm">
+        To change your own password,
+        <a href="/admin/change-password" class="text-primary underline underline-offset-4">
+          use Change password
+        </a>
+        (it asks for your current one and keeps you signed in).
+      </p>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            editor@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="22222222-2222-4222-8222-222222222222" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-22222222-2222-4222-8222-222222222222">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-22222222-2222-4222-8222-222222222222" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            new@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Temporary password — must choose their own at next sign-in
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="33333333-3333-4333-8333-333333333333" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-33333333-3333-4333-8333-333333333333">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-33333333-3333-4333-8333-333333333333" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+  </ul>
+  <form method="post" class="flex flex-col gap-4 rounded-md border border-border p-4">
+    <h2 class="font-semibold text-foreground text-lg">
+      Add an admin
+    </h2>
+    <input type="hidden" value="add" name="intent">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-email" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-password">
+        Temporary password (at least 12 characters; they replace it at first sign-in, within 72 h)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-password" autocomplete="new-password" required="" minlength="12" type="password" name="password">
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Add admin
+      </button>
+    </div>
+  </form>
+</div>"
+`;
+
+exports[`admin-accounts-page > snapshot: Refused 1`] = `
+"<div class="flex max-w-2xl flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Admin accounts
+  </h1>
+  <p role="alert" class="text-destructive text-sm">
+    That would leave no admin who has set their own password — have the other admin sign in and choose a password first (FR-019).
+  </p>
+  <ul aria-label="Admins" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            owner@example.com (you)
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <p class="text-muted-foreground text-sm">
+        To change your own password,
+        <a href="/admin/change-password" class="text-primary underline underline-offset-4">
+          use Change password
+        </a>
+        (it asks for your current one and keeps you signed in).
+      </p>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            editor@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="22222222-2222-4222-8222-222222222222" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-22222222-2222-4222-8222-222222222222">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-22222222-2222-4222-8222-222222222222" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            new@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Temporary password — must choose their own at next sign-in
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="33333333-3333-4333-8333-333333333333" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-33333333-3333-4333-8333-333333333333">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-33333333-3333-4333-8333-333333333333" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+  </ul>
+  <form method="post" class="flex flex-col gap-4 rounded-md border border-border p-4">
+    <h2 class="font-semibold text-foreground text-lg">
+      Add an admin
+    </h2>
+    <input type="hidden" value="add" name="intent">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-email" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-password">
+        Temporary password (at least 12 characters; they replace it at first sign-in, within 72 h)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-password" autocomplete="new-password" required="" minlength="12" type="password" name="password">
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Add admin
+      </button>
+    </div>
+  </form>
+</div>"
+`;
+
+exports[`admin-accounts-page > snapshot: SessionEnded 1`] = `
+"<div class="flex max-w-2xl flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Admin accounts
+  </h1>
+  <p role="alert" class="text-destructive text-sm">
+    Your session has ended. Sign in again in a new tab, then resubmit.
+  </p>
+  <ul aria-label="Admins" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            owner@example.com (you)
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <p class="text-muted-foreground text-sm">
+        To change your own password,
+        <a href="/admin/change-password" class="text-primary underline underline-offset-4">
+          use Change password
+        </a>
+        (it asks for your current one and keeps you signed in).
+      </p>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            editor@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="22222222-2222-4222-8222-222222222222" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-22222222-2222-4222-8222-222222222222">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-22222222-2222-4222-8222-222222222222" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            new@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Temporary password — must choose their own at next sign-in
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="33333333-3333-4333-8333-333333333333" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-33333333-3333-4333-8333-333333333333">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-33333333-3333-4333-8333-333333333333" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+          Set password
+        </button>
+      </form>
+    </li>
+  </ul>
+  <form method="post" class="flex flex-col gap-4 rounded-md border border-border p-4">
+    <h2 class="font-semibold text-foreground text-lg">
+      Add an admin
+    </h2>
+    <input type="hidden" value="add" name="intent">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-email" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-password">
+        Temporary password (at least 12 characters; they replace it at first sign-in, within 72 h)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-password" autocomplete="new-password" required="" minlength="12" type="password" name="password">
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Add admin
+      </button>
+    </div>
+  </form>
+</div>"
+`;
+
+exports[`admin-accounts-page > snapshot: Submitting 1`] = `
+"<div class="flex max-w-2xl flex-col gap-8">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Admin accounts
+  </h1>
+  <ul aria-label="Admins" class="flex flex-col gap-3">
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            owner@example.com (you)
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <p class="text-muted-foreground text-sm">
+        To change your own password,
+        <a href="/admin/change-password" class="text-primary underline underline-offset-4">
+          use Change password
+        </a>
+        (it asks for your current one and keeps you signed in).
+      </p>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            editor@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Password self-set
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="22222222-2222-4222-8222-222222222222" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-22222222-2222-4222-8222-222222222222">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-22222222-2222-4222-8222-222222222222" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit" disabled="">
+          Set password
+        </button>
+      </form>
+    </li>
+    <li class="flex flex-col gap-3 rounded-md border border-border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-foreground text-sm">
+            new@example.com
+          </span>
+          <span class="text-muted-foreground text-xs">
+            Temporary password — must choose their own at next sign-in
+          </span>
+        </div>
+        <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 rounded-md px-3" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+          Remove
+        </button>
+      </div>
+      <form method="post" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" value="set-password" name="intent">
+        <input type="hidden" value="33333333-3333-4333-8333-333333333333" name="accountId">
+        <div class="flex min-w-60 flex-col gap-1">
+          <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="temp-33333333-3333-4333-8333-333333333333">
+            Set a temporary password (expires in 72 h)
+          </label>
+          <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="temp-33333333-3333-4333-8333-333333333333" autocomplete="new-password" minlength="12" type="password" name="password">
+        </div>
+        <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit" disabled="">
+          Set password
+        </button>
+      </form>
+    </li>
+  </ul>
+  <form method="post" class="flex flex-col gap-4 rounded-md border border-border p-4">
+    <h2 class="font-semibold text-foreground text-lg">
+      Add an admin
+    </h2>
+    <input type="hidden" value="add" name="intent">
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-email">
+        Email
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-email" required="" type="email" name="email">
+    </div>
+    <div class="flex flex-col gap-2">
+      <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="add-password">
+        Temporary password (at least 12 characters; they replace it at first sign-in, within 72 h)
+      </label>
+      <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="add-password" autocomplete="new-password" required="" minlength="12" type="password" name="password">
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit" disabled="">
+        Add admin
+      </button>
+    </div>
+  </form>
+</div>"
+`;

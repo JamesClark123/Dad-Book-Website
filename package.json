@@ -1,19 +1,29 @@
 {
   "name": "dad-book-website",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "prepare": "husky",
     "dev": "pnpm -r --parallel run dev",
     "build": "pnpm -r run build",
+    "format": "pnpm -r run format",
     "format:check": "pnpm -r run format:check",
     "lint": "pnpm -r run lint",
     "typecheck": "pnpm -r run typecheck",
     "test:unit": "pnpm -r run test:unit",
     "test:integration": "pnpm -r run test:integration",
+    "test:perf": "pnpm -r run test:perf",
     "test:e2e": "pnpm -r run test:e2e",
     "env:check": "pnpm -r run env:check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "husky": "^9.1.7",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
   }
 }

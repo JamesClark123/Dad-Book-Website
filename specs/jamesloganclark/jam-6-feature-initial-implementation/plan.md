@@ -30,7 +30,7 @@ server entry: load context, request-body limits — R17), Vite, esbuild
 (bundles the server entry, the image worker, and the CLIs — R13), Tailwind CSS
 v4 + shadcn/ui primitives, TipTap (rich text, ProseMirror JSON), Drizzle ORM
 + postgres-js, Zod, `@node-rs/argon2`, `sharp` + `libheif-js` (WASM
-libheif, run in a per-job image worker process — R8), `@remix-run/form-data-parser`
+libheif, run in a per-job image worker process — R8), `@remix-run/multipart-parser`
 (streaming multipart with limits), Biome, Vitest + `@vitest/coverage-v8`,
 Storybook 9 (+ Vitest addon), MSW, Playwright, Husky
 
@@ -196,7 +196,7 @@ with a purge story. HEIC stays accepted-and-converted via WASM libheif
 (R8), now with: Display P3 → sRGB colour conversion (FR-016e), any other
 HEIC colour space refused with an "export as JPEG" message, decoding in
 a per-job image worker process, and header-checked size limits the spec
-doesn't name — **64 MP for HEIC/HEIF and 210 MP for other formats** (above
+doesn't name — **64 MP for HEIC/HEIF and AVIF, and 210 MP for other formats** (above
 current phone and camera output, so FR-016b holds; a single, non-grid HEIC
 picture is held to HEVC's own maximum of 35.6 MP; cameras and phones
 switch to grids below that, but desktop-converted HEICs above it, and

@@ -107,7 +107,13 @@ constitution amendment says otherwise.
   account id, created/last-seen/expiry) and sets an HttpOnly, SameSite=Lax
   cookie with the opaque token, `Secure` whenever `PUBLIC_ORIGIN` is an
   `https://` origin (production behind the host's TLS-terminating proxy;
-  the plain-HTTP local compose stack omits it so WebKit keeps the cookie). Every admin-gated
+  the plain-HTTP local compose stack omits it so WebKit keeps the cookie).
+  On `https://` origins the cookie is named `__Host-tms_session` (the
+  browser then refuses any copy set by a sibling subdomain, and only that
+  name is read); on plain HTTP it is `tms_session`. Expiry is set and
+  checked on the database's clock; validation is one indexed read, with
+  `last_seen_at` refreshed at most once a minute and expired rows pruned
+  at sign-in rather than on every request. Every admin-gated
   loader/action validates the session against the DB and reads the
   account's `must_change_password` flag **at check time** (no session-level
   copy, so another admin resetting the password takes effect on existing
@@ -163,7 +169,15 @@ constitution amendment says otherwise.
     retrying (one attempt / 5 s for 3 min ≈ 36 attempts, under half the
     hourly cap) before the hourly block kicks in. Refused-inside-delay
     attempts count against their source. A source over its cap is refused
-    for the rest of its window.
+    for the rest of its window. Each attempt is counted **first**, by one
+    atomic `INSERT … ON CONFLICT DO UPDATE … RETURNING` per bucket, and
+    refused when that pushes a bucket over its cap — a read-only check
+    followed by a later increment would let a concurrent burst pass the
+    check before any of it was counted. Successes (and the
+    expired-temporary-password outcome) give the attempt back. Separately,
+    each server runs at most two Argon2 verifications at once and refuses
+    (never queues) an attempt beyond that, so a burst spread over many
+    sources can't monopolize libuv's thread pool.
   - **Source address (who the server believes is asking)**:
     `TRUST_PROXY` (required in `env.ts`, no default, so nobody forgets to
     set it) is a **hop count**, the number of reverse proxies in front of
@@ -239,14 +253,20 @@ constitution amendment says otherwise.
      because the WASM decode materializes full RGBA (step 10 has the
      budget), and `MAX_RASTER_PIXELS = 210 MP` for sharp-decoded formats,
      where libvips streams and JPEG shrink-on-load keeps memory bounded.
+     **AVIF is the exception**: libvips decodes it through libheif, which
+     materializes the whole picture like the HEIC path, so AVIF gets the
+     64 MP HEIF cap (`rasterPixelLimit`; PR #3 review). sharp's header size
+     is only the primary's, and libheif decodes an AVIF's alpha plane and
+     grid tiles at their own sizes, so AVIF also goes through the walker
+     below with `av01` in place of `hvc1` (PR #3 second review).
      Both sit above current phone and camera output (48 MP iPhone HEIC,
      ~63 MP iPhone panoramas, 50 MP Android HEIF, 200 MP phone JPEGs), so
      FR-016b's "straight from a phone or camera" holds. The 64 MP HEIF cap
      and the container memory it allows are an owner decision (step 10).
      - **Non-HEIF rasters**: `sharp(path).metadata()` on the upload's temp
-       file (step 10), which reads only the header. sharp also gets `limitInputPixels: MAX_RASTER_PIXELS`
-       as a backstop.
-     - **HEIC/HEIF**: a small ISOBMFF box walker (`ftyp`; `meta` → `pitm`,
+       file (step 10), which reads only the header. sharp also gets `limitInputPixels` at the same
+       cap (`MAX_RASTER_PIXELS`, or the HEIF cap for AVIF) as a backstop.
+     - **HEIC/HEIF and AVIF**: a small ISOBMFF box walker (`ftyp`; `meta` → `pitm`,
        `iinf`, `iloc`, `iref`, `idat`, `iprp` → `ipco`/`ipma`). The primary
        item's `ispe` alone is **not** what libheif sizes its output from. A
        `grid` primary's canvas comes from the `output_width`/`output_height`
@@ -257,9 +277,22 @@ constitution amendment says otherwise.
        libheif would try to allocate gigabytes inside WASM. So the walker:
        - checks only the items libheif decodes for display: the primary,
          its tiles, and its **alpha** auxiliary image. An `auxl` item is
-         alpha only when its `auxC` type is `urn:mpeg:hevc:2015:auxid:1`
-         or `urn:mpeg:mpegB:cicp:systems:auxiliary:alpha`, the ones libheif
-         composites. Every other auxiliary item is ignored by the size and
+         alpha only when its `auxC` type is `urn:mpeg:avc:2015:auxid:1`,
+         `urn:mpeg:hevc:2015:auxid:1` or
+         `urn:mpeg:mpegB:cicp:systems:auxiliary:alpha`, the ones libheif
+         composites. libheif decodes the alpha of every item it decodes (a
+         grid tile while it assembles the grid, the alpha item itself), so
+         **every** alpha `auxl` that touches an item decoded for the
+         primary (the primary, its tiles, its alpha, that alpha's tiles)
+         must reference the primary alone; one that points at a tile,
+         another alpha, itself, or the primary plus anything else is
+         refused, because the pre-flight couldn't size what libheif would
+         decode there (PR #3 second review: a 604 MP alpha under the AVC
+         URN, and one on a grid tile, both passed and decoded at over
+         1 GB). An alpha that touches none of those items, such as a `thmb`
+         thumbnail's own alpha, is never decoded and is ignored (PR #3
+         third review: refusing it turned away valid files that libheif's
+         own encoder writes). Every other auxiliary item is ignored by the size and
          codec checks below, because libheif never decodes it here: Apple's
          HDR gain map (`urn:com:apple:photo:2020:aux:hdrgainmap`, on every
          iPhone 12-or-later photo, usually at a lower resolution), depth
@@ -272,7 +305,16 @@ constitution amendment says otherwise.
          An alpha item must have the same shape: an `hvc1` the size of a
          non-grid primary, or, for a grid primary, an `hvc1` or a grid of
          `hvc1` tiles whose output size equals the primary's (checked
-         exactly like the primary's grid);
+         exactly like the primary's grid). For **AVIF** the same rules hold
+         with `av01` for `hvc1` (an HEVC item in an AVIF, or an AV1 item in
+         a HEIC, is refused). An `av01` item must carry `av1C` and is sized
+         by its `ispe`: libheif 1.23 refuses, before decoding, an AV1
+         sequence header larger than that (measured: a 4000² bitstream under
+         a 512² `ispe` fails in 3 ms with "Security limit exceeded"). An
+         `av01` alpha must equal the primary's size exactly, as libavif
+         requires; a single `av01` primary keeps AVIF's 64 MP cap. The
+         `heic-alpha` fallback below is not applied to AVIF, whose native
+         decode its WASM measurement doesn't describe;
        - for a `grid`, reads rows, columns and output size from its payload
          (via `iloc`, from `idat` or the file). It requires the `dimg`
          count to equal rows × columns and be ≤ **1024**, all tiles to share
@@ -339,8 +381,21 @@ constitution amendment says otherwise.
        admin's included) would hang the whole site, not one job. The
        walker and the SPS reader therefore hold these invariants, all
        enforced as typed "unsupported format" refusals:
-       - the walker is **iterative** (an explicit stack, no recursion), and
-         nesting is at most **8** boxes deep;
+       - the walker is **iterative** (an explicit stack, no recursion);
+       - the walker sees exactly what libheif sees. libheif reads the
+         **first** of a duplicated box and ignores a structural box in the
+         wrong place, so either could make the pre-flight check different
+         items than the decoder decodes (PR #3 review: a second `pitm`
+         naming a small tile while libheif's primary is a huge grid).
+         Therefore `meta`, `pitm`, `iinf`, `iloc`, `iref`, `iprp`, `ipco`,
+         `ipma` and `idat` may each appear **once**; an item id may appear
+         once in each of `infe`, `iloc` and `ipma`; a grid may have one
+         `dimg` reference and a primary one alpha item; and the structural
+         boxes count only under their proper parent (`meta` at top level;
+         `pitm`, `iinf`, `iref`, `iprp`, `iloc`, `idat` in `meta`;
+         `ipco`/`ipma` in `iprp`; `infe` in `iinf`) — anything else is
+         refused. Containers are descended only under their proper parent,
+         so nesting is at most four boxes deep;
        - every box satisfies `8 ≤ size ≤ bytes remaining in its parent`.
          `size = 1` means a 64-bit `largesize`, which must satisfy
          `16 ≤ largesize ≤ remaining`. `size = 0` ("to the end") is allowed
@@ -362,7 +417,17 @@ constitution amendment says otherwise.
          and it fails the "tiles are `hvc1`" rule;
        - the SPS reader works inside the NAL's own length,
          `sps_max_sub_layers_minus1` must be ≤ 6, and `ue(v)` refuses
-         more than 31 leading zero bits.
+         more than 31 leading zero bits (computing `2^n`, never `1 << n`,
+         which is negative at 31), and more than **16** for the picture
+         size and conformance-window fields;
+       - the work after the walk is bounded too: each alpha item is checked
+         once however many `auxl` references point at it, SPS and `ispe`
+         results are cached per property, reads are capped at what a check
+         needs (`ispe` 12 bytes, `auxC` 256), and every read is charged to
+         a budget of twice the file size plus 4 MiB, beyond which the file
+         is refused. (The reviewer's files — an 18 MB `auxC` behind 9,900
+         `auxl` references, an alpha grid referenced 9,800 times — took
+         54–87 s on the main thread before.)
        The ICO checks (step 4) are bounded by their 16 entries. The walker
        reads through a small positional-read interface
        (`read(offset, length)`), backed by the upload's temp file in
@@ -374,11 +439,15 @@ constitution amendment says otherwise.
        to the tiles, and libheif falls back the same way. Reading only the
        primary would classify real iPhone HEICs as "no `colr`", and they
        would come out dull.
-     - `nclx`: primaries and transfer codes. sRGB/BT.709 (1) with the sRGB
-       or BT.709 transfer passes through. Display P3 (12, SMPTE EG 432-1)
-       with the sRGB transfer (13) is converted. Primaries or transfer
-       **unspecified (2)**, as some Android encoders write, is treated like
-       no `colr` (sRGB), not refused.
+     - `nclx`: decided on the **primaries first**, since they set the
+       gamut. BT.709 (1) passes through as sRGB; Display P3 (12, SMPTE EG
+       432-1) is converted; **unspecified (2)**, as some Android encoders
+       write, is treated like no `colr` (sRGB), not refused. Any other
+       primaries (BT.2020, DCI-P3, …) are refused, even with an unspecified
+       transfer. The transfer must then be an sRGB-compatible curve:
+       unspecified (2), BT.709 (1), BT.601 (6, the same curve, written by
+       some Android and camera encoders), sRGB (13) or BT.2020 10-bit (14,
+       the BT.709 curve); PQ, HLG, linear and the rest are refused.
      - `prof`/`rICC`: the ICC bytes, identified as sRGB or Display P3 by
        their colorant tags (`rXYZ`/`gXYZ`/`bXYZ`) and TRC, within a
        tolerance.
@@ -403,7 +472,10 @@ constitution amendment says otherwise.
        ≥ 40, `biPlanes = 1`, `biWidth` 1–256, `|biHeight| / 2` 1–256 (the
        height covers the colour and AND-mask halves), `biBitCount` in
        1/4/8/24/32, and `biCompression = BI_RGB`, or `BI_BITFIELDS` at
-       32 bpp with the standard BGRA masks. The palette may hold at most
+       32 bpp with the standard BGRA masks — read after a 40-byte header
+       or from inside a V2–V5 header (whose alpha mask, from V3 on, must
+       be the standard one or zero); any other masks are refused rather
+       than decoded as if they were BGRA. The palette may hold at most
        2^bpp entries. The expected length (header + palette × 4 +
        colour rows at a 4-byte-aligned stride + 1-bpp AND-mask rows at a
        4-byte-aligned stride) is computed, and the frame is refused when
@@ -423,7 +495,19 @@ constitution amendment says otherwise.
 
   **Decode/encode** (in the image worker process, step 10):
   6. HEIC/HEIF: decode the pixels with **`libheif-js`** (libheif compiled
-     to WASM). `heic-decode` was rejected because it returns bare RGBA and
+     to WASM). Only the **`pitm` primary** is decoded: the decoder returns
+     every top-level image, and the first is not necessarily the primary
+     (PR #3 review: an unreferenced 15360×15360 grid ahead of a 512×512
+     primary decoded at 2.17 GB). A file with no primary is refused. As a
+     backstop against the pre-flight and libheif ever disagreeing, the
+     primary's size must fit inside the size the pre-flight accepted
+     (passed in the job as `accepted`, or re-checked in the worker when
+     absent), allowing the 90° rotation and crop the HEIF transformations
+     apply; it is checked on the image handle **before** anything is
+     decoded, and again on the decoded image. libheif's
+     `has_alpha_channel()` on the handle must also match the pre-flight's
+     `hasAlpha` (carried in `accepted`), so an alpha plane the pre-flight
+     never sized is refused before it is decoded. A mismatch fails the job. `heic-decode` was rejected because it returns bare RGBA and
      drops the colour profile. libheif applies the HEIF transformations
      (`irot`/`imir`) on decode, so HEIC pixels arrive upright and **EXIF
      orientation is not applied again** for HEIC. (Per the HEIF spec, the
@@ -444,7 +528,10 @@ constitution amendment says otherwise.
        Copying a PNG frame's bytes would keep its EXIF and GPS data.
      - BMP/DIB frames are decoded from their pixel data by our own decoder
        (1/4/8/24/32 bpp plus the AND mask, within the ranges step 4
-       validated) and then encoded by sharp.
+       validated) and then encoded by sharp. A 32-bpp frame whose alpha
+       bytes are **all zero** (icons written before alpha existed) takes
+       its transparency from the AND mask, as Windows and browsers do;
+       otherwise it would come out fully transparent.
      Trailing or non-frame data never survives. The result is stored as the
      `icon` variant alongside the private original, with no other
      derivatives, so the served variant is never a byte copy of any part
@@ -463,6 +550,14 @@ constitution amendment says otherwise.
      About photos and share images need a width of at least 320 px; the
      picker hides narrower photos for those uses and the save re-checks
      (data-model.md: photo.width).
+     The source is **decoded once** for the whole ladder, into an
+     intermediate no wider than 2048 px (raw 8-bit, oriented, sRGB), and
+     every rung is resized and encoded from it; decoding the full-size
+     source once per rung cost about 65 s for a large AVIF (PR #3 review).
+     An intermediate taller than 32,768 px is refused before decoding,
+     since its widest WebP rung would exceed WebP's 16,383-px limit anyway.
+     On the HEIC path the full-size WASM pixels are freed as soon as the
+     intermediate exists.
      Derivatives:
      - Widths 320/640/960/1440/2048 as WebP (quality ~80). Each is emitted
        only when it is at most the source width, except `w320`, which is
@@ -507,8 +602,17 @@ constitution amendment says otherwise.
        (T003's smoke step, R13) fails unless it did, so the built image
        never silently loses this property. If the container reaches its cgroup memory
        limit, the kernel's OOM killer then picks the image process, the
-       job is marked `failed_upload` ("processing ran out of memory"), and
-       the public site keeps serving. `RLIMIT_AS` is **not** used: V8
+       job is marked `failed_upload` with the out-of-memory message, and
+       the public site keeps serving. A child that dies by `SIGKILL` we
+       didn't send, or by `SIGABRT` (V8's heap-limit abort), and a WASM or
+       libheif allocation failure inside the child, are all classified
+       `out-of-memory`. `photo.error` stores a **fixed, user-facing
+       message per failure kind** (`IMAGE_JOB_FAILURE_MESSAGES`); the raw
+       library or process text is `ImageJobError.detail`, for the server
+       log only, so temp paths and library internals never reach the
+       admin UI. The child's environment is an allowlist (`PATH`, the temp
+       dirs, `LD_LIBRARY_PATH`, `NODE_*`, `VIPS_*`), so the server's secrets
+       (`DATABASE_URL`, …) are not passed to it. `RLIMIT_AS` is **not** used: V8
        reserves large virtual ranges for WebAssembly, so an address-space
        limit would break decoding without bounding resident memory. The
        child's JS heap is capped with `--max-old-space-size`. WASM and
@@ -611,10 +715,13 @@ constitution amendment says otherwise.
           network error, the queue pauses, and Resume reaches the new
           process;
        2. fails every queued job, and every reservation not yet handed
-          over, as `interrupted` ("interrupted by a server restart; upload
-          it again"), so their continuations mark the rows `failed_upload`
-          and delete the temp files;
-       3. waits for every live job's continuation to settle, killing the
+          over, as `interrupted` ("Processing was interrupted by a server
+          restart. Upload the photo again."), so their continuations mark
+          the rows `failed_upload` and delete the temp files;
+       3. waits until **no job is live** — including a reservation made
+          before the close whose `start()` comes after it, so its
+          `markFailed` and temp-file removal finish before `sql.end()` —
+          and for every live job's continuation to settle, killing the
           running child at 20 s (marked the same way), so a job whose
           child has already exited still finishes its `ready` transaction.
           HTTP is **still served** during this step, so the public site
@@ -635,6 +742,14 @@ constitution amendment says otherwise.
        disconnects (`process.on('disconnect', …)`), so a crashed or
        restarted parent (dev watch restarts, Vitest teardown) never leaves
        a ~700 MB process behind.
+     - **A job settles exactly once, and a failed fork can't wedge the
+       pool.** The child exits only from `process.send`'s callback, and the
+       pool settles a job on the child's `'close'` (after the IPC channel
+       drains), so a large reply is never lost to the exit. A `fork()` that
+       throws synchronously, or an async spawn error (no process, so no
+       `'exit'`), settles the job as `crashed` at once; either way the slot
+       is freed and the next job starts, and no exception escapes an event
+       handler.
      The pool takes an explicit `workerPath` (no
      implicit default): the server entry passes the bundled
      `dist/images-worker.js` (R13), and tests and the E2E fixture script
@@ -841,8 +956,11 @@ constitution amendment says otherwise.
     gets a **303**: to `/admin/photos?uploaded=1` on success, or to
     `/admin/photos?uploadError=<code>` on a refusal, where `<code>` is
     one of a fixed set (`too-large`, `type`, `pixels`, `heic-single`,
-    `colour`, `icon`, `busy`, `invalid`, plus `heic-alpha` only if the alpha
-    fallback above is taken). The library renders that code's FR-016b/c message
+    `colour`, `icon`, `busy`, `invalid`, `too-tall`, plus `heic-alpha` only
+    if the alpha fallback above is taken). `too-tall` refuses a photo whose
+    widest WebP rung would be taller than WebP's 16,383 px limit ("too tall
+    and narrow for the site; crop it"): raster types at pre-flight, HEIC/HEIF
+    in the worker after decode (its pre-flight `ispe` is before rotation). The library renders that code's FR-016b/c message
     and never reflects free text from the URL. Once hydrated, the route
     drops `uploaded` and `uploadError` with a `replace` navigation, so a reload or
     Back→Forward doesn't show the banner again.
@@ -954,7 +1072,14 @@ constitution amendment says otherwise.
   bios", plural), edited in the admin panel with TipTap (headless
   ProseMirror): the full biography allows paragraphs, headings,
   bold/italic, lists, and links; the short bio allows a single paragraph
-  with bold/italic and links. Stored as ProseMirror JSON;
+  with bold/italic and links. Both allow line breaks (`hardBreak`,
+  rendered `<br>`): Shift+Enter, and the single line breaks text pasted
+  from an email or a document carries — without them a paste would glue
+  lines together or be refused at save. Each editor's node set matches its
+  server schema exactly (the short-bio editor's document holds one
+  paragraph, so Enter adds nothing, and pasting several paragraphs keeps
+  them all as one paragraph joined by line breaks), so the editor can't
+  produce a document the server refuses. Stored as ProseMirror JSON;
   rendered to HTML on the server by our own renderer that emits only that
   node allowlist. Link marks are validated at save per FR-017a
   (`https://` absolute, `mailto:` with one address and no parameters, or a
@@ -1087,7 +1212,10 @@ constitution amendment says otherwise.
   domain layer inside the same transaction as the save. Switching off
   after first launch requires a **typed confirmation**: the warning dialog
   asks the admin to type `take the site offline`, and the action compares
-  the submitted phrase server-side (trimmed, case-insensitive). A missing
+  the submitted phrase server-side (trimmed, case-insensitive), inside
+  the same locked transaction that switches the site off — so "has this
+  site ever launched?" is read from the locked row, and a first launch
+  committed concurrently can't let an unconfirmed "off" through. A missing
   or wrong phrase is refused with a message, so a boolean flag replayed
   by a script can't take the site down (FR-011c).
 - **Rationale**: Per-request rendering (Amendment A) makes all of FR-011c
@@ -1159,19 +1287,31 @@ constitution amendment says otherwise.
     The loader hashes a DB value and the action hashes raw form data, and
     those differ for untouched fields unless both pass through one
     normalizer: `subtitle = NULL` renders as `""`; lists are stored as
-    jsonb but posted as repeated inputs (`retailer[0].url`, …); and TipTap
+    jsonb but posted as one input per cell (`field_retailerLinks.0.url`,
+    …, under an empty `field_retailerLinks` marker, so removing every row
+    still posts the list); and TipTap
     re-serializes stored ProseMirror JSON with default attributes and
     normalized marks. Each form therefore has one field-kind table, and
     `@tms/domain` owns the normalizer per kind (`normalizeField(kind,
     value)`):
-    - text: trimmed, `""` → `null`;
+    - text: trimmed, `""` → `null` (emails also lower-cased);
     - lists: parsed into an array of objects with a fixed key order, each
       string trimmed, rows with every value empty dropped;
     - rich text: parsed against the bio schema (R10) and re-serialized
       (`Node.fromJSON(schema, json).toJSON()`), which fills default
       attributes and orders marks canonically. The save stores this
       normalized form, so the DB value is canonical already;
-    - photo references: a UUID or `null`.
+    - photo references: a UUID or `null`; a value that isn't a UUID is
+      refused as a field error ("That photo is no longer available")
+      before any diffing, so it never reaches a `::uuid` cast.
+    **Shape checks come before the diff and are field errors**: a bio the
+    schema refuses carries `parseBio`'s message under that bio's field,
+    unreadable JSON is a field error, and `errors.form` is kept for
+    form-level refusals (launch clear-protection, a save that failed).
+    **A field absent from the submission is skipped, never cleared**;
+    only a submitted empty value clears. Every rendered form submits every
+    field, so this only matters for partial posts (a script, a future
+    client), which therefore can't silently erase what they didn't send.
     The loader hashes `normalizeField(kind, fromRecord(record))`, and the
     action hashes `normalizeField(kind, fromFormData(formData))`. A
     round-trip test (`fromFormData(render(fromRecord(x)))` normalizes to the
@@ -1206,7 +1346,23 @@ constitution amendment says otherwise.
     navigation away and back or a reload, when values and hashes come
     from the same loader data again. A no-JS document POST re-renders the
     whole page from fresh loader data, so values and hashes stay paired
-    there as well. One shared hook (`useEditFormSnapshot`, T046) owns
+    there as well; a refused one also returns the readable submitted
+    values with their posted `orig_<field>` hashes (`submitted`), and the
+    form re-renders those over the loader data, so nothing typed is lost.
+    **The forms work before hydration and without JavaScript**: each is
+    server-rendered as `<form method="post">` whose inputs carry the wire
+    names above (`field_<name>`, the list cells, hidden `orig_<name>`
+    inputs from the snapshot, and each bio's JSON in a hidden
+    `field_<name>` input), so a native submission posts exactly what the
+    JavaScript save sends, to the same action. Without JavaScript the bios
+    can't be edited (TipTap is client-only) and post unchanged; every other
+    field can be. On hydration the form adopts any value typed into the
+    server-rendered inputs before it hydrated, so React doesn't revert it.
+    The JavaScript save stays on top (it `preventDefault`s the native
+    submit). While the form holds unsaved edits, leaving asks first
+    (`beforeunload`, and `useBlocker` for in-app navigation); "Saved."
+    shows only while the values still equal what was saved.
+    One shared hook (`useEditFormSnapshot`, T046) owns
     this for all three edit forms, so no form renders `orig_<field>` from
     loader data directly.
   - Sign-in throttle (FR-021): the per-email delay slot is claimed
@@ -1320,10 +1476,16 @@ constitution amendment says otherwise.
      unauthenticated by nature and relies on the 256 KB cap plus its
      origin check.
   3. **Uploads stream through a multipart parser** with hard limits:
-     `@remix-run/form-data-parser` (`parseFormData` with `maxFileSize:
-     20 MB`, `maxFiles: 1`, and a 16 KB cap on non-file fields). Anything
-     over the limit is refused with FR-016b's message before the
-     pipeline runs.
+     `@remix-run/multipart-parser`'s streaming `parseMultipartRequest`
+     (its `/future` entry, version pinned) pipes the file part straight
+     to the temp file — `parseFormData` from `@remix-run/form-data-parser`
+     was replaced because it collects each part in memory before the
+     handler runs — with `maxFileSize: 20 MB`, one file, 8 parts, 8 KB
+     part headers, and a 16 KB cap on non-file fields. Anything over the
+     file limit is refused with FR-016b's message, every other parser
+     limit as `invalid`, before the pipeline runs. An in-flight gate
+     admits at most 2 bodies at once and refuses the rest `busy` before
+     reading them.
   4. **FR-016b's message for files over 21 MB.** A 413 sent while the
      browser is still sending a large body usually reaches the page as a
      connection reset or a failed `fetch`, not a readable response, so the
