@@ -1,0 +1,26 @@
+{
+  "name": "@tms/web-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "pnpm run test:unit",
+    "test:unit": "echo '@tms/web-e2e: E2E package — no unit scope (Rule VI)'",
+    "test:integration": "echo '@tms/web-e2e: E2E package — no integration scope'",
+    "test:e2e": "playwright test --pass-with-no-tests",
+    "build-fixtures": "tsx scripts/build-fixtures.ts",
+    "env:check": "echo '@tms/web-e2e: E2E_TARGET is read directly in playwright.config.ts (recorded Rule VIII deviation, see README)'"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@tms/images": "workspace:*",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}

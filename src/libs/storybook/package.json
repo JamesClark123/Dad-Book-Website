@@ -1,0 +1,57 @@
+{
+  "name": "@tms/storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./viewports": "./src/viewports.ts",
+    "./visual": "./src/visual/index.ts",
+    "./commands": "./src/commands/index.ts"
+  },
+  "scripts": {
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "pnpm run test:unit",
+    "test:unit": "vitest run --coverage",
+    "test:integration": "echo '@tms/storybook: no integration scope'",
+    "env:check": "echo '@tms/storybook: no environment variables'"
+  },
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pixelmatch": "^5.2.6",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.1.0",
+    "@vitest/browser": "^3.2.7",
+    "@vitest/coverage-v8": "^3.2.7",
+    "axe-core": "^4.10.3",
+    "react": "^19.3.1",
+    "storybook": "^9.1.21",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7",
+    "vitest-browser-react": "^1.0.1"
+  },
+  "peerDependencies": {
+    "@storybook/react": "^9.1.21",
+    "axe-core": "^4.10.3",
+    "react": "^19.3.1",
+    "vitest": "^3.2.7",
+    "vitest-browser-react": "^1.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@storybook/react": {
+      "optional": true
+    },
+    "axe-core": {
+      "optional": true
+    },
+    "vitest-browser-react": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@tms/main-postgres",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts"
+  },
+  "scripts": {
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "generate": "drizzle-kit generate",
+    "test": "pnpm run test:unit",
+    "test:unit": "echo '@tms/main-postgres: all DB code is covered by test:integration against a real Postgres (README)'",
+    "test:integration": "vitest run --coverage",
+    "test:perf": "echo '@tms/main-postgres: no perf scope'",
+    "env:check": "tsx scripts/env-check.ts"
+  },
+  "dependencies": {
+    "@tms/domain": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^3.4.11",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^3.2.7",
+    "dotenv": "^17.4.2",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,7 @@
+# Rule VII: this root file is the canonical entry point for the local stack
+# and contains ONLY include: directives. Every per-package compose file is
+# referenced here by its repo-relative path; services, volumes, and networks
+# live in the per-package files of the packages that own them.
+include:
+  - src/repositories/main-postgres/docker-compose.yml
+  - src/apps/web/docker-compose.yml

@@ -1,0 +1,35 @@
+# @tms/main-postgres owns the postgres service and its volume (Rule VII:
+# supporting infrastructure lives with the package whose code defines the
+# schema). No host port is published — the E2E fixtures reach the database
+# with `docker compose exec` (T028), and the web app connects over the
+# compose network. The one-shot `migrate` service applies this package's
+# SQL migrations with a tracking table before the web app starts.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: tms
+      POSTGRES_PASSWORD: tms-local-only
+      POSTGRES_DB: tms
+    volumes:
+      - tms-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tms -d tms"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    image: postgres:17-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://tms:tms-local-only@postgres:5432/tms
+    volumes:
+      - ./migrations:/migrations:ro
+    entrypoint: ["sh", "/migrations/apply.sh"]
+    restart: "no"
+
+volumes:
+  tms-postgres-data:

@@ -1,0 +1,16 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    // The byte parsers validate every range before indexing (walker
+    // invariants); the base option's defensive fallbacks would otherwise be
+    // hundreds of untakeable branches in the coverage gate.
+    "noUncheckedIndexedAccess": false
+  },
+  "include": [
+    "src/**/*.ts",
+    "types/**/*.d.ts",
+    "vitest.config.ts",
+    "vitest.perf.config.ts"
+  ]
+}

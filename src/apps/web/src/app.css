@@ -1,0 +1,7 @@
+/* The single dark theme (Amendment B) plus this app's own utility scan.
+ * `@tms/components-react` is a linked workspace package under node_modules,
+ * which Tailwind's automatic source detection skips, so its sources are
+ * named explicitly. */
+@import "@tms/styles-tailwind/globals.css";
+
+@source "../node_modules/@tms/components-react/src";

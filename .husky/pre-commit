@@ -1,0 +1,1 @@
+pnpm -r run format:check && pnpm -r run lint && pnpm -r run typecheck && pnpm -r --workspace-concurrency=1 run test:unit && pnpm -r run env:check

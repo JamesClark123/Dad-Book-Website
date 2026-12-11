@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`dropdown-menu > snapshot: Default 1`] = `
+"<div class="flex justify-center p-6">
+  <button data-slot="dropdown-menu-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button" id="radix-_r_2_" aria-haspopup="menu" aria-expanded="false" data-state="closed">
+    Photo actions
+  </button>
+</div>"
+`;
+
+exports[`dropdown-menu > snapshot: Interaction 1`] = `
+"<div class="flex justify-center p-6">
+  <button data-slot="dropdown-menu-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button" id="radix-_r_8_" aria-haspopup="menu" aria-expanded="false" data-state="closed">
+    Photo actions
+  </button>
+</div>"
+`;
