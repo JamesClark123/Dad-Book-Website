@@ -54,10 +54,16 @@ Three Vitest surfaces, each with the 90% floors on the files it owns:
 
 ## Run locally (Rule VII)
 
+Every command below runs from this package's directory. `web` depends on
+`postgres` and `migrate`, which `@tms/main-postgres`'s compose file defines,
+so a command that loads only this package's compose file fails with
+`depends on undefined service "postgres"`. Every command therefore loads the
+repo-root include index. `pnpm dev` at the repo root starts the same stack.
+
 ```bash
-pnpm dev          # docker compose up --build (this package's compose file)
+pnpm dev          # docker compose -f ../../../docker-compose.yml up --build web
 # then, once:
-docker compose run --rm \
+docker compose -f ../../../docker-compose.yml run --rm \
   -e SEED_ADMIN_EMAIL=you@example.com -e SEED_ADMIN_PASSWORD='…12+ chars…' \
   web node dist/cli/seed.js
 ```
