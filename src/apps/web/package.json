@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "docker compose -f ../../../docker-compose.yml up --build web",
+    "dev": "docker compose -f ../../../docker-compose.yml up --build",
     "build": "react-router build && node scripts/bundle.mjs",
     "format": "biome format --write .",
     "format:check": "biome format .",

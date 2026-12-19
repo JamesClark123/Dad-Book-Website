@@ -61,7 +61,7 @@ so a command that loads only this package's compose file fails with
 repo-root include index. `pnpm dev` at the repo root starts the same stack.
 
 ```bash
-pnpm dev          # docker compose -f ../../../docker-compose.yml up --build web
+pnpm dev          # docker compose -f ../../../docker-compose.yml up --build
 # then, once:
 docker compose -f ../../../docker-compose.yml run --rm \
   -e SEED_ADMIN_EMAIL=you@example.com -e SEED_ADMIN_PASSWORD='…12+ chars…' \
