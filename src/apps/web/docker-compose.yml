@@ -1,0 +1,34 @@
+# @tms/web's compose entry (Rule VII). The build context is the repo root
+# because the Dockerfile copies the workspace lockfile and sibling packages.
+# The port publishes on 127.0.0.1 only — TLS terminates at a reverse proxy
+# in a real deployment (contracts/http.md). `stop_grace_period` covers the
+# T023a shutdown drain (hard exit at 27 s).
+services:
+  web:
+    build:
+      context: ../../..
+      dockerfile: src/apps/web/Dockerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgres://tms:tms-local-only@postgres:5432/tms
+      PORT: 3000
+      TRUST_PROXY: 0
+      PUBLIC_ORIGIN: http://localhost:3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/healthz').then((r)=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    stop_grace_period: 30s

@@ -1,0 +1,13 @@
+.git
+**/node_modules
+**/dist
+**/coverage
+**/.react-router
+**/__screenshots__
+**/__tests
+**/__stories
+**/test-results
+**/playwright-report
+specs
+.env
+**/.env

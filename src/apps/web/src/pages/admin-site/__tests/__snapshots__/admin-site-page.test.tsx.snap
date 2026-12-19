@@ -1,0 +1,553 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`admin-site-page > snapshot: Default 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Site settings
+  </h1>
+  <input type="hidden" value="hash-logoPhotoId" name="orig_logoPhotoId">
+  <input type="hidden" value="hash-copyrightLine" name="orig_copyrightLine">
+  <input type="hidden" value="hash-contactEmail" name="orig_contactEmail">
+  <input type="hidden" value="hash-socialLinks" name="orig_socialLinks">
+  <input type="hidden" value="hash-newsletterUrl" name="orig_newsletterUrl">
+  <input type="hidden" value="hash-homeTitle" name="orig_homeTitle">
+  <input type="hidden" value="hash-homeShareDescription" name="orig_homeShareDescription">
+  <input type="hidden" value="hash-homeSharePhotoId" name="orig_homeSharePhotoId">
+  <input type="hidden" value="hash-aboutTitle" name="orig_aboutTitle">
+  <input type="hidden" value="hash-aboutShareDescription" name="orig_aboutShareDescription">
+  <input type="hidden" value="hash-aboutSharePhotoId" name="orig_aboutSharePhotoId">
+  <input type="hidden" value="hash-siteIconPhotoId" name="orig_siteIconPhotoId">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-logo">
+      Logo (optional; replaces the author name in the header)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-logo" name="field_logoPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="logo-1">
+          The logo
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-copyright">
+      Copyright line (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-copyright" value="" name="field_copyrightLine">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-contact">
+      Contact email (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-contact" value="jane@example.com" name="field_contactEmail">
+  </div>
+  <fieldset class="flex flex-col gap-3">
+    <legend class="font-medium text-sm">
+      Social links
+    </legend>
+    <input type="hidden" value="" name="field_socialLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="social-0-platform">
+          Platform
+        </label>
+        <div class="flex items-center gap-3">
+          <select id="social-0-platform" name="field_socialLinks.0.platform" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+            <option value="">
+              Choose…
+            </option>
+            <option value="facebook">
+              facebook
+            </option>
+            <option value="instagram">
+              instagram
+            </option>
+            <option value="x">
+              x
+            </option>
+            <option value="tiktok">
+              tiktok
+            </option>
+            <option value="youtube">
+              youtube
+            </option>
+            <option value="goodreads">
+              goodreads
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="social-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="social-0-url" value="https://instagram.com/jane" name="field_socialLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add social link
+      </button>
+    </div>
+  </fieldset>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-newsletter">
+      Newsletter link (optional, https://…)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-newsletter" value="" name="field_newsletterUrl">
+  </div>
+  <h2 class="font-semibold text-foreground text-lg">
+    Page titles and sharing
+  </h2>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-title">
+      Home page title (falls back to the book title)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-home-title" value="" name="field_homeTitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-desc">
+      Home share description (falls back to the blurb)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-home-desc" value="" name="field_homeShareDescription">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-share">
+      Home share image (falls back to the cover)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-home-share" name="field_homeSharePhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="share-1">
+          The cover art
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-title">
+      About page title (falls back to the author name)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-about-title" value="" name="field_aboutTitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-desc">
+      About share description (falls back to the short bio)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-about-desc" value="" name="field_aboutShareDescription">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-share">
+      About share image (falls back to the headshot, then the cover)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-about-share" name="field_aboutSharePhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="share-1">
+          The cover art
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-icon">
+      Site icon (favicon)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-icon" name="field_siteIconPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="icon-1">
+          Icon upload
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+  </div>
+</form>"
+`;
+
+exports[`admin-site-page > snapshot: Interaction 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Site settings
+  </h1>
+  <input type="hidden" value="hash-logoPhotoId" name="orig_logoPhotoId">
+  <input type="hidden" value="hash-copyrightLine" name="orig_copyrightLine">
+  <input type="hidden" value="hash-contactEmail" name="orig_contactEmail">
+  <input type="hidden" value="hash-socialLinks" name="orig_socialLinks">
+  <input type="hidden" value="hash-newsletterUrl" name="orig_newsletterUrl">
+  <input type="hidden" value="hash-homeTitle" name="orig_homeTitle">
+  <input type="hidden" value="hash-homeShareDescription" name="orig_homeShareDescription">
+  <input type="hidden" value="hash-homeSharePhotoId" name="orig_homeSharePhotoId">
+  <input type="hidden" value="hash-aboutTitle" name="orig_aboutTitle">
+  <input type="hidden" value="hash-aboutShareDescription" name="orig_aboutShareDescription">
+  <input type="hidden" value="hash-aboutSharePhotoId" name="orig_aboutSharePhotoId">
+  <input type="hidden" value="hash-siteIconPhotoId" name="orig_siteIconPhotoId">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-logo">
+      Logo (optional; replaces the author name in the header)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-logo" name="field_logoPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="logo-1">
+          The logo
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-copyright">
+      Copyright line (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-copyright" value="" name="field_copyrightLine">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-contact">
+      Contact email (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-contact" value="jane@example.com" name="field_contactEmail">
+  </div>
+  <fieldset class="flex flex-col gap-3">
+    <legend class="font-medium text-sm">
+      Social links
+    </legend>
+    <input type="hidden" value="" name="field_socialLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="social-0-platform">
+          Platform
+        </label>
+        <div class="flex items-center gap-3">
+          <select id="social-0-platform" name="field_socialLinks.0.platform" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+            <option value="">
+              Choose…
+            </option>
+            <option value="facebook">
+              facebook
+            </option>
+            <option value="instagram">
+              instagram
+            </option>
+            <option value="x">
+              x
+            </option>
+            <option value="tiktok">
+              tiktok
+            </option>
+            <option value="youtube">
+              youtube
+            </option>
+            <option value="goodreads">
+              goodreads
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="social-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="social-0-url" value="https://instagram.com/jane" name="field_socialLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add social link
+      </button>
+    </div>
+  </fieldset>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-newsletter">
+      Newsletter link (optional, https://…)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-newsletter" value="" name="field_newsletterUrl">
+  </div>
+  <h2 class="font-semibold text-foreground text-lg">
+    Page titles and sharing
+  </h2>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-title">
+      Home page title (falls back to the book title)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-home-title" value="" name="field_homeTitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-desc">
+      Home share description (falls back to the blurb)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-home-desc" value="" name="field_homeShareDescription">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-share">
+      Home share image (falls back to the cover)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-home-share" name="field_homeSharePhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="share-1">
+          The cover art
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-title">
+      About page title (falls back to the author name)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-about-title" value="" name="field_aboutTitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-desc">
+      About share description (falls back to the short bio)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-about-desc" value="" name="field_aboutShareDescription">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-share">
+      About share image (falls back to the headshot, then the cover)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-about-share" name="field_aboutSharePhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="share-1">
+          The cover art
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-icon">
+      Site icon (favicon)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-icon" name="field_siteIconPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="icon-1">
+          Icon upload
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+  </div>
+</form>"
+`;
+
+exports[`admin-site-page > snapshot: WithErrors 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Site settings
+  </h1>
+  <input type="hidden" value="hash-logoPhotoId" name="orig_logoPhotoId">
+  <input type="hidden" value="hash-copyrightLine" name="orig_copyrightLine">
+  <input type="hidden" value="hash-contactEmail" name="orig_contactEmail">
+  <input type="hidden" value="hash-socialLinks" name="orig_socialLinks">
+  <input type="hidden" value="hash-newsletterUrl" name="orig_newsletterUrl">
+  <input type="hidden" value="hash-homeTitle" name="orig_homeTitle">
+  <input type="hidden" value="hash-homeShareDescription" name="orig_homeShareDescription">
+  <input type="hidden" value="hash-homeSharePhotoId" name="orig_homeSharePhotoId">
+  <input type="hidden" value="hash-aboutTitle" name="orig_aboutTitle">
+  <input type="hidden" value="hash-aboutShareDescription" name="orig_aboutShareDescription">
+  <input type="hidden" value="hash-aboutSharePhotoId" name="orig_aboutSharePhotoId">
+  <input type="hidden" value="hash-siteIconPhotoId" name="orig_siteIconPhotoId">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-logo">
+      Logo (optional; replaces the author name in the header)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-logo" name="field_logoPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="logo-1">
+          The logo
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-copyright">
+      Copyright line (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-copyright" value="" name="field_copyrightLine">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-contact">
+      Contact email (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-contact" aria-invalid="true" aria-describedby="site-contact-error" value="jane@example.com" name="field_contactEmail">
+    <p id="site-contact-error" role="alert" class="text-destructive text-sm">
+      Enter a valid email address, like name@example.com.
+    </p>
+  </div>
+  <fieldset class="flex flex-col gap-3" aria-describedby="social-error">
+    <legend class="font-medium text-sm">
+      Social links
+    </legend>
+    <input type="hidden" value="" name="field_socialLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="social-0-platform">
+          Platform
+        </label>
+        <div class="flex items-center gap-3">
+          <select id="social-0-platform" name="field_socialLinks.0.platform" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+            <option value="">
+              Choose…
+            </option>
+            <option value="facebook">
+              facebook
+            </option>
+            <option value="instagram">
+              instagram
+            </option>
+            <option value="x">
+              x
+            </option>
+            <option value="tiktok">
+              tiktok
+            </option>
+            <option value="youtube">
+              youtube
+            </option>
+            <option value="goodreads">
+              goodreads
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="social-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="social-0-url" value="https://instagram.com/jane" name="field_socialLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add social link
+      </button>
+    </div>
+    <p id="social-error" role="alert" class="text-destructive text-sm">
+      At most one link per platform.
+    </p>
+  </fieldset>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-newsletter">
+      Newsletter link (optional, https://…)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-newsletter" value="" name="field_newsletterUrl">
+  </div>
+  <h2 class="font-semibold text-foreground text-lg">
+    Page titles and sharing
+  </h2>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-title">
+      Home page title (falls back to the book title)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-home-title" value="" name="field_homeTitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-desc">
+      Home share description (falls back to the blurb)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-home-desc" value="" name="field_homeShareDescription">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-home-share">
+      Home share image (falls back to the cover)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-home-share" name="field_homeSharePhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="share-1">
+          The cover art
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-title">
+      About page title (falls back to the author name)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-about-title" value="" name="field_aboutTitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-desc">
+      About share description (falls back to the short bio)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="site-about-desc" value="" name="field_aboutShareDescription">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-about-share">
+      About share image (falls back to the headshot, then the cover)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-about-share" name="field_aboutSharePhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="share-1">
+          The cover art
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="site-icon">
+      Site icon (favicon)
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="site-icon" name="field_siteIconPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="icon-1">
+          Icon upload
+        </option>
+      </select>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+  </div>
+</form>"
+`;
