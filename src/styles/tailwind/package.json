@@ -1,0 +1,28 @@
+{
+  "name": "@tms/styles-tailwind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./globals.css": "./src/globals.css",
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "pnpm run test:unit",
+    "test:unit": "vitest run --coverage",
+    "test:integration": "echo '@tms/styles-tailwind: no integration scope'",
+    "env:check": "echo '@tms/styles-tailwind: no environment variables'"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.7",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
+  }
+}

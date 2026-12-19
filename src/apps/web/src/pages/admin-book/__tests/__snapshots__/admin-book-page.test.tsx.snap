@@ -1,0 +1,587 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`admin-book-page > snapshot: Default 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Book
+  </h1>
+  <input type="hidden" value="hash-title" name="orig_title">
+  <input type="hidden" value="hash-subtitle" name="orig_subtitle">
+  <input type="hidden" value="hash-blurb" name="orig_blurb">
+  <input type="hidden" value="hash-coverPhotoId" name="orig_coverPhotoId">
+  <input type="hidden" value="hash-retailerLinks" name="orig_retailerLinks">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-title">
+      Title
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-title" value="The Lighthouse Letters" name="field_title">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-subtitle">
+      Subtitle (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-subtitle" value="" name="field_subtitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-blurb">
+      Blurb
+    </label>
+    <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-blurb" name="field_blurb">
+      Letters from a keeper.
+    </textarea>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-cover">
+      Cover photo
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="book-cover" name="field_coverPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="photo-1">
+          The cover art (800px wide)
+        </option>
+      </select>
+      <img alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded object-cover" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%23223%22/%3E%3C/svg%3E">
+    </div>
+  </div>
+  <fieldset class="flex flex-col gap-3">
+    <legend class="font-medium text-sm">
+      Retailer buy links
+    </legend>
+    <input type="hidden" value="" name="field_retailerLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-name">
+          Retailer
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-name" value="Bookshop" name="field_retailerLinks.0.name">
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-url" value="https://bookshop.example" name="field_retailerLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add retailer link
+      </button>
+    </div>
+  </fieldset>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+  </div>
+</form>"
+`;
+
+exports[`admin-book-page > snapshot: FieldErrors 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Book
+  </h1>
+  <input type="hidden" value="hash-title" name="orig_title">
+  <input type="hidden" value="hash-subtitle" name="orig_subtitle">
+  <input type="hidden" value="hash-blurb" name="orig_blurb">
+  <input type="hidden" value="hash-coverPhotoId" name="orig_coverPhotoId">
+  <input type="hidden" value="hash-retailerLinks" name="orig_retailerLinks">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-title">
+      Title
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-title" value="The Lighthouse Letters" name="field_title">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-subtitle">
+      Subtitle (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-subtitle" value="" name="field_subtitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-blurb">
+      Blurb
+    </label>
+    <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-blurb" name="field_blurb">
+      Letters from a keeper.
+    </textarea>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-cover">
+      Cover photo
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="book-cover" name="field_coverPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="photo-1">
+          The cover art (800px wide)
+        </option>
+      </select>
+      <img alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded object-cover" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%23223%22/%3E%3C/svg%3E">
+    </div>
+  </div>
+  <fieldset class="flex flex-col gap-3" aria-describedby="retailer-error">
+    <legend class="font-medium text-sm">
+      Retailer buy links
+    </legend>
+    <input type="hidden" value="" name="field_retailerLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-name">
+          Retailer
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-name" value="Bookshop" name="field_retailerLinks.0.name">
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-url" value="https://bookshop.example" name="field_retailerLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add retailer link
+      </button>
+    </div>
+    <p id="retailer-error" role="alert" class="text-destructive text-sm">
+      “Bookshop”: Links must be https:// addresses.
+    </p>
+  </fieldset>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+  </div>
+</form>"
+`;
+
+exports[`admin-book-page > snapshot: FormError 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Book
+  </h1>
+  <input type="hidden" value="hash-title" name="orig_title">
+  <input type="hidden" value="hash-subtitle" name="orig_subtitle">
+  <input type="hidden" value="hash-blurb" name="orig_blurb">
+  <input type="hidden" value="hash-coverPhotoId" name="orig_coverPhotoId">
+  <input type="hidden" value="hash-retailerLinks" name="orig_retailerLinks">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-title">
+      Title
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-title" value="The Lighthouse Letters" name="field_title">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-subtitle">
+      Subtitle (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-subtitle" value="" name="field_subtitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-blurb">
+      Blurb
+    </label>
+    <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-blurb" name="field_blurb">
+      Letters from a keeper.
+    </textarea>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-cover">
+      Cover photo
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="book-cover" name="field_coverPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="photo-1">
+          The cover art (800px wide)
+        </option>
+      </select>
+      <img alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded object-cover" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%23223%22/%3E%3C/svg%3E">
+    </div>
+  </div>
+  <fieldset class="flex flex-col gap-3">
+    <legend class="font-medium text-sm">
+      Retailer buy links
+    </legend>
+    <input type="hidden" value="" name="field_retailerLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-name">
+          Retailer
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-name" value="Bookshop" name="field_retailerLinks.0.name">
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-url" value="https://bookshop.example" name="field_retailerLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add retailer link
+      </button>
+    </div>
+  </fieldset>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+    <p role="alert" class="text-destructive text-sm">
+      While the site is live you can’t clear the book title.
+    </p>
+  </div>
+</form>"
+`;
+
+exports[`admin-book-page > snapshot: Interaction 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Book
+  </h1>
+  <input type="hidden" value="hash-title" name="orig_title">
+  <input type="hidden" value="hash-subtitle" name="orig_subtitle">
+  <input type="hidden" value="hash-blurb" name="orig_blurb">
+  <input type="hidden" value="hash-coverPhotoId" name="orig_coverPhotoId">
+  <input type="hidden" value="hash-retailerLinks" name="orig_retailerLinks">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-title">
+      Title
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-title" value="The Lighthouse Letters" name="field_title">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-subtitle">
+      Subtitle (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-subtitle" value="" name="field_subtitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-blurb">
+      Blurb
+    </label>
+    <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-blurb" name="field_blurb">
+      Letters from a keeper.
+    </textarea>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-cover">
+      Cover photo
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="book-cover" name="field_coverPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="photo-1">
+          The cover art (800px wide)
+        </option>
+      </select>
+      <img alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded object-cover" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%23223%22/%3E%3C/svg%3E">
+    </div>
+  </div>
+  <fieldset class="flex flex-col gap-3">
+    <legend class="font-medium text-sm">
+      Retailer buy links
+    </legend>
+    <input type="hidden" value="" name="field_retailerLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-name">
+          Retailer
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-name" value="Bookshop" name="field_retailerLinks.0.name">
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-url" value="https://bookshop.example" name="field_retailerLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add retailer link
+      </button>
+    </div>
+  </fieldset>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+  </div>
+</form>"
+`;
+
+exports[`admin-book-page > snapshot: NativeSubmission 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Book
+  </h1>
+  <input type="hidden" value="hash-title" name="orig_title">
+  <input type="hidden" value="hash-subtitle" name="orig_subtitle">
+  <input type="hidden" value="hash-blurb" name="orig_blurb">
+  <input type="hidden" value="hash-coverPhotoId" name="orig_coverPhotoId">
+  <input type="hidden" value="hash-retailerLinks" name="orig_retailerLinks">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-title">
+      Title
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-title" value="The Lighthouse Letters" name="field_title">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-subtitle">
+      Subtitle (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-subtitle" value="" name="field_subtitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-blurb">
+      Blurb
+    </label>
+    <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-blurb" name="field_blurb">
+      Letters from a keeper.
+    </textarea>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-cover">
+      Cover photo
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="book-cover" name="field_coverPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="photo-1">
+          The cover art (800px wide)
+        </option>
+      </select>
+      <img alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded object-cover" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%23223%22/%3E%3C/svg%3E">
+    </div>
+  </div>
+  <fieldset class="flex flex-col gap-3">
+    <legend class="font-medium text-sm">
+      Retailer buy links
+    </legend>
+    <input type="hidden" value="" name="field_retailerLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-name">
+          Retailer
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-name" value="Bookshop" name="field_retailerLinks.0.name">
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-url" value="https://bookshop.example" name="field_retailerLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add retailer link
+      </button>
+    </div>
+  </fieldset>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+  </div>
+</form>"
+`;
+
+exports[`admin-book-page > snapshot: Saved 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Book
+  </h1>
+  <input type="hidden" value="hash-title" name="orig_title">
+  <input type="hidden" value="hash-subtitle" name="orig_subtitle">
+  <input type="hidden" value="hash-blurb" name="orig_blurb">
+  <input type="hidden" value="hash-coverPhotoId" name="orig_coverPhotoId">
+  <input type="hidden" value="hash-retailerLinks" name="orig_retailerLinks">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-title">
+      Title
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-title" value="The Lighthouse Letters" name="field_title">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-subtitle">
+      Subtitle (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-subtitle" value="" name="field_subtitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-blurb">
+      Blurb
+    </label>
+    <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-blurb" name="field_blurb">
+      Letters from a keeper.
+    </textarea>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-cover">
+      Cover photo
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="book-cover" name="field_coverPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="photo-1">
+          The cover art (800px wide)
+        </option>
+      </select>
+      <img alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded object-cover" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%23223%22/%3E%3C/svg%3E">
+    </div>
+  </div>
+  <fieldset class="flex flex-col gap-3">
+    <legend class="font-medium text-sm">
+      Retailer buy links
+    </legend>
+    <input type="hidden" value="" name="field_retailerLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-name">
+          Retailer
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-name" value="Bookshop" name="field_retailerLinks.0.name">
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-url" value="https://bookshop.example" name="field_retailerLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add retailer link
+      </button>
+    </div>
+  </fieldset>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+    <p role="status" class="text-primary text-sm">
+      Saved.
+    </p>
+  </div>
+</form>"
+`;
+
+exports[`admin-book-page > snapshot: SessionEnded 1`] = `
+"<form method="post" class="flex max-w-2xl flex-col gap-6">
+  <h1 class="font-semibold text-2xl text-foreground">
+    Book
+  </h1>
+  <input type="hidden" value="hash-title" name="orig_title">
+  <input type="hidden" value="hash-subtitle" name="orig_subtitle">
+  <input type="hidden" value="hash-blurb" name="orig_blurb">
+  <input type="hidden" value="hash-coverPhotoId" name="orig_coverPhotoId">
+  <input type="hidden" value="hash-retailerLinks" name="orig_retailerLinks">
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-title">
+      Title
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-title" value="The Lighthouse Letters" name="field_title">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-subtitle">
+      Subtitle (optional)
+    </label>
+    <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-subtitle" value="" name="field_subtitle">
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-blurb">
+      Blurb
+    </label>
+    <textarea data-slot="textarea" class="flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="book-blurb" name="field_blurb">
+      Letters from a keeper.
+    </textarea>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="book-cover">
+      Cover photo
+    </label>
+    <div class="flex items-center gap-3">
+      <select id="book-cover" name="field_coverPhotoId" class="h-10 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50">
+        <option value="">
+          None
+        </option>
+        <option value="photo-1">
+          The cover art (800px wide)
+        </option>
+      </select>
+      <img alt="" width="48" height="48" class="h-12 w-12 shrink-0 rounded object-cover" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2248%22%3E%3Crect width=%2248%22 height=%2248%22 fill=%22%23223%22/%3E%3C/svg%3E">
+    </div>
+  </div>
+  <fieldset class="flex flex-col gap-3">
+    <legend class="font-medium text-sm">
+      Retailer buy links
+    </legend>
+    <input type="hidden" value="" name="field_retailerLinks">
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-name">
+          Retailer
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-name" value="Bookshop" name="field_retailerLinks.0.name">
+      </div>
+      <div class="flex min-w-40 flex-1 flex-col gap-1">
+        <label data-slot="label" class="flex select-none items-center gap-2 font-medium text-sm leading-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50" for="retailer-0-url">
+          Link (https://…)
+        </label>
+        <input data-slot="input" class="flex h-10 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base outline-none transition-colors selection:bg-primary selection:text-primary-foreground file:border-0 file:bg-transparent file:font-medium file:text-foreground file:text-sm placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40" id="retailer-0-url" value="https://bookshop.example" name="field_retailerLinks.0.url">
+      </div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-10 px-4 py-2" type="button">
+        Remove
+      </button>
+    </div>
+    <div>
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 px-4 py-2" type="button">
+        Add retailer link
+      </button>
+    </div>
+  </fieldset>
+  <div class="flex items-center gap-4">
+    <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+      Save
+    </button>
+    <p role="alert" class="text-destructive text-sm">
+      Your session has ended. Sign in again in a new tab, then resubmit.
+    </p>
+  </div>
+</form>"
+`;

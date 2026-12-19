@@ -1,0 +1,123 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`about-page > snapshot: AdminPreviewEmpty 1`] = `
+"<main class="mx-auto w-full max-w-5xl px-4 py-12">
+  <h1 class="mb-8 font-serif text-4xl text-primary">
+    About the author
+  </h1>
+  <div class="flex flex-col">
+    <p class="rounded border border-border border-dashed px-3 py-2 text-muted-foreground text-sm italic">
+      Full biography not set — add it in the admin panel.
+    </p>
+  </div>
+</main>"
+`;
+
+exports[`about-page > snapshot: Default 1`] = `
+"<main class="mx-auto w-full max-w-5xl px-4 py-12">
+  <h1 class="mb-8 font-serif text-4xl text-primary">
+    About Jane Author
+  </h1>
+  <div class="flex flex-col gap-10 md:flex-row md:items-start">
+    <div class="min-w-0 max-w-prose flex-1 text-foreground leading-relaxed [&amp;_a]:text-primary [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_h2]:mt-8 [&amp;_h2]:font-serif [&amp;_h2]:text-2xl [&amp;_h2]:text-primary [&amp;_h3]:mt-6 [&amp;_h3]:font-serif [&amp;_h3]:text-xl [&amp;_li]:ml-6 [&amp;_ol]:list-decimal [&amp;_p]:mt-4 [&amp;_ul]:list-disc [&amp;_p:first-child]:mt-0">
+      <p>
+        Jane Author has spent thirty years beside the Atlantic.
+      </p>
+      <h2>
+        The letters
+      </h2>
+      <p>
+        Her correspondence informs
+        <em>
+          every
+        </em>
+        book, including
+        <a href="https://archive.example" target="_blank" rel="noopener noreferrer">
+          the archive
+        </a>
+        .
+      </p>
+    </div>
+    <aside aria-label="Photos" class="flex w-full flex-col gap-6 md:w-80">
+      <figure class="flex flex-col gap-2">
+        <img sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 85vw" width="320" height="320" alt="The author at home" loading="lazy" decoding="async" class="h-auto w-full rounded-md" srcset="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAHgCAMAAADjUkR2AAACOlBMVEUcGhIdGxJDORuGayvgsUDiskGfgDHjs0GDaSspJBXhskAfHBMeGxOLbyxuWSaYeS/MojyNcS27lTi2kTaFayqKbizDmzo7MRl1XyfAmDkvKRbKnzs7MxnZrD+xjTYfHRNMQB6EaiumhDMnIxVoVSTYqj50XicuJxYgHRQ8MxpCNxvdrkAmIRTTpz3gsEB7Yyg1LRisiDSqhzNpVSQtJxYoIxXerz8xKhdOQB1PQR4jHxOSdS4hHhR4YSjWqT7fsEBBNhu+lzh2XyijgTI0LRhDNxuhgTKmhTJfTiJJPB00LBg/NRpmUyNvWiVnVCQ+NRpXRyBZSCFxXCbLoDvDmjkzKxeRdC3PpDygfzE3Lxk2LxnLoTvUqD05MBi1kDa7kzi6kzdEOBvfsD93YChSQx58ZChWRiDOozyDaSrRpj2RdS0uKRaIbSsrJRaXeC9KPh2yjTW8ljjEnDrSpT09NBpzXSYyKxc4LxiSdC1IOxxFOhyVdy+bezB1XSfVqD1wWyaQcy6YejBcTCFGOhxaSiDRpD1LPR2ohjNVRiC5kzdEORuMcC1RQh4mIxWCaCpKPR2lgzNuWCY1LhjXqj6cfDCuijS1jzbbrT+TdS6vjDW8lDh5YihTRR+uizXZqj7NojzGnTuBaCoqJRaffjGkgjJLPx6wjDVlUiNkUiNhTyParD9ANRu0jjW/mDgiHxO9ljglIRTFnDosJhaHbCvYqz9QQR5NQB5sWCUtKBZURh+4kjckIBR/Zil9ZSmXCkHjAAAACXBIWXMAAAPoAAAD6AG1e1JrAAADkUlEQVR42u3Y1ZcURxQH4GIyww3LOrC7QGBxCGQJHgjuwTW4E3d3d3d3d3f939LdM7uwJycPkMf5voepW9U9L79T3XVnUgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP/hrM2LNz22SA6n6Zf2yPVMGiCL0/FrOY7NbGt5OKJFGKfh54Y4cjAbu3dFTBDHKZvSGq2/VctHY8k5AjlVn0Y018p9DTG7KBrfembh+9sGF8dLaVXt6oWlH/Jh791tw5pHVJfOK81Jc7sWXlTXAc6KL/q23egdi/Nh2c7iUPn+y6y+LTpqFw/F1Gy/7irnl6ZfVpw3Z0bzjEsjLq7n/BpfjE/6JsWeSxveiUOff7zx65i4L6VHIpZVN2AlS7JxbfQ837nh5gMxrBbgkFh+xYJ6DnBEVLM4YXBHzGrMxu+GxFcpDRgZQ4vlSfFXSsfjp87iwR7VcEcR4Mqls+v8FXh2xLn9Vy6Iyt6iKEWMyUMaWTyuf0Rn+vNA781NcWcRYMNV9X6GrI7Y3n/lpThcq3bkmzNL+PasnlFpT+n3iBnVS1vjniLA8uR6D/Dgv3bg8NhTq8bFc9nn9fFk9rkijqf0d1R+PKNwV8SgPMD2uu9izi/Hff1XdkdTrWop8umK3dkr8UhlfUptcZKb8gDX6gN3xpC++tmnso6mI9pq0z3xeN7sNcSC9ELllawcGvsH9RmcBzhQgE1RHtFbH84339vxYW9bGOPy4fV4Lb0Zm7KqOUY1nvxdAWa2VGp9SkpHI0opjY3W2tM9KrrycUL0dL+xND8txkTeTOfGl7oFWDMw5pWK4ptvi3deduxuTdXgpt1ShDUttsfLRYs4Mu6vfmlo8eALMDfnxrh8W9bqrZoZ09flCx/Fu1uy4cGJMbZ6x5p4NTYX1QMRxZ+GG8uVSwTYa2prxP7Ry8sx/bNiPvm9OLaybWY51lR/2qWHIubNrZZjI25ouWZ4VFZ4B55wZdPErC0pzzpam3/QMi2bt97b+wf1oiXV06T4nTI8u9Rw3RiHSD9Tbp3/xPiT5k+vnt/5X/euv3bd1RIDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKgb/wCc4GVQIJF+gAAAAABJRU5ErkJggg==">
+        <figcaption class="text-muted-foreground text-sm">
+          At the lighthouse
+        </figcaption>
+      </figure>
+      <figure class="flex flex-col gap-2">
+        <img sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 85vw" width="320" height="320" alt="The author at home" loading="lazy" decoding="async" class="h-auto w-full rounded-md" srcset="" src="data:image/png;base64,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#2">
+      </figure>
+    </aside>
+  </div>
+</main>"
+`;
+
+exports[`about-page > snapshot: Interaction 1`] = `
+"<main class="mx-auto w-full max-w-5xl px-4 py-12">
+  <h1 class="mb-8 font-serif text-4xl text-primary">
+    About Jane Author
+  </h1>
+  <div class="flex flex-col gap-10 md:flex-row md:items-start">
+    <div class="min-w-0 max-w-prose flex-1 text-foreground leading-relaxed [&amp;_a]:text-primary [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_h2]:mt-8 [&amp;_h2]:font-serif [&amp;_h2]:text-2xl [&amp;_h2]:text-primary [&amp;_h3]:mt-6 [&amp;_h3]:font-serif [&amp;_h3]:text-xl [&amp;_li]:ml-6 [&amp;_ol]:list-decimal [&amp;_p]:mt-4 [&amp;_ul]:list-disc [&amp;_p:first-child]:mt-0">
+      <p>
+        Jane Author has spent thirty years beside the Atlantic.
+      </p>
+      <h2>
+        The letters
+      </h2>
+      <p>
+        Her correspondence informs
+        <em>
+          every
+        </em>
+        book, including
+        <a href="https://archive.example" target="_blank" rel="noopener noreferrer">
+          the archive
+        </a>
+        .
+      </p>
+    </div>
+    <aside aria-label="Photos" class="flex w-full flex-col gap-6 md:w-80">
+      <figure class="flex flex-col gap-2">
+        <img sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 85vw" width="320" height="320" alt="The author at home" loading="lazy" decoding="async" class="h-auto w-full rounded-md" srcset="" src="data:image/png;base64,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">
+        <figcaption class="text-muted-foreground text-sm">
+          At the lighthouse
+        </figcaption>
+      </figure>
+      <figure class="flex flex-col gap-2">
+        <img sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 85vw" width="320" height="320" alt="The author at home" loading="lazy" decoding="async" class="h-auto w-full rounded-md" srcset="" src="data:image/png;base64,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#2">
+      </figure>
+    </aside>
+  </div>
+</main>"
+`;
+
+exports[`about-page > snapshot: NoPhotos 1`] = `
+"<main class="mx-auto w-full max-w-5xl px-4 py-12">
+  <h1 class="mb-8 font-serif text-4xl text-primary">
+    About Jane Author
+  </h1>
+  <div class="flex flex-col">
+    <div class="min-w-0 max-w-prose flex-1 text-foreground leading-relaxed [&amp;_a]:text-primary [&amp;_a]:underline [&amp;_a]:underline-offset-4 [&amp;_h2]:mt-8 [&amp;_h2]:font-serif [&amp;_h2]:text-2xl [&amp;_h2]:text-primary [&amp;_h3]:mt-6 [&amp;_h3]:font-serif [&amp;_h3]:text-xl [&amp;_li]:ml-6 [&amp;_ol]:list-decimal [&amp;_p]:mt-4 [&amp;_ul]:list-disc [&amp;_p:first-child]:mt-0">
+      <p>
+        Jane Author has spent thirty years beside the Atlantic.
+      </p>
+      <h2>
+        The letters
+      </h2>
+      <p>
+        Her correspondence informs
+        <em>
+          every
+        </em>
+        book, including
+        <a href="https://archive.example" target="_blank" rel="noopener noreferrer">
+          the archive
+        </a>
+        .
+      </p>
+    </div>
+  </div>
+</main>"
+`;
