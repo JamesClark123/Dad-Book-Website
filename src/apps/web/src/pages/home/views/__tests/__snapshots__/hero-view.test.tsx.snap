@@ -1,0 +1,126 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`hero-view > snapshot: AdminPreviewEmpty 1`] = `
+"<section aria-label="The book" class="mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-4 py-12 sm:flex-row sm:items-start sm:gap-12 lg:py-20">
+  <p class="rounded border border-border border-dashed px-3 py-2 text-muted-foreground text-sm italic">
+    Cover photo not set — add it in the admin panel.
+  </p>
+  <div class="flex flex-col items-center gap-4 text-center sm:items-start sm:text-left">
+    <p class="rounded border border-border border-dashed px-3 py-2 text-muted-foreground text-sm italic">
+      Book title not set — add it in the admin panel.
+    </p>
+    <p class="rounded border border-border border-dashed px-3 py-2 text-muted-foreground text-sm italic">
+      Blurb not set — add it in the admin panel.
+    </p>
+    <p class="rounded border border-border border-dashed px-3 py-2 text-muted-foreground text-sm italic">
+      Retailer buy links not set — add it in the admin panel.
+    </p>
+  </div>
+</section>"
+`;
+
+exports[`hero-view > snapshot: Default 1`] = `
+"<section aria-label="The book" class="mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-4 py-12 sm:flex-row sm:items-start sm:gap-12 lg:py-20">
+  <img sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 85vw" width="320" height="480" alt="The Lighthouse Letters cover" loading="eager" fetchpriority="high" decoding="async" class="h-auto w-[85vw] max-w-xs shrink-0 rounded-md shadow-lg sm:w-1/2 lg:w-[420px] lg:max-w-none" srcset="" src="data:image/png;base64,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">
+  <div class="flex flex-col items-center gap-4 text-center sm:items-start sm:text-left">
+    <h1 class="font-serif text-4xl text-primary lg:text-5xl">
+      The Lighthouse Letters
+    </h1>
+    <p class="text-muted-foreground text-xl">
+      A novel
+    </p>
+    <p class="max-w-prose text-base text-foreground leading-relaxed">
+      Letters from a lighthouse keeper to the daughter he never met.
+    </p>
+    <section id="buy" tabindex="-1" aria-label="Buy the book" class="mt-2 flex scroll-mt-24 flex-wrap justify-center gap-3 outline-none sm:justify-start">
+      <a href="https://bookshop.example/lighthouse" target="_blank" rel="noopener noreferrer" data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-6">
+        Bookshop
+        <span class="sr-only">
+          (opens in a new tab)
+        </span>
+      </a>
+      <a href="https://amazon.example/lighthouse" target="_blank" rel="noopener noreferrer" data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-6">
+        Amazon
+        <span class="sr-only">
+          (opens in a new tab)
+        </span>
+      </a>
+    </section>
+  </div>
+</section>"
+`;
+
+exports[`hero-view > snapshot: Interaction 1`] = `
+"<section aria-label="The book" class="mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-4 py-12 sm:flex-row sm:items-start sm:gap-12 lg:py-20">
+  <img sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 85vw" width="320" height="480" alt="The Lighthouse Letters cover" loading="eager" fetchpriority="high" decoding="async" class="h-auto w-[85vw] max-w-xs shrink-0 rounded-md shadow-lg sm:w-1/2 lg:w-[420px] lg:max-w-none" srcset="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAHgCAMAAADjUkR2AAACOlBMVEUcGhIdGxJDORuGayvgsUDiskGfgDHjs0GDaSspJBXhskAfHBMeGxOLbyxuWSaYeS/MojyNcS27lTi2kTaFayqKbizDmzo7MRl1XyfAmDkvKRbKnzs7MxnZrD+xjTYfHRNMQB6EaiumhDMnIxVoVSTYqj50XicuJxYgHRQ8MxpCNxvdrkAmIRTTpz3gsEB7Yyg1LRisiDSqhzNpVSQtJxYoIxXerz8xKhdOQB1PQR4jHxOSdS4hHhR4YSjWqT7fsEBBNhu+lzh2XyijgTI0LRhDNxuhgTKmhTJfTiJJPB00LBg/NRpmUyNvWiVnVCQ+NRpXRyBZSCFxXCbLoDvDmjkzKxeRdC3PpDygfzE3Lxk2LxnLoTvUqD05MBi1kDa7kzi6kzdEOBvfsD93YChSQx58ZChWRiDOozyDaSrRpj2RdS0uKRaIbSsrJRaXeC9KPh2yjTW8ljjEnDrSpT09NBpzXSYyKxc4LxiSdC1IOxxFOhyVdy+bezB1XSfVqD1wWyaQcy6YejBcTCFGOhxaSiDRpD1LPR2ohjNVRiC5kzdEORuMcC1RQh4mIxWCaCpKPR2lgzNuWCY1LhjXqj6cfDCuijS1jzbbrT+TdS6vjDW8lDh5YihTRR+uizXZqj7NojzGnTuBaCoqJRaffjGkgjJLPx6wjDVlUiNkUiNhTyParD9ANRu0jjW/mDgiHxO9ljglIRTFnDosJhaHbCvYqz9QQR5NQB5sWCUtKBZURh+4kjckIBR/Zil9ZSmXCkHjAAAACXBIWXMAAAPoAAAD6AG1e1JrAAADkUlEQVR42u3Y1ZcURxQH4GIyww3LOrC7QGBxCGQJHgjuwTW4E3d3d3d3d3f939LdM7uwJycPkMf5voepW9U9L79T3XVnUgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP/hrM2LNz22SA6n6Zf2yPVMGiCL0/FrOY7NbGt5OKJFGKfh54Y4cjAbu3dFTBDHKZvSGq2/VctHY8k5AjlVn0Y018p9DTG7KBrfembh+9sGF8dLaVXt6oWlH/Jh791tw5pHVJfOK81Jc7sWXlTXAc6KL/q23egdi/Nh2c7iUPn+y6y+LTpqFw/F1Gy/7irnl6ZfVpw3Z0bzjEsjLq7n/BpfjE/6JsWeSxveiUOff7zx65i4L6VHIpZVN2AlS7JxbfQ837nh5gMxrBbgkFh+xYJ6DnBEVLM4YXBHzGrMxu+GxFcpDRgZQ4vlSfFXSsfjp87iwR7VcEcR4Mqls+v8FXh2xLn9Vy6Iyt6iKEWMyUMaWTyuf0Rn+vNA781NcWcRYMNV9X6GrI7Y3n/lpThcq3bkmzNL+PasnlFpT+n3iBnVS1vjniLA8uR6D/Dgv3bg8NhTq8bFc9nn9fFk9rkijqf0d1R+PKNwV8SgPMD2uu9izi/Hff1XdkdTrWop8umK3dkr8UhlfUptcZKb8gDX6gN3xpC++tmnso6mI9pq0z3xeN7sNcSC9ELllawcGvsH9RmcBzhQgE1RHtFbH84339vxYW9bGOPy4fV4Lb0Zm7KqOUY1nvxdAWa2VGp9SkpHI0opjY3W2tM9KrrycUL0dL+xND8txkTeTOfGl7oFWDMw5pWK4ptvi3deduxuTdXgpt1ShDUttsfLRYs4Mu6vfmlo8eALMDfnxrh8W9bqrZoZ09flCx/Fu1uy4cGJMbZ6x5p4NTYX1QMRxZ+GG8uVSwTYa2prxP7Ry8sx/bNiPvm9OLaybWY51lR/2qWHIubNrZZjI25ouWZ4VFZ4B55wZdPErC0pzzpam3/QMi2bt97b+wf1oiXV06T4nTI8u9Rw3RiHSD9Tbp3/xPiT5k+vnt/5X/euv3bd1RIDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKgb/wCc4GVQIJF+gAAAAABJRU5ErkJggg==">
+  <div class="flex flex-col items-center gap-4 text-center sm:items-start sm:text-left">
+    <h1 class="font-serif text-4xl text-primary lg:text-5xl">
+      The Lighthouse Letters
+    </h1>
+    <p class="text-muted-foreground text-xl">
+      A novel
+    </p>
+    <p class="max-w-prose text-base text-foreground leading-relaxed">
+      Letters from a lighthouse keeper to the daughter he never met.
+    </p>
+    <section id="buy" tabindex="-1" aria-label="Buy the book" class="mt-2 flex scroll-mt-24 flex-wrap justify-center gap-3 outline-none sm:justify-start">
+      <a href="https://bookshop.example/lighthouse" target="_blank" rel="noopener noreferrer" data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-6">
+        Bookshop
+        <span class="sr-only">
+          (opens in a new tab)
+        </span>
+      </a>
+      <a href="https://amazon.example/lighthouse" target="_blank" rel="noopener noreferrer" data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-6">
+        Amazon
+        <span class="sr-only">
+          (opens in a new tab)
+        </span>
+      </a>
+    </section>
+  </div>
+</section>"
+`;
+
+exports[`hero-view > snapshot: NoRetailerLinks 1`] = `
+"<section aria-label="The book" class="mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-4 py-12 sm:flex-row sm:items-start sm:gap-12 lg:py-20">
+  <img sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 85vw" width="320" height="480" alt="The Lighthouse Letters cover" loading="eager" fetchpriority="high" decoding="async" class="h-auto w-[85vw] max-w-xs shrink-0 rounded-md shadow-lg sm:w-1/2 lg:w-[420px] lg:max-w-none" srcset="" src="data:image/png;base64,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">
+  <div class="flex flex-col items-center gap-4 text-center sm:items-start sm:text-left">
+    <h1 class="font-serif text-4xl text-primary lg:text-5xl">
+      The Lighthouse Letters
+    </h1>
+    <p class="text-muted-foreground text-xl">
+      A novel
+    </p>
+    <p class="max-w-prose text-base text-foreground leading-relaxed">
+      Letters from a lighthouse keeper to the daughter he never met.
+    </p>
+  </div>
+</section>"
+`;
+
+exports[`hero-view > snapshot: NoSubtitleNoCover 1`] = `
+"<section aria-label="The book" class="mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-4 py-12 sm:flex-row sm:items-start sm:gap-12 lg:py-20">
+  <div class="flex flex-col items-center gap-4 text-center sm:items-start sm:text-left">
+    <h1 class="font-serif text-4xl text-primary lg:text-5xl">
+      The Lighthouse Letters
+    </h1>
+    <p class="max-w-prose text-base text-foreground leading-relaxed">
+      Letters from a lighthouse keeper to the daughter he never met.
+    </p>
+    <section id="buy" tabindex="-1" aria-label="Buy the book" class="mt-2 flex scroll-mt-24 flex-wrap justify-center gap-3 outline-none sm:justify-start">
+      <a href="https://bookshop.example/lighthouse" target="_blank" rel="noopener noreferrer" data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-6">
+        Bookshop
+        <span class="sr-only">
+          (opens in a new tab)
+        </span>
+      </a>
+      <a href="https://amazon.example/lighthouse" target="_blank" rel="noopener noreferrer" data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-11 rounded-md px-6">
+        Amazon
+        <span class="sr-only">
+          (opens in a new tab)
+        </span>
+      </a>
+    </section>
+  </div>
+</section>"
+`;

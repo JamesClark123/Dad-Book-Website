@@ -42,3 +42,38 @@ submodule pointer here.
   [`repository-structure.md`](.claude/rules/shared/repository-structure.md)).
 - Workspace globs: `pnpm-workspace.yaml`
 - Workspace-wide scripts run with `pnpm -r run <script>` from the root.
+
+### Packages
+
+- `src/apps/web` — the author site + admin panel (server-rendered React
+  Router, Amendment A) and its one-shot CLIs (`dist/cli/{seed,recover,
+  images-selftest}.js`).
+- `src/apps/web-e2e` — the Playwright E2E package (`E2E_TARGET` contract).
+- `src/components/react` — vendored shadcn/ui primitives (`@tms/components-react`).
+- `src/libs/domain` — pure domain logic (validation, throttling math,
+  rich-text schema/renderer, per-field change detection).
+- `src/libs/images` — the image pipeline (pre-flight, worker process, pool).
+- `src/libs/storybook` — the shared viewport catalogue + visual-test harness.
+- `src/repositories/main-postgres` — Drizzle schema, migrations, and every
+  database-touching function.
+- `src/styles/tailwind` — the Tailwind v4 setup and the single dark
+  black-and-gold token set (Amendment B).
+
+### Running the stack
+
+`docker compose up --build` from the repo root boots Postgres, the
+migration one-shot, and the web app on `http://localhost:3000` (Rule VII).
+Seed the first admin with the one-shot CLI (contracts/ops-cli.md):
+
+```bash
+docker compose run --rm \
+  -e SEED_ADMIN_EMAIL=you@example.com -e SEED_ADMIN_PASSWORD='…12+ chars…' \
+  web node dist/cli/seed.js
+```
+
+### Constitution amendments
+
+Project-local rules in `.claude/rules/` override the shared set where they
+conflict: `server-rendering.md` (Amendment A — `ssr: true` for
+`src/apps/web`) and `theming.md` (Amendment B — the single dark theme and
+`ALL_VIEWPORTS` for `@tms/web`).

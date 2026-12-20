@@ -1,0 +1,207 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`admin-chrome-view > snapshot: Default 1`] = `
+"<div class="flex min-h-screen flex-col">
+  <header class="border-border border-b bg-card">
+    <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <nav aria-label="Admin" class="flex flex-wrap items-center gap-4">
+        <a href="/admin" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Dashboard
+        </a>
+        <a href="/admin/book" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Book
+        </a>
+        <a href="/admin/author" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Author
+        </a>
+        <a href="/admin/site" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Site
+        </a>
+        <a href="/admin/photos" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Photos
+        </a>
+        <a href="/admin/accounts" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Accounts
+        </a>
+        <a href="/admin/change-password" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Change password
+        </a>
+        <a href="/" class="text-muted-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          View site
+        </a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="text-muted-foreground text-sm">
+          owner@example.com
+        </span>
+        <form method="post" action="/admin/sign-out">
+          <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+            Sign out
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+    <p>
+      Panel content
+    </p>
+  </div>
+</div>"
+`;
+
+exports[`admin-chrome-view > snapshot: Interaction 1`] = `
+"<div class="flex min-h-screen flex-col">
+  <header class="border-border border-b bg-card">
+    <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <nav aria-label="Admin" class="flex flex-wrap items-center gap-4">
+        <a href="/admin" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Dashboard
+        </a>
+        <a href="/admin/book" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Book
+        </a>
+        <a href="/admin/author" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Author
+        </a>
+        <a href="/admin/site" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Site
+        </a>
+        <a href="/admin/photos" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Photos
+        </a>
+        <a href="/admin/accounts" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Accounts
+        </a>
+        <a href="/admin/change-password" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Change password
+        </a>
+        <a href="/" class="text-muted-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          View site
+        </a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="text-muted-foreground text-sm">
+          owner@example.com
+        </span>
+        <form method="post" action="/admin/sign-out">
+          <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+            Sign out
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+    <p>
+      Panel content
+    </p>
+  </div>
+</div>"
+`;
+
+exports[`admin-chrome-view > snapshot: InteractionNavigate 1`] = `
+"<div class="flex min-h-screen flex-col">
+  <header class="border-border border-b bg-card">
+    <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <nav aria-label="Admin" class="flex flex-wrap items-center gap-4">
+        <a href="/admin" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Dashboard
+        </a>
+        <a href="/admin/book" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Book
+        </a>
+        <a href="/admin/author" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Author
+        </a>
+        <a href="/admin/site" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Site
+        </a>
+        <a href="/admin/photos" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Photos
+        </a>
+        <a href="/admin/accounts" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Accounts
+        </a>
+        <a href="/admin/change-password" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Change password
+        </a>
+        <a href="/" class="text-muted-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          View site
+        </a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="text-muted-foreground text-sm">
+          owner@example.com
+        </span>
+        <form method="post" action="/admin/sign-out">
+          <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+            Sign out
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+    <p>
+      Panel content
+    </p>
+  </div>
+</div>"
+`;
+
+exports[`admin-chrome-view > snapshot: WithQueueLine 1`] = `
+"<div class="flex min-h-screen flex-col">
+  <header class="border-border border-b bg-card">
+    <div class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <nav aria-label="Admin" class="flex flex-wrap items-center gap-4">
+        <a href="/admin" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Dashboard
+        </a>
+        <a href="/admin/book" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Book
+        </a>
+        <a href="/admin/author" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Author
+        </a>
+        <a href="/admin/site" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Site
+        </a>
+        <a href="/admin/photos" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Photos
+        </a>
+        <a href="/admin/accounts" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Accounts
+        </a>
+        <a href="/admin/change-password" class="text-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          Change password
+        </a>
+        <a href="/" class="text-muted-foreground text-sm underline-offset-4 hover:text-primary hover:underline">
+          View site
+        </a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="text-muted-foreground text-sm">
+          owner@example.com
+        </span>
+        <form method="post" action="/admin/sign-out">
+          <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border border-border bg-transparent hover:bg-accent h-9 rounded-md px-3" type="submit">
+            Sign out
+          </button>
+        </form>
+      </div>
+    </div>
+    <p class="mx-auto w-full max-w-5xl px-4 pb-2 text-muted-foreground text-sm">
+      2 photos waiting to upload —
+      <a class="text-primary underline underline-offset-4" href="/admin/photos">
+        open the photo library
+      </a>
+    </p>
+  </header>
+  <div class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+    <p>
+      Panel content
+    </p>
+  </div>
+</div>"
+`;

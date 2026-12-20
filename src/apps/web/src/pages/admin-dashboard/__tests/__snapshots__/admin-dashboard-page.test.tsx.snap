@@ -1,0 +1,305 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`admin-dashboard-page > snapshot: GateRefused 1`] = `
+"<div class="flex flex-col gap-8">
+  <section aria-label="Launch" class="flex flex-col gap-4">
+    <h1 class="font-semibold text-2xl text-foreground">
+      Dashboard
+    </h1>
+    <p role="alert" class="text-destructive text-sm">
+      The site can’t launch yet — complete the checklist below first.
+    </p>
+    <p class="text-muted-foreground text-sm">
+      The site has not launched: visitors see the coming-soon page.
+    </p>
+    <form method="post" action="/admin/launch">
+      <input type="hidden" value="true" name="launched">
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit" disabled="">
+        Launch the site
+      </button>
+    </form>
+  </section>
+  <section aria-label="Content checklist" class="flex flex-col gap-3">
+    <h2 class="font-semibold text-foreground text-lg">
+      Launch content checklist
+    </h2>
+    <ul class="flex flex-col gap-1">
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the book title
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ○
+        </span>
+        <span class="text-muted-foreground">
+          the blurb — not set
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ○
+        </span>
+        <span class="text-muted-foreground">
+          the cover photo — not set
+        </span>
+      </li>
+    </ul>
+  </section>
+</div>"
+`;
+
+exports[`admin-dashboard-page > snapshot: Interaction 1`] = `
+"<div class="flex flex-col gap-8">
+  <section aria-label="Launch" class="flex flex-col gap-4">
+    <h1 class="font-semibold text-2xl text-foreground">
+      Dashboard
+    </h1>
+    <p class="text-muted-foreground text-sm">
+      The site is live.
+    </p>
+    <div>
+      <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-10 px-4 py-2" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+        Take the site offline
+      </button>
+    </div>
+  </section>
+  <section aria-label="Content checklist" class="flex flex-col gap-3">
+    <h2 class="font-semibold text-foreground text-lg">
+      Launch content checklist
+    </h2>
+    <ul class="flex flex-col gap-1">
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the book title
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the blurb
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the cover photo
+        </span>
+      </li>
+    </ul>
+  </section>
+</div>"
+`;
+
+exports[`admin-dashboard-page > snapshot: OfflineAfterLaunch 1`] = `
+"<div class="flex flex-col gap-8">
+  <section aria-label="Launch" class="flex flex-col gap-4">
+    <h1 class="font-semibold text-2xl text-foreground">
+      Dashboard
+    </h1>
+    <p class="text-muted-foreground text-sm">
+      The site is OFF after a launch: visitors see “temporarily unavailable”.
+    </p>
+    <form method="post" action="/admin/launch">
+      <input type="hidden" value="true" name="launched">
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Put the site back online
+      </button>
+    </form>
+  </section>
+  <section aria-label="Content checklist" class="flex flex-col gap-3">
+    <h2 class="font-semibold text-foreground text-lg">
+      Launch content checklist
+    </h2>
+    <ul class="flex flex-col gap-1">
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the book title
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the blurb
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the cover photo
+        </span>
+      </li>
+    </ul>
+  </section>
+</div>"
+`;
+
+exports[`admin-dashboard-page > snapshot: PhraseRefused 1`] = `
+"<div class="flex flex-col gap-8">
+  <section aria-label="Launch" class="flex flex-col gap-4">
+    <h1 class="font-semibold text-2xl text-foreground">
+      Dashboard
+    </h1>
+    <p role="alert" class="text-destructive text-sm">
+      The confirmation phrase didn’t match, so nothing changed. Type “take the site offline” exactly.
+    </p>
+    <p class="text-muted-foreground text-sm">
+      The site is live.
+    </p>
+    <div>
+      <button data-slot="alert-dialog-trigger" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-10 px-4 py-2" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
+        Take the site offline
+      </button>
+    </div>
+  </section>
+  <section aria-label="Content checklist" class="flex flex-col gap-3">
+    <h2 class="font-semibold text-foreground text-lg">
+      Launch content checklist
+    </h2>
+    <ul class="flex flex-col gap-1">
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the book title
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the blurb
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the cover photo
+        </span>
+      </li>
+    </ul>
+  </section>
+</div>"
+`;
+
+exports[`admin-dashboard-page > snapshot: ReadyToLaunch 1`] = `
+"<div class="flex flex-col gap-8">
+  <section aria-label="Launch" class="flex flex-col gap-4">
+    <h1 class="font-semibold text-2xl text-foreground">
+      Dashboard
+    </h1>
+    <p class="text-muted-foreground text-sm">
+      The site has not launched: visitors see the coming-soon page.
+    </p>
+    <form method="post" action="/admin/launch">
+      <input type="hidden" value="true" name="launched">
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit">
+        Launch the site
+      </button>
+    </form>
+  </section>
+  <section aria-label="Content checklist" class="flex flex-col gap-3">
+    <h2 class="font-semibold text-foreground text-lg">
+      Launch content checklist
+    </h2>
+    <ul class="flex flex-col gap-1">
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the book title
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the blurb
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the cover photo
+        </span>
+      </li>
+    </ul>
+  </section>
+</div>"
+`;
+
+exports[`admin-dashboard-page > snapshot: Unlaunched 1`] = `
+"<div class="flex flex-col gap-8">
+  <section aria-label="Launch" class="flex flex-col gap-4">
+    <h1 class="font-semibold text-2xl text-foreground">
+      Dashboard
+    </h1>
+    <p class="text-muted-foreground text-sm">
+      The site has not launched: visitors see the coming-soon page.
+    </p>
+    <form method="post" action="/admin/launch">
+      <input type="hidden" value="true" name="launched">
+      <button data-slot="button" class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&amp;_svg:not([class*=&quot;size-&quot;])]:size-4 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2" type="submit" disabled="">
+        Launch the site
+      </button>
+    </form>
+  </section>
+  <section aria-label="Content checklist" class="flex flex-col gap-3">
+    <h2 class="font-semibold text-foreground text-lg">
+      Launch content checklist
+    </h2>
+    <ul class="flex flex-col gap-1">
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ✓
+        </span>
+        <span class="text-foreground">
+          the book title
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ○
+        </span>
+        <span class="text-muted-foreground">
+          the blurb — not set
+        </span>
+      </li>
+      <li class="flex items-center gap-2 text-sm">
+        <span aria-hidden="true">
+          ○
+        </span>
+        <span class="text-muted-foreground">
+          the cover photo — not set
+        </span>
+      </li>
+    </ul>
+  </section>
+</div>"
+`;
