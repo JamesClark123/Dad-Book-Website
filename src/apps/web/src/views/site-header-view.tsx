@@ -13,7 +13,7 @@
  * - Sticky, so "Buy the Book" is always reachable; the hero's `#buy` target
  *   carries scroll margin so the buttons land fully visible (FR-008).
  * - Internal navigation is plain anchors: the site is server-rendered per
- *   request and pages are routing-agnostic (`react-routing.md` §2).
+ *   request and pages are routing-agnostic (react-routing skill §2).
  */
 
 import {

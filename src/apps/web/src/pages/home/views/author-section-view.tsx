@@ -3,7 +3,7 @@
  * bio (pre-rendered by the server's allowlist renderer, T010), and a "Read
  * more" link to the About page.
  * - Internal navigation is a plain anchor: pages are routing-agnostic
- *   (`react-routing.md` §2) and the site is server-rendered per request.
+ *   (react-routing skill §2) and the site is server-rendered per request.
  * - Renders nothing at all when no part is set (FR-011e).
  */
 
