@@ -43,14 +43,27 @@ git submodule update --init --recursive
 `JamesClark123/claude_rules` checkout at `.claude/rules/shared/`. Git does not
 delete a removed submodule's working tree on pull, and Claude Code keeps
 auto-loading every `.md` file under `.claude/rules/`, so those stale rules
-would load into every session alongside the skills. Remove them once:
+would load into every session alongside the skills. Remove them once, from
+the repository root:
 
 ```bash
-rm -rf .claude/rules/shared .git/modules/.claude/rules/shared
+rm -rf .claude/rules/shared "$(git rev-parse --git-path modules/.claude/rules/shared)"
 git submodule sync && git submodule update --init --recursive
 ```
 
-Only `server-rendering.md` and `theming.md` belong in `.claude/rules/`.
+`git rev-parse --git-path` finds the old submodule's git directory in a
+normal clone (`.git/modules/…`) and in a linked worktree, where `.git` is a
+file and the directory is `.git/worktrees/<name>/modules/…`. If you ever
+edited the old checkout, check it first. `git -C .claude/rules/shared status`
+shows uncommitted changes, and
+`git -C .claude/rules/shared log --oneline --all --reflog --not --remotes`
+shows commits that were never pushed, including stashes and commits a later
+`git submodule update` left behind. `rm -rf` discards all of them without
+asking, because they live in the git directory it removes.
+
+After cleanup, `.claude/rules/` holds only this project's own rule files
+(today `server-rendering.md` and `theming.md`); nothing under
+`.claude/rules/shared/` belongs there any more.
 
 Do not edit files under `.claude/skills/shared/` from this repository. To
 change a shared skill, change it in `JamesClark123/skills` and then update
