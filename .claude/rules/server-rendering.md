@@ -4,8 +4,8 @@
 `.specify/memory/constitution.md`). Project-local rules win over the shared
 rules where they conflict (`CLAUDE.md`).
 
-The shared rules (`tooling-standards.md` "Web application framework" and
-"Routing"; `react-routing.md` §1) require every package under `src/apps/` to
+The shared skills (`tooling-standards` "Web application framework" and
+"Routing"; the `react-routing` skill §1) require every package under `src/apps/` to
 be a client-rendered SPA: React Router framework mode with `ssr: false`.
 They allow a server-rendering amendment for a documented package-specific
 need, naming "SEO, first-paint performance for a public-facing app".
@@ -34,7 +34,7 @@ need FR-011c/FR-014a request-time gating.
 
 ## What does NOT change
 
-Everything else in `react-routing.md` still binds `src/apps/web` in full:
+Everything else in the `react-routing` skill still binds `src/apps/web` in full:
 
 - React Router **framework mode** via `@react-router/dev`'s Vite plugin,
   `react-router.config.ts` with `appDirectory: "src"` and
@@ -50,7 +50,7 @@ Because the build output is a Node server rather than a static bundle, the
 package's `runtime` container runs that server (`@react-router/serve` or the
 framework's server build) instead of serving static files. Loaders, actions,
 and resource routes in `src/routes/` execute on that server and are this
-app's server-side surface; `react-routing.md`'s "route modules contain only
+app's server-side surface; the `react-routing` skill's "route modules contain only
 what the router needs" still applies — business logic lives in pages, and
 server-side domain logic lives in the packages the app composes
 (`src/libs/`, `src/repositories/`), not in route files.

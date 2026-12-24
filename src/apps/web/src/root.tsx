@@ -1,5 +1,5 @@
 /**
- * Document shell + app-wide providers only (`react-routing.md` §4): the
+ * Document shell + app-wide providers only (react-routing skill §4): the
  * html skeleton, the design system's stylesheet, and the CSP nonce on every
  * framework-emitted inline script (contracts/http.md Headers). Anything a
  * user sees lives in a page.

@@ -1,8 +1,10 @@
 # @tms/storybook
 
 The single source of the predefined viewport catalogue every workshop
-renders at, and of the shared visual-testing helpers (`tooling-standards.md`,
-`testing-discipline.md` Viewport coverage).
+renders at, and of the shared visual-testing helpers (the
+[`tooling-standards`](../../../.claude/skills/tooling-standards/SKILL.md) and
+[`testing-discipline`](../../../.claude/skills/testing-discipline/SKILL.md)
+skills, Viewport coverage).
 
 ## Subpaths
 

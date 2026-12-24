@@ -1,8 +1,8 @@
 /**
  * PNG baseline comparison for the visual-regression mode. Decodes with
  * pngjs and diffs with pixelmatch; a capture matches its baseline when at
- * most `maxDiffRatio` (default 1%) of pixels differ — the tolerance
- * `figma-storybook.md` refers to. Runs in the Vitest Node process (browser
+ * most `maxDiffRatio` (default 1%) of pixels differ — the tolerance the
+ * storybook skill refers to. Runs in the Vitest Node process (browser
  * command), never in the browser.
  */
 

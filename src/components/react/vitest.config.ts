@@ -15,7 +15,7 @@ export default defineConfig({
     include: ['src/**/__tests/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test-support/setup.ts'],
     // Visual captures resize the real page; files must not share it
-    // concurrently (testing-discipline.md's ordering, across files).
+    // concurrently (the testing-discipline skill's ordering, across files).
     fileParallelism: false,
     browser: {
       enabled: true,

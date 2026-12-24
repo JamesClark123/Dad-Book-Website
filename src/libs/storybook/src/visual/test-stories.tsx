@@ -140,9 +140,9 @@ export const testStories = <TModule extends Parameters<typeof composeStories>[0]
       }
     }
 
-    // Visual-regression stories run last (testing-discipline.md): applying a
-    // viewport resizes the real page, and capturing stories after every
-    // other mode removes the resize race.
+    // Visual-regression stories run last (see the testing-discipline skill):
+    // applying a viewport resizes the real page, and capturing stories after
+    // every other mode removes the resize race.
     for (const [name, story] of visual) {
       test(`visual: ${name}`, async () => {
         const config = story.parameters?.visual;
