@@ -56,9 +56,10 @@ normal clone (`.git/modules/…`) and in a linked worktree, where `.git` is a
 file and the directory is `.git/worktrees/<name>/modules/…`. If you ever
 edited the old checkout, check it first. `git -C .claude/rules/shared status`
 shows uncommitted changes, and
-`git -C .claude/rules/shared log --oneline HEAD --branches --not --remotes`
-shows commits that were never pushed. `rm -rf` discards both without asking,
-because those commits live in the git directory it removes.
+`git -C .claude/rules/shared log --oneline --all --reflog --not --remotes`
+shows commits that were never pushed, including stashes and commits a later
+`git submodule update` left behind. `rm -rf` discards all of them without
+asking, because they live in the git directory it removes.
 
 After cleanup, `.claude/rules/` holds only this project's own rule files
 (today `server-rendering.md` and `theming.md`); nothing under
