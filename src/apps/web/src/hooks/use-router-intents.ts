@@ -1,6 +1,6 @@
 /**
  * Route-side wiring for the intents routing-agnostic pages and views raise
- * (react-routing.md §2): `onNavigate(href)` becomes a client-side
+ * (react-routing skill §2): `onNavigate(href)` becomes a client-side
  * navigation and `onSubmit(form)` a client-side form submission, so the
  * document — and module-level state such as the upload queue — survives.
  * `useSubmissionPending()` says whether a form submission is still under

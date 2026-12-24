@@ -1,6 +1,6 @@
 /**
  * The package's viewport-set declaration for visual-regression stories
- * (`testing-discipline.md` Viewport coverage): `@tms/components-react` is a
+ * (testing-discipline skill, Viewport coverage): `@tms/components-react` is a
  * reusable component library, so it targets `ALL_VIEWPORTS`. This is the
  * second of the two mandated declaration sites (the first is
  * `.storybook/preview.tsx`); individual story files never name a viewport.

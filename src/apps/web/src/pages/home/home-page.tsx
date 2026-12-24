@@ -1,6 +1,6 @@
 /**
  * HomePage: the Home screen — the hero (US1) and the author section (US2).
- * Routing-agnostic (`react-routing.md` §2): everything arrives as props and
+ * Routing-agnostic (react-routing skill §2): everything arrives as props and
  * the page renders Views. `adminPreview` (T052) turns on the admin-only
  * "not set" placeholder markers; it is true only for admin-rendered
  * requests, so visitors never see them (FR-011c/e).

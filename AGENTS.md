@@ -5,41 +5,71 @@ Instructions for AI coding agents working in this repository.
 > `AGENTS.md` and `CLAUDE.md` MUST stay identical. When you change one,
 > make the same change to the other in the same commit.
 
-## Required: follow the shared rules
+## Required: follow the shared skills
 
-This project follows the shared rule set in
-[`.claude/rules/shared/`](.claude/rules/shared/). **Read those rules before
-making changes and follow them for all work in this repository.** This
-applies to every agent (Claude Code, Codex, Cursor, Copilot, and others),
-including agents started from a parent or external directory, which will not
-load `.claude/rules/` automatically.
+This project follows the shared engineering guidance published as Claude
+Code skills in [`.claude/skills/shared/`](.claude/skills/shared/). Each
+shared skill is linked into `.claude/skills/<name>/` (pointing at
+`shared/custom/<name>` or `shared/third-party/<source>/<name>`), so its
+instructions live at `.claude/skills/<name>/SKILL.md`. Claude Code loads a
+skill when it is relevant to the task (or when invoked as `/<name>`); skills
+are **not** injected into every session. **Before making changes, read the
+skills that cover the work and follow them for all work in this
+repository.** This applies to every agent (Claude Code, Codex, Cursor,
+Copilot, and others), including agents started from a parent or external
+directory, which will not discover `.claude/skills/` on their own.
 
-- Start with [`governance.md`](.claude/rules/shared/governance.md). It explains
-  which rule wins when rules conflict.
-- Then read the rest of the files in `.claude/rules/shared/`.
-- This project is a TypeScript pnpm monorepo, so the shared rules apply in
+- Start with the [`governance`](.claude/skills/governance/SKILL.md) skill. It
+  explains which guidance wins when skills and rules conflict.
+- Then read the other skills relevant to your change (e.g. `formatting`,
+  `linting`, `type-safety`, `naming-and-layout`, `testing-discipline`,
+  `verification-before-merge`, `react-routing`, `react-mvc-fc`).
+- This project is a TypeScript pnpm monorepo, so the shared skills apply in
   full.
-- If the project's own rules in `.claude/rules/` (outside `shared/`) conflict
-  with the shared rules, the project's rules win.
+- If the project's own rules in `.claude/rules/` conflict with the shared
+  skills, the project's rules win.
 
-## The rules are a git submodule
+## The shared skills are a git submodule
 
-`.claude/rules/shared/` is a git submodule of
-[`JamesClark123/claude_rules`](https://github.com/JamesClark123/claude_rules).
+`.claude/skills/shared/` is a git submodule of
+[`JamesClark123/skills`](https://github.com/JamesClark123/skills).
 If the directory is empty, initialize it before you start:
 
 ```bash
 git submodule update --init --recursive
 ```
 
-Do not edit files under `.claude/rules/shared/` from this repository. To
-change a shared rule, change it in `claude_rules` and then update the
-submodule pointer here.
+**Clones made before the switch to skills** still have the old
+`JamesClark123/claude_rules` checkout at `.claude/rules/shared/`. Git does not
+delete a removed submodule's working tree on pull, and Claude Code keeps
+auto-loading every `.md` file under `.claude/rules/`, so those stale rules
+would load into every session alongside the skills. Remove them once, from
+the repository root:
+
+```bash
+rm -rf .claude/rules/shared "$(git rev-parse --git-path modules/.claude/rules/shared)"
+git submodule sync && git submodule update --init --recursive
+```
+
+`git rev-parse --git-path` finds the old submodule's git directory in a
+normal clone (`.git/modules/…`) and in a linked worktree, where `.git` is a
+file and the directory is `.git/worktrees/<name>/modules/…`. If you ever
+edited the old checkout, run `git -C .claude/rules/shared status` first:
+`rm -rf` discards uncommitted and unpushed work there without asking.
+
+After cleanup, `.claude/rules/` holds only this project's own rule files
+(today `server-rendering.md` and `theming.md`); nothing under
+`.claude/rules/shared/` belongs there any more.
+
+Do not edit files under `.claude/skills/shared/` from this repository. To
+change a shared skill, change it in `JamesClark123/skills` and then update
+the submodule pointer here.
 
 ## Project overview
 
 - pnpm workspace; packages live at `src/<category>/<name>/` (see
-  [`repository-structure.md`](.claude/rules/shared/repository-structure.md)).
+  the [`repository-structure`](.claude/skills/repository-structure/SKILL.md)
+  skill).
 - Workspace globs: `pnpm-workspace.yaml`
 - Workspace-wide scripts run with `pnpm -r run <script>` from the root.
 
@@ -73,7 +103,7 @@ docker compose run --rm \
 
 ### Constitution amendments
 
-Project-local rules in `.claude/rules/` override the shared set where they
+Project-local rules in `.claude/rules/` override the shared skills where they
 conflict: `server-rendering.md` (Amendment A — `ssr: true` for
 `src/apps/web`) and `theming.md` (Amendment B — the single dark theme and
 `ALL_VIEWPORTS` for `@tms/web`).

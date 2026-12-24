@@ -1,5 +1,5 @@
 /**
- * The visual-regression story factory (`testing-discipline.md`): each
+ * The visual-regression story factory (testing-discipline skill): each
  * package declares its viewport set once in `src/test-support/visualStories.ts`
  * via `visualRegression(set)` (the second of the two mandated declaration
  * sites) and builds its `Visual<Category>Dark` story exports with the
@@ -48,7 +48,7 @@ export interface VisualRegressionDeclaration {
   ) => VisualStoryAnnotations;
 }
 
-/** Baseline name per `testing-discipline.md`: `<subject>-<category>-<theme>`. */
+/** Baseline name per the testing-discipline skill: `<subject>-<category>-<theme>`. */
 export const baselineName = (
   subject: string,
   category: ViewportCategory,
@@ -75,7 +75,7 @@ export const visualRegression = (
       throw new Error(
         `Viewport category "${category}" is not in this package's declared set ` +
           `[${set.join(', ')}] — widen the set in test-support/visualStories.ts ` +
-          `(a one-line change), never per story (testing-discipline.md).`,
+          `(a one-line change), never per story (see the testing-discipline skill).`,
       );
     }
     // Referencing the catalogue here fails fast on a category the catalogue

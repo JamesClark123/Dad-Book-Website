@@ -1,5 +1,5 @@
 /**
- * Shared Vitest base configuration (Rule VI, tooling-standards.md).
+ * Shared Vitest base configuration (Rule VI, tooling-standards skill).
  *
  * Every package's vitest.config.ts extends these pieces rather than
  * diverging: `@vitest/coverage-v8` with the 90% per-metric floors, and the

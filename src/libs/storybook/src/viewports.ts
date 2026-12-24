@@ -1,5 +1,5 @@
 /**
- * The shared viewport catalogue (`testing-discipline.md` Viewport coverage;
+ * The shared viewport catalogue (testing-discipline skill, Viewport coverage;
  * research R12). These are the ONLY viewports any package may render at:
  * packages declare `ALL_VIEWPORTS` or `WEB_VIEWPORTS`, never bespoke
  * width/height lists and never Storybook's own device catalogues. One

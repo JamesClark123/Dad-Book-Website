@@ -8,7 +8,7 @@ import {
 } from '../visual/visual-regression.js';
 import { ALL_VIEWPORTS, WEB_VIEWPORTS } from '../viewports.js';
 
-describe('naming (testing-discipline.md)', () => {
+describe('naming (testing-discipline skill)', () => {
   it('baselines are <subject>-<category>-<theme>', () => {
     expect(baselineName('sign-in-form', 'mobile')).toBe('sign-in-form-mobile-dark');
     expect(baselineName('hero', 'desktop', 'dark')).toBe('hero-desktop-dark');
